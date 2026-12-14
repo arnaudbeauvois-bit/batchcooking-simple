@@ -24,35 +24,35 @@ export const OPTIONS_AGE: { mois: number; libelle: string }[] = [
   { mois: 72, libelle: '6 ans et plus' },
 ];
 
-export const GROUPES_EQUIPEMENT: { titre: string; items: { id: Equipement; libelle: string; icone: string }[] }[] = [
+export const GROUPES_EQUIPEMENT: { titre: string; items: { id: Equipement; libelle: string }[] }[] = [
   {
     titre: 'Pour cuire',
     items: [
-      { id: 'plaques', libelle: 'Plaques', icone: '🍳' },
-      { id: 'four', libelle: 'Four', icone: '🔥' },
-      { id: 'micro-ondes', libelle: 'Micro-ondes', icone: '📻' },
-      { id: 'cuiseur-vapeur', libelle: 'Cuiseur vapeur', icone: '♨️' },
-      { id: 'airfryer', libelle: 'Airfryer', icone: '🌀' },
-      { id: 'autocuiseur', libelle: 'Autocuiseur, Cookeo', icone: '🥘' },
-      { id: 'robot-cuiseur', libelle: 'Robot cuiseur (Thermomix…)', icone: '🤖' },
-      { id: 'robot-bebe', libelle: 'Robot bébé (Babycook…)', icone: '🍼' },
+      { id: 'plaques', libelle: 'Plaques' },
+      { id: 'four', libelle: 'Four' },
+      { id: 'micro-ondes', libelle: 'Micro-ondes' },
+      { id: 'cuiseur-vapeur', libelle: 'Cuiseur vapeur' },
+      { id: 'airfryer', libelle: 'Airfryer' },
+      { id: 'autocuiseur', libelle: 'Autocuiseur, Cookeo' },
+      { id: 'robot-cuiseur', libelle: 'Robot cuiseur (Thermomix…)' },
+      { id: 'robot-bebe', libelle: 'Robot bébé (Babycook…)' },
     ],
   },
   {
     titre: 'Pour mixer',
     items: [
-      { id: 'mixeur-plongeant', libelle: 'Mixeur plongeant', icone: '🥄' },
-      { id: 'blender', libelle: 'Blender', icone: '🥤' },
-      { id: 'moulin-legumes', libelle: 'Moulin à légumes', icone: '⚙️' },
-      { id: 'presse-puree', libelle: 'Presse-purée', icone: '🥔' },
+      { id: 'mixeur-plongeant', libelle: 'Mixeur plongeant' },
+      { id: 'blender', libelle: 'Blender' },
+      { id: 'moulin-legumes', libelle: 'Moulin à légumes' },
+      { id: 'presse-puree', libelle: 'Presse-purée' },
     ],
   },
   {
     titre: 'Moules',
     items: [
-      { id: 'moules-muffins', libelle: 'Moules à muffins', icone: '🧁' },
-      { id: 'moule-cake', libelle: 'Moule à cake', icone: '🍞' },
-      { id: 'ramequins', libelle: 'Ramequins', icone: '🍮' },
+      { id: 'moules-muffins', libelle: 'Moules à muffins' },
+      { id: 'moule-cake', libelle: 'Moule à cake' },
+      { id: 'ramequins', libelle: 'Ramequins' },
     ],
   },
 ];

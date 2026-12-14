@@ -1,4 +1,6 @@
-# Batchcooking Simple
+# Mon Petit Batch
+
+_Le batch cooking des bébés et des enfants._
 
 Un générateur gratuit et sans compte de sessions de batchcooking pour les enfants, de la diversification jusqu'à l'âge de 3 ans et plus.
 
@@ -12,7 +14,7 @@ Chaque envoi sur la branche `main` relance les tests et la validation du catalog
 |---|---|
 | `catalogue/ingredients.yaml` | Le référentiel des ingrédients : saisons, allergènes, âge minimum, substituts, rayon |
 | `catalogue/recettes/*.yaml` | Les 419 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
-| `packages/site` | Le site (Vite + Preact) : une page unique, sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
+| `packages/site` | Le site (Vite + Preact), sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
 | `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le futur site et le futur serveur MCP |
 
 ## Commandes
@@ -45,9 +47,32 @@ npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'un
 4. **La mise en place groupée** (`session.ts`). Un ingrédient frais utilisé dans plusieurs recettes est épluché et coupé une seule fois, juste avant la première recette qui en a besoin. Le temps gagné est déduit du planning.
 5. **Les quantités** (`session.ts`). Les portions sont calculées selon l'âge. La viande, le poisson et l'œuf suivent un barème à part. Pour les moins de 2 ans, de la matière grasse est ajoutée au service. La liste de courses est calculée en poids brut, et le rangement est réparti entre le frigo et le congélateur selon le jour où chaque repas sera mangé.
 
+## Le site, écran par écran
+
+Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton « sommaire » toujours en bas à gauche.
+
+| Fichier de `packages/site/src` | Rôle |
+|---|---|
+| `App.tsx` | Choisit l'écran, calcule la session et garde les réglages |
+| `navigation.tsx` | Les écrans et l'historique : le bouton retour change d'écran sans perdre les réglages |
+| `ecrans/Phrase.tsx`, `Reglages.tsx` | La phrase de départ et un écran par partie soulignée |
+| `ecrans/Plats.tsx` | Un plat par écran, la recette, le menu complet |
+| `ecrans/Courses.tsx` | Le magasin, un rayon par écran, le placard |
+| `ecrans/Cuisine.tsx`, `Semaine.tsx` | Le déroulé minuté, la semaine et les étiquettes |
+| `Impression.tsx` | La version papier, préparée seulement au moment d'imprimer |
+| `vue.ts` | La mise en mots : jours, énumérations, « jamais d'arachide ni de poivron » |
+
+Chaque plat a sa couleur (`.teinte-1` à `.teinte-8` dans `styles.css`), toujours accompagnée de son nom ou de son numéro. La police Archivo est servie par le site lui-même : aucune requête vers Google.
+
+Les réglages vivent dans le fragment de l'adresse (`#c=…`) et sur l'appareil. Ils ne sont jamais envoyés à l'hébergeur.
+
 ## Illustrations
 
 Chaque plat est dessiné en SVG dans le navigateur par `packages/site/src/illustration.ts`, à partir de son nom (forme du plat) et de ses ingrédients (couleurs et morceaux). Un nouvel ingrédient visible dans l'assiette s'ajoute à `ASPECTS`. Pour tout voir d'un coup : `npm run dev`, puis http://localhost:5173/galerie.html (page non publiée).
+
+## Bouton « Ajouter à mon Drive »
+
+Aucune enseigne n'ouvre son panier aux sites tiers : le bouton ouvre la recherche du produit chez l'enseigne choisie. Les adresses et les termes de recherche sont dans `packages/site/src/drive.ts`. Ces adresses ne sont garanties par personne : si une enseigne change son site, c'est là qu'il faut corriger. Un nouvel ingrédient au nom trop précis (« Cacao en poudre non sucré ») mérite une entrée dans `TERMES`.
 
 ## Règles alimentaires
 

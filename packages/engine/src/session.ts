@@ -45,12 +45,18 @@ export function menuDeLaSession(session: Session): PlaceMenu[] {
   return session.recettes.map((r) => ({ type: r.type, id: r.recette.id, enfants: r.parts.map((p) => p.enfant) }));
 }
 
+/** « 1 h 30 », « 45 min » */
+function dureeEnMots(min: number): string {
+  const [h, m] = [Math.floor(min / 60), Math.round(min % 60)];
+  return h ? `${h} h${m ? ` ${String(m).padStart(2, '0')}` : ''}` : `${m} min`;
+}
+
 export function genererSession(demande: DemandeSession, catalogue: Catalogue): Session {
   const avertissements: string[] = [];
   const profils = profilsDesEnfants(demande);
   demande.enfants.forEach((e, i) => {
     if (e.ageMois < 4) {
-      avertissements.push(`${e.prenom ?? `L'enfant ${i + 1}`} a moins de 4 mois : la diversification n'a pas encore commencé, aucun repas n'est prévu pour lui.`);
+      avertissements.push(`${e.prenom ?? `L'enfant ${i + 1}`} a moins de 4 mois : la diversification n'a pas encore commencé, aucun repas n'est prévu pour cet enfant.`);
     }
   });
   if (demande.foyer?.regimes?.includes('vegetarien') && profils.some((p) => p.ageMois < 36)) {
@@ -81,13 +87,13 @@ export function genererSession(demande: DemandeSession, catalogue: Catalogue): S
     parType.set(aReduire[0], aReduire[1] - 1);
     essai = construire(demande, profils, ctx, types, parType);
   }
-  for (const [t, k] of parType) {
-    if (k < variteDemandee.get(t)!) {
-      avertissements.push(`Pour tenir en ${demande.dureeMaxMin} min, ${k} recette(s) de ${LIBELLE_TYPE[t]} au lieu de ${variteDemandee.get(t)} : certains repas se répètent.`);
-    }
+  const reduits = [...parType].filter(([t, k]) => k < variteDemandee.get(t)!)
+    .map(([t, k]) => `${k} ${LIBELLE_TYPE[t]}${k > 1 ? 's' : ''} au lieu de ${variteDemandee.get(t)}`);
+  if (reduits.length) {
+    avertissements.push(`Pour tenir en ${dureeEnMots(demande.dureeMaxMin)}, certains repas se répètent : ${reduits.join(', ')}.`);
   }
   if (!essai.planning.tientDansLeTemps) {
-    avertissements.push(`La session demande environ ${essai.planning.dureeTotaleMin} min, au-delà des ${demande.dureeMaxMin} min prévues. Réduisez le nombre de repas ou ajoutez un appareil.`);
+    avertissements.push(`Comptez ${dureeEnMots(essai.planning.dureeTotaleMin)} au lieu de ${dureeEnMots(demande.dureeMaxMin)}. Pour aller plus vite : moins de repas, un appareil de plus ou une deuxième personne.`);
   }
 
   return { ...essai, avertissements: [...avertissements, ...essai.avertissements] };

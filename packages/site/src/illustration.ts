@@ -229,7 +229,6 @@ export function formatDuPlat(recette: Recette): Format {
   return FORMATS.find(([re, f]) => re.test(nom) && !(sale && SUCRES.has(f)))?.[1] ?? 'assiette';
 }
 
-const TABLES = ['#f3e3cb', '#e6ecdf', '#f6dfd2', '#e1eaee', '#f4e7c8', '#ecdfe6'];
 const VAISSELLES = ['#ffffff', '#f7f3ea', '#dfe9ea', '#f3e4d4', '#e7ecd9'];
 /** Centre de l'assiette dans le dessin de 400 × 300. */
 const CX = 200;
@@ -243,7 +242,7 @@ export function illustrationDe(recette: Recette, catalogue: Catalogue): string {
   return svg;
 }
 
-/** Contenu SVG (viewBox 0 0 400 300) de l'illustration d'un plat. */
+/** Contenu SVG (viewBox 0 0 400 300) de l'illustration d'un plat, sur fond transparent. */
 export function dessiner(recette: Recette, catalogue: Catalogue): string {
   const h = alea(graineDe(recette.id));
   const nom = sansAccents(recette.nom);
@@ -276,11 +275,8 @@ export function dessiner(recette: Recette, catalogue: Catalogue): string {
   const vaisselle = VAISSELLES[Math.floor(h() * VAISSELLES.length)]!;
   const modele = (f: string, opacite = 1) => f.replace('/>', `fill="url(#${uid})" opacity="${opacite}"/>`);
 
-  // ---------- Décor ----------
-  const cote = h() > 0.5 ? 250 : -60;
-  const decor = `<defs><radialGradient id="${uid}" cx=".32" cy=".22" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="${OMBRE}" stop-opacity=".26"/></radialGradient></defs>`
-    + rect(0, 0, 400, 300, 0, TABLES[graineDe(recette.nom) % TABLES.length]!)
-    + `<g transform="rotate(${h() > 0.5 ? 24 : -24} 200 150)" opacity=".75">${rect(cote, -120, 210, 560, 0, '#fffaf2')}${[16, 30, 164, 178].map((d) => rect(cote + d, -120, 6, 560, 0, melange(teinte, '#ffffff', 0.35))).join('')}</g>`;
+  // ---------- Reflet de la vaisselle ----------
+  const reflet = `<defs><radialGradient id="${uid}" cx=".32" cy=".22" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="${OMBRE}" stop-opacity=".26"/></radialGradient></defs>`;
 
   const assiette = (creux = false) => ellipse(CX + 5, CY + 16, 152, 139, OMBRE, 'opacity=".2"') + ellipse(CX, CY, 150, 136, vaisselle)
     + modele(`<ellipse cx="${CX}" cy="${CY}" rx="150" ry="136" />`)
@@ -471,5 +467,5 @@ export function dessiner(recette: Recette, catalogue: Catalogue): string {
       plat = assiette() + (socle || `<path d="${galet(CX, CY + 4, 106, 90, h, 13, 0.08)}" fill="${melange(teinte, '#fff3d9', 0.45)}" opacity=".85"/>`) + parsemer(34, 94, 80, 16) + finir(8, 90, 76);
     }
   }
-  return decor + plat;
+  return reflet + plat;
 }

@@ -1,10 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { genererSession, menuDeLaSession } from '@batchcooking/engine';
+import { genererSession, menuDeLaSession, TYPES_REPAS } from '@batchcooking/engine';
 import { catalogue } from './donnees.ts';
-import { configDuLien, configInitiale, memoriser, versDemande, type Config } from './etat.ts';
-import { Formulaire } from './Formulaire.tsx';
-import { Resultats } from './Resultats.tsx';
-import { duree, pluriel } from './format.ts';
+import { ecrireDrive, lireDrive } from './drive.ts';
+import { Accueil, NOM } from './ecrans/Accueil.tsx';
+import { Courses, Magasin, Placard, resteAPrendre, type Liste } from './ecrans/Courses.tsx';
+import { Cuisine } from './ecrans/Cuisine.tsx';
+import { Phrase } from './ecrans/Phrase.tsx';
+import { Bandes, Menu, MenuVide, Plats, Recette } from './ecrans/Plats.tsx';
+import { Appareils, Enfant, Gouts, Repas, Temps } from './ecrans/Reglages.tsx';
+import { Semaine } from './ecrans/Semaine.tsx';
+import { Partager, Sommaire } from './ecrans/Sommaire.tsx';
+import { configDuLien, configInitiale, dejaVenu, ecrireCoches, encoderConfig, lireCoches, memoriser, versDemande, type Config } from './etat.ts';
+import { brancherImpression, imprimer } from './Impression.tsx';
+import {
+  estNotreEntree, Navigation, noterAdresse, pousser, routeInitiale, vientDe, type Ecran, type Nav, type Route,
+} from './navigation.tsx';
+import { ReperesDesPlats } from './Plat.tsx';
+import { platsParJour } from './vue.ts';
 
 /** Petite empreinte d'une chaîne, pour nommer les cases cochées d'une session. */
 function empreinte(texte: string): string {
@@ -13,35 +25,78 @@ function empreinte(texte: string): string {
   return h.toString(36);
 }
 
+/** Écrans qui occupent toute la largeur sur ordinateur ; les autres partagent la page avec le menu. */
+const PLEINE_LARGEUR = new Set<Ecran>(['accueil', 'cuisine', 'semaine']);
+const TITRES: Record<Ecran, string> = {
+  accueil: 'le batch cooking des bébés et des enfants', phrase: 'ma famille', enfant: 'un enfant', gouts: 'goûts et allergies',
+  repas: 'les repas', temps: 'mon temps', appareils: 'ma cuisine', plats: 'les plats', recette: 'la recette', menu: 'le menu',
+  magasin: 'mon magasin', courses: 'les courses', placard: 'le placard', cuisine: 'la cuisine', semaine: 'la semaine',
+  partager: 'partager', sommaire: 'sommaire',
+};
+
+function useGrandEcran(): boolean {
+  const requete = useMemo(() => matchMedia('(min-width: 960px)'), []);
+  const [grand, setGrand] = useState(requete.matches);
+  useEffect(() => {
+    const maj = () => setGrand(requete.matches);
+    requete.addEventListener('change', maj);
+    return () => requete.removeEventListener('change', maj);
+  }, []);
+  return grand;
+}
+
+/** Cases cochées d'une session, gardées sur l'appareil. */
+function useCoches(cle: string) {
+  const [coches, setCoches] = useState(() => lireCoches(cle));
+  useEffect(() => setCoches(lireCoches(cle)), [cle]);
+  const ecrire = (n: Set<string>) => { setCoches(n); ecrireCoches(cle, n); };
+  return {
+    coches,
+    ajouter: (id: string) => ecrire(new Set(coches).add(id)),
+    basculer: (id: string) => { const n = new Set(coches); if (!n.delete(id)) n.add(id); ecrire(n); },
+  };
+}
+
 export function App() {
+  /** Un menu a déjà été commencé sur cet appareil : l'accueil propose de le reprendre. */
+  const [connu, setConnu] = useState(dejaVenu);
   const [config, setConfig] = useState<Config>(configInitiale);
+  const [route, setRoute] = useState<Route>(routeInitiale);
+  const grand = useGrandEcran();
   const modifier = (changement: (c: Config) => Config) => setConfig((c) => changement(c));
 
-  /** Changer un critère compose un nouveau menu ; changer un prénom, non. */
+  /** Changer un critère compose un nouveau menu ; changer un prénom ou le jour, non. */
   const modifierCriteres = (changement: (c: Config) => Config) => setConfig((c) => {
     const n = changement(c);
     const criteres = (x: Config) => JSON.stringify({
-      ...x, nomsCuisiniers: null, menu: null, enfants: x.enfants.map((e) => ({ ...e, prenom: '' })),
+      ...x, nomsCuisiniers: null, jour: null, menu: null, enfants: x.enfants.map((e) => ({ ...e, prenom: '' })),
     });
     return criteres(n) === criteres(c) ? n : { ...n, menu: null };
   });
 
-  // Ouvrir un autre lien partagé dans le même onglet ne recharge pas la page.
+  // Bouton retour : on change d'écran en gardant les réglages en cours. Lien partagé ouvert dans l'onglet : on le relit.
   useEffect(() => {
-    const relire = () => {
-      const c = configDuLien();
-      if (c) setConfig(c);
+    const revenir = () => {
+      if (!estNotreEntree()) {
+        const c = configDuLien();
+        if (c) setConfig(c);
+      }
+      setRoute(routeInitiale());
     };
-    addEventListener('hashchange', relire);
-    return () => removeEventListener('hashchange', relire);
+    addEventListener('popstate', revenir);
+    return () => removeEventListener('popstate', revenir);
   }, []);
 
-  // À l'impression, toutes les recettes s'affichent en entier.
-  useEffect(() => {
-    const ouvrir = () => document.querySelectorAll('details.recette').forEach((d) => ((d as HTMLDetailsElement).open = true));
-    addEventListener('beforeprint', ouvrir);
-    return () => removeEventListener('beforeprint', ouvrir);
-  }, []);
+  const nav = useMemo<Nav>(() => {
+    const vers = (ecran: Ecran, arg: string | number = ''): Route => ({ ecran, arg: String(arg) });
+    const aller: Nav['aller'] = (ecran, arg) => { const r = vers(ecran, arg); pousser(r, route); setRoute(r); };
+    return {
+      route,
+      aller,
+      remplacer: (ecran, arg) => setRoute(vers(ecran, arg)),
+      revenir: (ecran, arg) => (vientDe(vers(ecran, arg)) ? history.back() : aller(ecran, arg)),
+    };
+  }, [route]);
 
   const { session, erreur } = useMemo(() => {
     try {
@@ -51,78 +106,86 @@ export function App() {
       return { session: null, erreur: (e as Error).message };
     }
   }, [config]);
-  useEffect(() => memoriser({ ...config, menu: session ? menuDeLaSession(session) : config.menu }), [config, session]);
 
-  // Sur mobile, une barre en bas d'écran mène aux résultats tant qu'ils ne sont pas visibles.
-  const zoneResultats = useRef<HTMLDivElement>(null);
-  const [resultatsVisibles, setResultatsVisibles] = useState(false);
   useEffect(() => {
-    const zone = zoneResultats.current;
-    if (!zone) return;
-    const observateur = new IntersectionObserver(([e]) => setResultatsVisibles(!!e?.isIntersecting), { threshold: 0.05 });
-    observateur.observe(zone);
-    return () => observateur.disconnect();
-  }, []);
+    const complete = { ...config, menu: session ? menuDeLaSession(session) : config.menu };
+    noterAdresse(route, encoderConfig(complete));
+    // Une simple visite de l'accueil ne compte pas comme un menu commencé.
+    if (route.ecran !== 'accueil') setConnu(true);
+    if (connu || route.ecran !== 'accueil') memoriser(complete);
+  }, [config, session, route]);
+
+  // Nouvel écran : on repart du haut, le titre est annoncé, et la barre du navigateur prend la couleur du fond.
+  const premier = useRef(true);
+  useEffect(() => {
+    document.title = `${NOM} : ${TITRES[route.ecran]}`;
+    const ecran = document.querySelector('.ecran');
+    if (ecran) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(ecran).backgroundColor);
+    if (premier.current) { premier.current = false; return; }
+    scrollTo(0, 0);
+    document.querySelector<HTMLElement>('.ecran h1')?.focus({ preventScroll: true });
+  }, [route]);
 
   // Les cases cochées suivent le contenu de la session : mêmes plats, mêmes portions, mêmes coches.
   const cle = useMemo(() => empreinte(JSON.stringify(
     session?.recettes.map((r) => [r.type, r.recette.id, r.parts.map((p) => [p.enfant, p.repas, p.portionG])]) ?? [],
   )), [session]);
+  const pris = useCoches(cle);
+  const ouverts = useCoches(`${cle}:drive`);
+  const [drive, setDrive] = useState(lireDrive);
+  const liste: Liste = {
+    pris: pris.coches, prendre: pris.basculer, ouverts: ouverts.coches, noterOuvert: ouverts.ajouter,
+    drive, changerDrive: (d) => { setDrive(d); ecrireDrive(d); },
+  };
 
+  const papier = useRef({ session, config, cle });
+  papier.current = { session, config, cle };
+  useEffect(() => brancherImpression(() => {
+    const p = papier.current;
+    return p.session ? { ...p, session: p.session } : null;
+  }), []);
+
+  if (!session) return <main><section class="ecran ton-rouge"><div class="corps"><h1 class="enorme">Une erreur est survenue.</h1><p>{erreur}</p></div></section></main>;
+
+  const rien = TYPES_REPAS.every((t) => config.repas[t] === 0);
+  const vide = session.recettes.length === 0;
+  const courses: Ecran = drive.choisi ? 'courses' : 'magasin';
+  const { ecran, arg } = route;
+  const reglage = { config, modifier: modifierCriteres };
+  const plat = { session, config, modifier };
+  const sansMenu = vide && ['plats', 'recette', 'menu', 'magasin', 'courses', 'placard', 'cuisine', 'semaine'].includes(ecran);
+
+  const contenu = () => {
+    if (sansMenu) return <MenuVide session={session} rien={rien} />;
+    switch (ecran) {
+      case 'accueil': return <Accueil connu={connu} />;
+      case 'enfant': return config.enfants[Number(arg) || 0] ? <Enfant {...reglage} index={Number(arg) || 0} /> : <Phrase {...reglage} grand={grand} courses={courses} />;
+      case 'gouts': return <Gouts {...reglage} arg={arg} />;
+      case 'repas': return <Repas {...reglage} />;
+      case 'temps': return <Temps {...reglage} />;
+      case 'appareils': return <Appareils {...reglage} />;
+      case 'plats': return <Plats {...plat} arg={arg} />;
+      case 'recette': return <Recette session={session} config={config} id={arg} />;
+      case 'menu': return <Menu {...plat} grand={grand} courses={courses} />;
+      case 'magasin': return <Magasin liste={liste} />;
+      case 'courses': return <Courses session={session} config={config} liste={liste} arg={arg} />;
+      case 'placard': return <Placard session={session} config={config} liste={liste} />;
+      case 'cuisine': return <Cuisine session={session} config={config} cle={cle} />;
+      case 'semaine': return <Semaine session={session} config={config} imprimer={() => imprimer('etiquettes')} />;
+      case 'partager': return <Partager config={{ ...config, menu: menuDeLaSession(session) }} imprimer={imprimer} />;
+      case 'sommaire': return <Sommaire session={session} config={config} reste={resteAPrendre(session, pris.coches)} courses={courses} />;
+      default: return <Phrase {...reglage} grand={grand} courses={courses} />;
+    }
+  };
+  const aCote = grand && !vide && !PLEINE_LARGEUR.has(ecran);
   return (
-    <>
-      <header class="entete">
-        <div class="entete-contenu">
-          <h1>Batchcooking <span>Simple</span></h1>
-          <p>
-            Les repas de vos enfants pour la semaine, préparés en une seule session.
-            De la diversification à 6 ans. <strong>Gratuit, sans compte.</strong>
-          </p>
-        </div>
-      </header>
-      <main class="page">
-        <aside class="colonne-formulaire">
-          <Formulaire config={config} modifier={modifierCriteres} />
-        </aside>
-        <div class="colonne-resultats" id="resultats" ref={zoneResultats}>
-          {session
-            ? <Resultats session={session} config={config} cle={cle} modifier={modifier} />
-            : <div class="resultats vide"><p>Une erreur est survenue : {erreur}</p></div>}
-        </div>
-      </main>
-      {session && session.recettes.length > 0 && (
-        <button
-          type="button"
-          class={`barre-mobile ${resultatsVisibles ? 'cachee' : ''}`}
-          onClick={() => zoneResultats.current?.scrollIntoView({ behavior: 'smooth' })}
-        >
-          <span>{pluriel(session.recettes.length, 'recette')} · {duree(session.planning.dureeTotaleMin)}</span>
-          <span>Voir ma session ↓</span>
-        </button>
-      )}
-      <footer class="pied">
-        <p>
-          <strong>Ce site ne remplace pas un avis médical.</strong> Les règles d'âge, de conservation et de quantité
-          de viande s'appuient sur les repères officiels, dont le guide{' '}
-          <a href="https://www.mangerbouger.fr/content/show/1500/file/Brochure-SPF-Mangerbougerfr.pdf" rel="noopener">
-            « Pas à pas, votre enfant mange comme un grand »
-          </a>{' '}
-          de Santé publique France. Les tailles de portion sont des estimations. Les recettes ont été
-          rédigées avec l'aide d'une IA : elles n'ont été ni testées en cuisine, ni relues par un professionnel de
-          santé. En cas d'allergie, vérifiez toujours les étiquettes ; en cas de prématurité ou de doute, demandez
-          conseil à votre médecin.
-        </p>
-        <p>
-          Gratuit, sans compte ni publicité · {catalogue.recettes.length} recettes · Vos choix restent sur votre appareil ;
-          un lien partagé contient les prénoms, âges et allergies saisis.
-        </p>
-        <p>
-          <a href="https://github.com/arnaudbeauvois-bit/batchcooking-simple/issues" rel="noopener">
-            Signaler une erreur dans une recette
-          </a>{' '}
-          · Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
-        </p>
-      </footer>
-    </>
+    <Navigation.Provider value={nav}>
+      <ReperesDesPlats session={session}>
+        <main class={aCote ? 'scene double' : 'scene'}>
+          {contenu()}
+          {aCote && <aside aria-label="Le menu"><Bandes plats={platsParJour(session, config)} /></aside>}
+        </main>
+      </ReperesDesPlats>
+    </Navigation.Provider>
   );
 }

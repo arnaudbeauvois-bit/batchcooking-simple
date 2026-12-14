@@ -24,6 +24,8 @@ export interface Config {
   /** Personnes en cuisine (1 ou 2) et leurs prénoms facultatifs. */
   cuisiniers: number;
   nomsCuisiniers: string[];
+  /** Jour de la session : 0 = dimanche. Les repas commencent le lendemain. */
+  jour: number;
   mois: number;
   regimes: Regime[];
   graine: number;
@@ -47,6 +49,7 @@ export const CONFIG_DEFAUT = (): Config => ({
   dureeMin: 150,
   cuisiniers: 1,
   nomsCuisiniers: ['', ''],
+  jour: 0,
   mois: moisCourant(),
   regimes: [],
   graine: 1,
@@ -150,6 +153,7 @@ export function nettoyerConfig(brut: unknown): Config {
     dureeMin: entier(c.dureeMin, 30, 480, d.dureeMin),
     cuisiniers: entier(c.cuisiniers, 1, 2, 1),
     nomsCuisiniers: [0, 1].map((i) => (typeof c.nomsCuisiniers?.[i] === 'string' ? c.nomsCuisiniers[i]!.slice(0, 20) : '')),
+    jour: entier(c.jour, 0, 6, d.jour),
     mois: entier(c.mois, 1, 12, d.mois),
     regimes: Array.isArray(c.regimes) ? c.regimes.filter((r) => REGIMES.some((x) => x.id === r)) : [],
     graine: entier(c.graine, 1, 1e6, 1),
@@ -189,11 +193,19 @@ export function configInitiale(): Config {
   return CONFIG_DEFAUT();
 }
 
+/** Vrai si cet appareil a déjà servi à composer un menu. */
+export function dejaVenu(): boolean {
+  try {
+    return localStorage.getItem(CLE_STOCKAGE) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** Lien à partager : il ouvre le menu. Tout est dans le fragment, rien ne passe par l'hébergeur. */
+export const lienDePartage = (c: Config) => `${location.origin}${location.pathname}#c=${encoderConfig(c)}`;
+
 export function memoriser(c: Config): void {
-  const url = new URL(location.href);
-  url.search = '';
-  url.hash = `c=${encoderConfig(c)}`;
-  history.replaceState(null, '', url);
   try {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify(compacter(c)));
   } catch { /* stockage indisponible */ }
