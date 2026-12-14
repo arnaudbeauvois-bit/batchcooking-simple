@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { genererSession } from '@batchcooking/engine';
+import { genererSession, menuDeLaSession } from '@batchcooking/engine';
 import { catalogue } from './donnees.ts';
-import { configDuLien, configInitiale, encoderConfig, memoriser, versDemande, type Config } from './etat.ts';
+import { configDuLien, configInitiale, memoriser, versDemande, type Config } from './etat.ts';
 import { Formulaire } from './Formulaire.tsx';
 import { Resultats } from './Resultats.tsx';
 import { duree, pluriel } from './format.ts';
@@ -17,7 +17,14 @@ export function App() {
   const [config, setConfig] = useState<Config>(configInitiale);
   const modifier = (changement: (c: Config) => Config) => setConfig((c) => changement(c));
 
-  useEffect(() => memoriser(config), [config]);
+  /** Changer un critère compose un nouveau menu ; changer un prénom, non. */
+  const modifierCriteres = (changement: (c: Config) => Config) => setConfig((c) => {
+    const n = changement(c);
+    const criteres = (x: Config) => JSON.stringify({
+      ...x, nomsCuisiniers: null, menu: null, enfants: x.enfants.map((e) => ({ ...e, prenom: '' })),
+    });
+    return criteres(n) === criteres(c) ? n : { ...n, menu: null };
+  });
 
   // Ouvrir un autre lien partagé dans le même onglet ne recharge pas la page.
   useEffect(() => {
@@ -44,6 +51,8 @@ export function App() {
       return { session: null, erreur: (e as Error).message };
     }
   }, [config]);
+  useEffect(() => memoriser({ ...config, menu: session ? menuDeLaSession(session) : config.menu }), [config, session]);
+
   // Sur mobile, une barre en bas d'écran mène aux résultats tant qu'ils ne sont pas visibles.
   const zoneResultats = useRef<HTMLDivElement>(null);
   const [resultatsVisibles, setResultatsVisibles] = useState(false);
@@ -55,7 +64,10 @@ export function App() {
     return () => observateur.disconnect();
   }, []);
 
-  const cle = useMemo(() => empreinte(encoderConfig({ ...config, graine: 0 }) + config.graine), [config]);
+  // Les cases cochées suivent le contenu de la session : mêmes plats, mêmes portions, mêmes coches.
+  const cle = useMemo(() => empreinte(JSON.stringify(
+    session?.recettes.map((r) => [r.type, r.recette.id, r.parts.map((p) => [p.enfant, p.repas, p.portionG])]) ?? [],
+  )), [session]);
 
   return (
     <>
@@ -70,7 +82,7 @@ export function App() {
       </header>
       <main class="page">
         <aside class="colonne-formulaire">
-          <Formulaire config={config} modifier={modifier} />
+          <Formulaire config={config} modifier={modifierCriteres} />
         </aside>
         <div class="colonne-resultats" id="resultats" ref={zoneResultats}>
           {session

@@ -3,9 +3,9 @@
 
 import { COMPOSANTES_DEJEUNER, conservationPour, POISSON_MAX_PAR_SEMAINE } from './regles.ts';
 import {
-  type Contexte, type ProfilEnfant, composantesDe, horsSaison, raisonInadaptee, resoudreIngredients, servitPour,
+  type Contexte, type ProfilEnfant, composantesDe, genreDe, horsSaison, raisonInadaptee, resoudreIngredients, servitPour,
 } from './eligibilite.ts';
-import type { Recette, TypeRepas } from './types.ts';
+import type { Genre, PlaceMenu, Recette, TypeRepas } from './types.ts';
 
 export interface Affectation {
   recette: Recette;
@@ -72,6 +72,7 @@ export const POIDS = {
 /**
  * Sélection gloutonne des recettes d'un type. Chaque enfant doit recevoir `parEnfant` recettes
  * différentes (ou moins si le catalogue n'en propose pas assez).
+ * Avec un `menu`, les plats déjà choisis restent en place et seules les places à pourvoir sont remplies.
  */
 export function selectionnerType(
   type: TypeRepas,
@@ -81,16 +82,22 @@ export function selectionnerType(
   ctx: Contexte,
   dejaRetenues: Affectation[],
   hasard: Aleatoire,
-): { affectations: Affectation[]; manques: { enfant: number; obtenu: number }[] } {
-  // Une recette déjà retenue pour un autre type de repas n'est pas proposée une seconde fois.
+  menu?: PlaceMenu[],
+): { affectations: Affectation[]; manques: { enfant: number; obtenu: number }[]; genresIntrouvables: Genre[] } {
+  // Une recette déjà retenue pour un autre type de repas n'est pas proposée une seconde fois,
+  // ni une recette que le menu prévoit plus loin.
+  const prevues = new Set(menu?.map((p) => p.id));
   const possibles = candidats(type, profils, ctx, new Set(dejaRetenues.map((a) => a.recette)));
-  const besoin = profils.map((_, i) => Math.min(parEnfant, [...possibles.values()].filter((e) => e.includes(i)).length));
   const obtenu = profils.map(() => 0);
   const affectations: Affectation[] = [];
 
   const ingredientsRetenus = new Set<string>();
   const proteines = new Map<string, number>();
   const legumes = new Map<string, number>();
+  const poissons = profils.map(() => 0);
+  // Les recettes non congelables sont mangées en premier (jours 1, 2…) : on n'en retient
+  // pas plus que leur durée au frigo ne le permet, et aucune si les repas se répètent.
+  let nonCongelables = 0;
   const retenir = (a: Affectation) => {
     for (const l of a.recette.ingredients) {
       if (!ctx.catalogue.ingredients.get(l.id)?.placard) ingredientsRetenus.add(l.id);
@@ -104,16 +111,26 @@ export function selectionnerType(
   };
   dejaRetenues.forEach(retenir);
 
-  // Les recettes non congelables sont mangées en premier (jours 1, 2…) : on n'en retient
-  // pas plus que leur durée au frigo ne le permet, et aucune si les repas se répètent.
-  let nonCongelables = 0;
-  const poissons = profils.map(() => 0);
+  const restantes = new Set([...possibles.keys()].filter((r) => !prevues.has(r.id)));
+  const ajouter = (recette: Recette, enfants: number[]): Affectation => {
+    restantes.delete(recette);
+    if (recette.conservation.congelMois === 0) nonCongelables++;
+    const affectation: Affectation = { recette, type, enfants };
+    for (const i of enfants) {
+      obtenu[i]! += 1;
+      if (contientPoisson(recette, ctx)) poissons[i]! += 1;
+    }
+    retenir(affectation);
+    return affectation;
+  };
+
   const poissonMax = POISSON_MAX_PAR_SEMAINE * Math.ceil(nbRepas / 7);
-  const restantes = new Set(possibles.keys());
-  while (obtenu.some((n, i) => n < besoin[i]!)) {
+  /** Meilleure recette restante pour ces enfants, éventuellement d'un genre donné. */
+  const choisir = (besoinDe: (i: number) => boolean, besoin: number[], genre?: Genre) => {
     let meilleure: { recette: Recette; enfants: number[]; score: number } | null = null;
     for (const recette of restantes) {
-      const enfants = possibles.get(recette)!.filter((i) => obtenu[i]! < besoin[i]!);
+      if (genre && genreDe(recette, ctx.catalogue) !== genre) continue;
+      const enfants = possibles.get(recette)!.filter(besoinDe);
       if (!enfants.length) continue;
       // La recette doit rester faisable pour tout le groupe servi (ingrédients résolus ensemble).
       const groupe = enfants.map((i) => profils[i]!);
@@ -151,18 +168,46 @@ export function selectionnerType(
       score += POIDS.hasard * hasard();
       if (!meilleure || score > meilleure.score) meilleure = { recette, enfants, score };
     }
-    if (!meilleure) break;
-    restantes.delete(meilleure.recette);
-    if (meilleure.recette.conservation.congelMois === 0) nonCongelables++;
-    const affectation: Affectation = { recette: meilleure.recette, type, enfants: meilleure.enfants };
-    affectations.push(affectation);
-    for (const i of meilleure.enfants) {
-      obtenu[i]! += 1;
-      if (contientPoisson(meilleure.recette, ctx)) poissons[i]! += 1;
+    return meilleure;
+  };
+
+  const genresIntrouvables: Genre[] = [];
+  if (menu) {
+    // Chaque place garde son rang, pour que les autres plats ne changent ni d'ordre ni de couleur.
+    const places: Affectation[][] = menu.map(() => []);
+    const aPourvoir: { rang: number; enfants: number[]; genre?: Genre }[] = [];
+    menu.forEach((place, rang) => {
+      const voulus = profils.flatMap((p, i) => (place.enfants.includes(p.index) ? [i] : []));
+      const recette = place.id ? [...possibles.keys()].find((r) => r.id === place.id) : undefined;
+      const servis = recette ? voulus.filter((i) => possibles.get(recette)!.includes(i)) : [];
+      if (recette && servis.length) places[rang]!.push(ajouter(recette, servis));
+      const reste = voulus.filter((i) => !servis.includes(i));
+      if (reste.length) aPourvoir.push({ rang, enfants: reste, genre: place.genre });
+    });
+    const besoin = profils.map((p) => menu.filter((x) => x.enfants.includes(p.index)).length);
+    for (const { rang, enfants, genre } of aPourvoir) {
+      let reste = enfants;
+      while (reste.length) {
+        let choix = choisir((i) => reste.includes(i), besoin, genre);
+        if (!choix && genre) {
+          genresIntrouvables.push(genre);
+          choix = choisir((i) => reste.includes(i), besoin);
+        }
+        if (!choix) break;
+        places[rang]!.push(ajouter(choix.recette, choix.enfants));
+        reste = reste.filter((i) => !choix.enfants.includes(i));
+      }
     }
-    retenir(affectation);
+    affectations.push(...places.flat());
+  } else {
+    const besoin = profils.map((_, i) => Math.min(parEnfant, [...possibles.values()].filter((e) => e.includes(i)).length));
+    while (obtenu.some((n, i) => n < besoin[i]!)) {
+      const choix = choisir((i) => obtenu[i]! < besoin[i]!, besoin);
+      if (!choix) break;
+      affectations.push(ajouter(choix.recette, choix.enfants));
+    }
   }
 
   const manques = profils.flatMap((_, i) => (obtenu[i]! < parEnfant ? [{ enfant: i, obtenu: obtenu[i]! }] : []));
-  return { affectations, manques };
+  return { affectations, manques, genresIntrouvables };
 }

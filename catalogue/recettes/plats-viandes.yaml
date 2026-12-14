@@ -1,0 +1,789 @@
+# Déjeuners à la viande et à la volaille : plats familiaux revisités pour les petits
+# (lasagnes, strogonoff, yassa, colombo, basquaise, osso bucco, pastitsio, potée, chou farci…).
+# Quantités en grammes par portion de référence (12-24 mois). Viande et œuf cumulés : 26 g au plus.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+# Viandes toujours cuites à cœur, sans trace rosée ; œuf toujours bien pris. Jamais de sel, de cube de bouillon ni de sucre.
+# Maïs : toujours mixé ou écrasé avant 3 ans, jamais en grains entiers.
+
+# ---------- Toute l'année ----------
+
+- id: lasagnes-boeuf-champignons
+  nom: Lasagnes au bœuf et aux champignons, béchamel légère
+  type: dejeuner
+  ingredients:
+    - { id: pulpe-tomate, g: 65 }
+    - { id: champignon, g: 50 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: lasagnes, g: 22 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: lait, g: 50 }
+    - { id: maizena, g: 4 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Sauce au bœuf mijotée 15 min à la casserole ; lasagnes montées puis 30 à 35 min à 180 °C, couvertes de papier cuisson les 20 premières minutes pour que le dessus reste moelleux." }
+    - { methode: casserole, cuissonMin: 35, consigne: "Sans four, feuilles de lasagne cassées en morceaux et cuites 15 min à couvert dans la sauce au bœuf bien allongée d'eau, en remuant souvent ; béchamel et emmental ajoutés au service." }
+    - { methode: micro-ondes, cuissonMin: 30, consigne: "Champignons, oignon et bœuf émietté 6 min à couvert à 800 W en remuant à mi-cuisson, jusqu'à disparition de toute trace rosée, puis pulpe 3 min ; lasagnes montées dans un plat adapté avec une sauce bien fluide, 15 min à 600 W à couvert, puis 5 min de repos." }
+  ages:
+    m8-12: { note: "Lasagnes très cuites, écrasées à la fourchette avec la sauce." }
+    m12-24: { note: "Coupées en petits carrés fondants, sans bord sec." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Nettoyer les champignons et les émincer très finement. Éplucher l'oignon et le ciseler.
+    - Garder le bœuf haché au réfrigérateur jusqu'au dernier moment. Délayer la fécule dans le lait froid.
+    - Faire suer l'oignon et les champignons 5 min avec un filet d'eau. Ajouter le bœuf haché et le cuire en l'émiettant jusqu'à disparition de toute trace rosée.
+    - Ajouter la pulpe de tomate, les herbes de Provence et un verre d'eau, puis mijoter 10 min. La sauce doit rester fluide pour bien cuire les feuilles de lasagne.
+    - Chauffer le mélange de lait et de fécule en fouettant jusqu'à ce que la béchamel nappe la cuillère.
+    - Alterner dans le plat la sauce au bœuf, les feuilles de lasagne et la béchamel. Terminer par la béchamel et l'emmental. Cuire jusqu'à ce qu'une lame de couteau traverse les feuilles sans résistance.
+    - Laisser reposer 10 min avant de couper. Écraser la part des plus petits à la fourchette et couper de petits carrés pour les autres.
+
+- id: boeuf-strogonoff-doux-champignons
+  nom: Bœuf façon strogonoff doux aux champignons, riz
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 85 }
+    - { id: pulpe-tomate, g: 35, secondaire: true }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: riz, g: 26 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: creme-fraiche, g: 10, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Champignons et oignon 6 min avec un filet d'eau, bœuf émietté cuit jusqu'à disparition de toute trace rosée, puis pulpe de tomate et paprika 10 min à couvert ; riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Champignons et oignon 5 min à couvert à 800 W, puis bœuf émietté, pulpe et paprika 7 à 8 min en remuant toutes les 2 min, jusqu'à disparition de toute trace rosée ; riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Bœuf émietté saisi dans la cuve jusqu'à disparition de toute trace rosée, puis champignons, oignon, pulpe et un petit fond d'eau, 5 min sous pression ; riz cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Champignons en tout petits morceaux, riz bien cuit." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer les champignons et les émincer très finement. Éplucher l'oignon et le ciseler.
+    - Garder le bœuf haché au réfrigérateur jusqu'au dernier moment.
+    - Cuire le riz jusqu'à ce qu'il soit très tendre, puis l'égoutter.
+    - Faire suer les champignons et l'oignon avec un filet d'eau jusqu'à ce qu'ils aient réduit de moitié. Ajouter le bœuf haché et le cuire en l'émiettant jusqu'à disparition de toute trace rosée. Ajouter la pulpe de tomate et le paprika, puis mijoter 10 min à couvert.
+    - Incorporer la crème fraîche et le persil ciselé hors du feu. Mixer la sauce avec le riz pour les plus petits. Servir la sauce sur le riz pour les grands.
+
+- id: quesadillas-poulet-mais-poivron
+  nom: Quesadillas fondantes au poulet, maïs et poivron
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 55 }
+    - { id: mais, g: 40 }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: tortilla-ble, g: 35 }
+    - { id: poulet, g: 20 }
+    - { id: mozzarella, g: 14, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Garniture 15 min à couvert à feu moyen avec un filet d'eau ; quesadillas 2 à 3 min par face dans une poêle antiadhésive sèche, jusqu'à ce que la mozzarella soit fondue." }
+    - { methode: four, cuissonMin: 28, consigne: "Garniture 15 min à couvert à la casserole ; quesadillas 8 à 10 min à 200 °C sur plaque, retournées à mi-cuisson." }
+    - { methode: micro-ondes, cuissonMin: 13, consigne: "Poivron et oignon 4 min à couvert à 800 W avec 2 c. à s. d'eau, puis poulet, pulpe et maïs 5 min en remuant à mi-cuisson, poulet blanc à cœur ; quesadillas 1 min à 800 W, une par une, plus moelleuses que dorées." }
+  ages:
+    m36+: { note: "Quesadillas coupées en triangles, servies tièdes." }
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Peler le poivron à l'économe, l'épépiner et le couper en dés de 5 mm. Éplucher l'oignon et le ciseler.
+    - Couper le poulet en dés de 5 mm. Rincer et égoutter le maïs, puis l'écraser grossièrement à la fourchette. Couper la mozzarella en tout petits dés et l'égoutter.
+    - Cuire le poivron et l'oignon à couvert avec un filet d'eau jusqu'à ce qu'ils soient fondants. Ajouter le poulet, le maïs, la pulpe de tomate et le paprika, puis cuire jusqu'à ce que le poulet soit blanc à cœur et la garniture presque sèche.
+    - Étaler la garniture et la mozzarella sur la moitié de chaque tortilla. Replier les tortillas en appuyant légèrement. Faire dorer les quesadillas des deux côtés jusqu'à ce que la mozzarella soit fondue.
+    - Laisser tiédir 5 min, car la mozzarella fondue est brûlante. Couper chaque quesadilla en triangles.
+
+- id: yassa-doux-poulet-haricots-verts
+  nom: Yassa doux de poulet au citron, haricots verts et riz
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 90 }
+    - { id: oignon, g: 40 }
+    - { id: riz, g: 26 }
+    - { id: poulet, g: 20 }
+    - { id: citron, g: 4, secondaire: true }
+    - { id: ail, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 32, consigne: "Oignons 18 min à couvert à feu doux avec un fond d'eau, puis poulet, ail et jus de citron 12 min ; haricots verts 15 min à l'eau frémissante et riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Oignons et 4 c. à s. d'eau 7 min à couvert à 800 W, puis poulet, ail et jus de citron 5 min en remuant à mi-cuisson, poulet blanc à cœur ; haricots verts 9 à 10 min à couvert avec un fond d'eau ; riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Oignons, poulet, ail, jus de citron et un fond d'eau dans la cuve, haricots verts dans le panier au-dessus, 8 min sous pression ; riz cuit à part." }
+  ages:
+    m6-8: { note: "Mixer finement, les haricots verts peuvent être filandreux." }
+    m8-12: { note: "Haricots verts très cuits, poulet haché finement." }
+    m12-24: { note: "Haricots verts en tronçons fondants, poulet effiloché dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les oignons et les émincer très finement. Éplucher l'ail et l'écraser.
+    - Équeuter les haricots verts et les couper en tronçons de 1 cm. Couper le poulet en dés de 1 cm. Presser le citron et retirer les pépins.
+    - Cuire les oignons à couvert et à feu doux avec un fond d'eau, sans les laisser colorer, jusqu'à ce qu'ils soient confits. Ajouter le poulet, l'ail et le jus de citron, puis cuire jusqu'à ce que le poulet soit blanc à cœur.
+    - Cuire les haricots verts jusqu'à ce qu'ils s'écrasent entre deux doigts. Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Mixer finement le poulet, les oignons, les haricots verts et le riz pour les plus petits. Servir le riz nappé de sauce, en morceaux fondants, pour les grands.
+
+- id: veloute-mais-dinde-pdt
+  nom: Velouté-repas de maïs doux, dinde effilochée et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: mais, g: 75 }
+    - { id: poireau, g: 35, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: dinde, g: 20 }
+    - { id: lait, g: 35 }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 10
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Poireau et pommes de terre 10 min dans l'eau frémissante à hauteur, puis dinde, maïs et thym 12 à 15 min à couvert ; lait ajouté au moment de mixer." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Poireau et pommes de terre avec un fond d'eau 8 min à couvert à 800 W, puis dinde, maïs et thym 6 à 7 min en remuant à mi-cuisson ; vérifier que la dinde est blanche à cœur ; lait ajouté au moment de mixer." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Légumes, dinde et thym avec de l'eau à mi-hauteur, 7 min sous pression ; lait ajouté au moment de mixer." }
+  ages:
+    m6-8: { note: "Mixer longuement et passer au tamis si des peaux de maïs se sentent encore." }
+    m8-12: { texture: mixe-epais, note: "Aucun grain de maïs entier." }
+    m12-24: { texture: mixe-epais, note: "Aucun grain de maïs entier ; ajouter des dés fondants de pomme de terre et de dinde effilochée." }
+    m24-36: { texture: mixe-epais, note: "Aucun grain de maïs entier ; ajouter des dés de pomme de terre et de dinde." }
+    m36+: { note: "Soupe mixée en partie, avec des dés de pomme de terre et de dinde." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver soigneusement le poireau et l'émincer finement. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Couper la dinde en dés de 1 cm. Rincer et égoutter le maïs.
+    - Cuire le poireau et les pommes de terre 10 min avec de l'eau à hauteur. Ajouter la dinde, le maïs et le thym, puis cuire jusqu'à ce que les pommes de terre soient fondantes et la dinde blanche à cœur.
+    - Prélever quelques dés de pomme de terre et de dinde pour les enfants qui mangent des morceaux. Mixer longuement le reste avec le lait, jusqu'à ce qu'il ne reste aucun grain de maïs entier.
+    - Ajuster l'épaisseur avec l'eau de cuisson, en gardant une texture épaisse pour les plus petits. Ajouter les dés réservés dans l'assiette des plus grands.
+
+- id: agneau-flageolets-haricots-verts
+  nom: Agneau fondant aux flageolets et haricots verts
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 90 }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: flageolets, g: 25 }
+    - { id: pomme-de-terre, g: 45 }
+    - { id: agneau, g: 18 }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 60, consigne: "Agneau, oignon, ail et thym 35 min à couvert à feu doux avec un fond d'eau, puis pulpe, pommes de terre et haricots verts 20 min ; flageolets ajoutés les 5 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 25, consigne: "Agneau, oignon, ail, thym et un fond d'eau 12 min sous pression, puis pulpe, pommes de terre et haricots verts 6 min sous pression ; flageolets réchauffés 3 min à découvert." }
+    - { methode: four, cuissonMin: 85, consigne: "Agneau, oignon, ail, thym et un verre d'eau 45 min à 160 °C en cocotte couverte, puis pulpe, pommes de terre et haricots verts 35 min ; flageolets ajoutés les 5 dernières minutes." }
+  ages:
+    m6-8: { note: "Mixer finement, la peau des flageolets ne doit plus se sentir." }
+    m8-12: { note: "Flageolets écrasés finement, agneau haché après cuisson." }
+    m12-24: { note: "Flageolets écrasés à la fourchette, agneau effiloché." }
+    m24-36: { note: "Flageolets légèrement écrasés, agneau en tout petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Dégraisser l'agneau et le couper en dés de 1 cm. Éplucher l'oignon et l'ail, puis les émincer finement.
+    - Éplucher les pommes de terre et les couper en dés de 1 cm. Équeuter les haricots verts et les couper en tronçons de 1 cm. Rincer et égoutter les flageolets.
+    - Mijoter l'agneau, l'oignon, l'ail et le thym à couvert avec un fond d'eau, jusqu'à ce que la viande commence à s'attendrir. Ajouter la pulpe de tomate, les pommes de terre et les haricots verts, puis cuire jusqu'à ce que les légumes soient fondants et l'agneau cuit à cœur. Ajouter les flageolets et mijoter encore 5 min.
+    - Mixer finement pour les plus petits. Écraser à la fourchette ou servir en morceaux fondants pour les grands.
+
+- id: poulet-ananas-poivron-riz
+  nom: Sauté de poulet à l'ananas et au poivron, riz
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 70 }
+    - { id: petits-pois, g: 30, secondaire: true }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ananas, g: 25 }
+    - { id: riz, g: 26 }
+    - { id: poulet, g: 20 }
+    - { id: maizena, g: 1.5, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon et poivron 10 min à couvert avec un filet d'eau, puis poulet, ananas et pulpe 8 min, petits pois et fécule délayée les 5 dernières minutes ; riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Oignon et poivron 5 min à couvert à 800 W avec 3 c. à s. d'eau, puis poulet, ananas, pulpe, petits pois et fécule délayée 7 à 8 min en remuant 2 fois ; vérifier que le poulet est blanc à cœur ; riz cuit à part." }
+    - { methode: poele, cuissonMin: 22, consigne: "Oignon et poivron 8 min à couvert avec un filet d'eau, puis poulet et ananas 7 min en remuant, pulpe, petits pois et fécule délayée 5 min ; riz cuit à part." }
+  ages:
+    m8-12: { note: "Ananas, poivron et poulet hachés très finement puis écrasés avec le riz." }
+    m12-24: { note: "Ananas et poulet en tout petits morceaux, petits pois écrasés à la fourchette." }
+    m24-36: { note: "Poulet et ananas en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Peler le poivron à l'économe, l'épépiner et le couper en dés de 5 mm. Éplucher l'oignon et le ciseler.
+    - Éplucher l'ananas, retirer le cœur fibreux et couper la chair en dés de 5 mm. Couper le poulet en dés de 1 cm. Délayer la fécule dans un peu d'eau froide.
+    - Cuire le riz jusqu'à ce qu'il soit très tendre, puis l'égoutter.
+    - Cuire l'oignon et le poivron à couvert avec un filet d'eau jusqu'à ce qu'ils soient fondants. Ajouter le poulet, l'ananas et la pulpe de tomate, puis cuire 8 min en remuant. Ajouter les petits pois et la fécule délayée, puis mijoter jusqu'à ce que la sauce épaississe et que le poulet soit blanc à cœur.
+    - Servir la sauce sur le riz. Hacher puis écraser la part des plus petits, laisser en dés pour les grands.
+
+- id: croque-monsieur-jambon-epinards
+  nom: Croque-monsieur moelleux au jambon, épinards et champignons en béchamel
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 65 }
+    - { id: champignon, g: 45 }
+    - { id: pain, g: 30 }
+    - { id: jambon, g: 14 }
+    - { id: lait, g: 35 }
+    - { id: maizena, g: 3 }
+    - { id: emmental, g: 6, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 24, consigne: "Garniture 12 min à la casserole ; croque-monsieur 10 à 12 min à 190 °C dans un plat, couverts de papier cuisson à mi-cuisson pour rester moelleux." }
+    - { methode: poele, cuissonMin: 20, consigne: "Garniture 12 min à la casserole ; croque-monsieur 3 à 4 min par face à feu doux et à couvert, dans une poêle antiadhésive sèche." }
+    - { methode: airfryer, cuissonMin: 20, consigne: "Garniture 12 min à la casserole ; croque-monsieur 6 à 8 min à 180 °C, retournés à mi-cuisson." }
+  ages:
+    m12-24: { note: "Croque-monsieur sans croûte, bien imbibé de garniture, en tout petits morceaux moelleux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer les champignons et les émincer très finement. Décongeler les épinards et les presser pour retirer l'eau.
+    - Couper le jambon en dés de 5 mm. Retirer la croûte du pain de mie. Délayer la fécule dans le lait froid.
+    - Cuire les champignons et les épinards à couvert jusqu'à ce que les champignons soient bien tendres. Ajouter le mélange de lait et de fécule, puis mijoter 2 min en remuant, jusqu'à ce que la garniture soit crémeuse.
+    - Étaler la garniture, le jambon et l'emmental sur la moitié des tranches de pain. Refermer avec les autres tranches en appuyant légèrement. Faire dorer les croque-monsieur jusqu'à ce que l'emmental soit fondu et le cœur bien chaud.
+    - Laisser tiédir 5 min, car la garniture est brûlante. Couper en tout petits morceaux moelleux pour les plus petits, en triangles pour les grands.
+
+# ---------- Printemps : asperges, navets nouveaux, petits pois ----------
+
+- id: orzotto-poulet-asperges-citron
+  nom: Orzotto de petites pâtes au poulet, asperges et citron
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 95 }
+    - { id: petits-pois, g: 30, secondaire: true }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: petites-pates, g: 27 }
+    - { id: poulet, g: 20 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Échalote, asperges et poulet 6 min à couvert avec un filet d'eau, puis petites pâtes et eau chaude versée louche par louche, 12 min à feu doux en remuant ; petits pois ajoutés les 5 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Échalote, asperges et poulet 5 min à couvert à 800 W avec 3 c. à s. d'eau, puis petites pâtes, petits pois et 2,5 fois le volume des pâtes en eau chaude, 10 min en remuant 2 fois ; vérifier que le poulet est blanc à cœur." }
+    - { methode: autocuiseur, cuissonMin: 9, consigne: "Échalote, asperges, poulet, petits pois, petites pâtes et 2 fois leur volume d'eau, 5 min sous pression ; comté et citron ajoutés ensuite." }
+  ages:
+    m6-8: { note: "Mixer finement, les asperges sont fibreuses." }
+    m8-12: { note: "Asperges très cuites, écrasées avec les pâtes." }
+    m12-24: { note: "Asperges en fins tronçons fondants, petits pois écrasés, poulet effiloché." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, les éplucher et les couper en tronçons de 5 mm. Éplucher l'échalote et la ciseler.
+    - Couper le poulet en dés de 1 cm. Presser le citron et retirer les pépins.
+    - Cuire l'échalote, les asperges et le poulet 6 min à couvert avec un filet d'eau. Ajouter les petites pâtes et verser l'eau chaude peu à peu en remuant. Ajouter les petits pois et cuire jusqu'à ce que les asperges et les pâtes soient très tendres et le poulet blanc à cœur.
+    - Incorporer le comté, le jus de citron et la ciboulette ciselée hors du feu. Mixer finement pour les plus petits. Servir crémeux, en morceaux fondants, pour les grands.
+
+- id: fricassee-dinde-navets-petits-pois
+  nom: Fricassée de dinde aux navets nouveaux et petits pois, sauce à la ciboulette
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 75 }
+    - { id: petits-pois, g: 45 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: dinde, g: 20 }
+    - { id: creme-fraiche, g: 8, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Navets, pommes de terre et échalote 12 min à couvert avec un fond d'eau, dinde ajoutée pour 12 min, petits pois les 6 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Navets, pommes de terre et échalote 22 min à la vapeur, dinde ajoutée les 12 dernières minutes, petits pois les 6 dernières." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Navets, pommes de terre, échalote et 4 c. à s. d'eau 9 min à couvert à 800 W, puis dinde et petits pois 6 à 7 min en remuant à mi-cuisson ; vérifier que la dinde est blanche à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Petits pois bien écrasés, dinde hachée finement." }
+    m12-24: { note: "Petits pois écrasés à la fourchette, navets en dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les navets et les couper en dés de 1 cm. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Éplucher l'échalote et la ciseler. Couper la dinde en dés de 1 cm.
+    - Cuire les navets, les pommes de terre et l'échalote jusqu'à ce qu'ils commencent à s'attendrir. Ajouter la dinde puis les petits pois, et cuire jusqu'à ce que les légumes soient fondants et la dinde blanche à cœur.
+    - Lier avec la crème fraîche, la ciboulette ciselée et un peu d'eau de cuisson. Mixer pour les plus petits. Écraser les petits pois pour les moins de 2 ans et laisser la fricassée en morceaux pour les grands.
+
+- id: pancakes-petits-pois-dinde-asperges
+  nom: Pancakes salés aux petits pois et à la dinde, asperges fondantes
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 75 }
+    - { id: petits-pois, g: 50 }
+    - { id: farine, g: 20 }
+    - { id: levure-chimique, g: 0.8 }
+    - { id: oeuf, g: 8 }
+    - { id: lait, g: 22 }
+    - { id: dinde, g: 16 }
+    - { id: menthe, g: 0.5, secondaire: true }
+    - { id: huile-colza, g: 2 }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Dinde et petits pois 8 min à couvert à la casserole avec un fond d'eau ; asperges 12 min à l'eau frémissante ; pancakes 2 à 3 min par face à feu doux dans une poêle légèrement huilée, jusqu'à ce que le centre soit bien pris." }
+    - { methode: four, cuissonMin: 30, consigne: "Dinde, petits pois et asperges cuits à l'eau ou à la vapeur ; petits tas de pâte aplatis sur papier cuisson huilé, 12 à 14 min à 190 °C, retournés à mi-cuisson, jusqu'à ce que le centre soit bien pris." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Pancakes en bâtonnets moelleux faciles à saisir, asperges écrasées." }
+    m12-24: { note: "Pancakes en petits morceaux moelleux, asperges en tronçons très tendres." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, les éplucher et les couper en tronçons de 1 cm. Couper la dinde en dés de 5 mm.
+    - Mélanger la farine et la levure chimique. Ajouter l'œuf battu et le lait, puis fouetter jusqu'à obtenir une pâte épaisse et lisse.
+    - Cuire la dinde et les petits pois jusqu'à ce que la dinde soit blanche à cœur. Égoutter la dinde et les petits pois, puis les mixer ou les écraser finement avec la menthe. Incorporer ce mélange à la pâte.
+    - Cuire les asperges jusqu'à ce qu'elles s'écrasent entre deux doigts. Cuire des pancakes de 6 cm sur une surface légèrement huilée, jusqu'à ce que le centre soit bien pris, sans partie humide.
+    - Couper les pancakes en bâtonnets pour les plus petits et les laisser entiers pour les grands. Servir avec les asperges, écrasées pour les moins de 1 an.
+
+- id: petits-pains-viande-epinards-navets
+  nom: Petits pains de viande au bœuf et aux épinards, écrasé de navets nouveaux
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 70 }
+    - { id: epinards, g: 35 }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: boeuf-hache, g: 18 }
+    - { id: oeuf, g: 6 }
+    - { id: flocons-avoine, g: 7 }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Petits pains nappés de pulpe 25 à 28 min à 180 °C dans un plat, jusqu'à disparition de toute trace rosée à cœur (70 °C au thermomètre) ; navets et pommes de terre 20 min à l'eau ou à la vapeur." }
+    - { methode: casserole, cuissonMin: 28, consigne: "Petits pains 22 à 25 min à couvert à feu doux dans la pulpe allongée d'un verre d'eau, retournés à mi-cuisson, jusqu'à disparition de toute trace rosée à cœur ; navets et pommes de terre 20 min à l'eau dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Navets, pommes de terre et 4 c. à s. d'eau 11 min à couvert à 800 W ; petits pains nappés de pulpe 7 à 8 min à couvert à 800 W, retournés à mi-cuisson, puis 2 min de repos, jusqu'à disparition de toute trace rosée à cœur." }
+  ages:
+    m8-12: { note: "Pain de viande émietté finement dans l'écrasé de navets." }
+    m12-24: { note: "Pain de viande en petits cubes moelleux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les navets et les couper en dés de 1 cm. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Décongeler les épinards et les presser pour retirer l'eau. Éplucher l'oignon et le râper finement.
+    - Mélanger le bœuf haché, les épinards, l'oignon, l'œuf battu et les flocons d'avoine, puis laisser gonfler 10 min au frais. Façonner des petits pains de 3 cm d'épaisseur, de la taille d'une demi-paume. Se laver les mains après avoir manipulé la viande crue.
+    - Napper les petits pains de pulpe de tomate et les cuire jusqu'à ce qu'ils soient fermes, sans aucune trace rosée à cœur. Cuire les navets et les pommes de terre jusqu'à ce qu'ils soient fondants.
+    - Écraser les navets et les pommes de terre à la fourchette avec un peu d'eau de cuisson. Émietter la viande dans l'écrasé pour les plus petits, la couper en cubes moelleux ou en tranches pour les grands.
+
+# ---------- Été : poivron, tomate, courgette, aubergine ----------
+
+- id: poulet-basquaise-doux-pdt
+  nom: Poulet basquaise doux et pommes de terre fondantes
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 60 }
+    - { id: tomate, g: 60 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: poulet, g: 20 }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Oignon, ail et poivron 8 min à couvert avec un filet d'eau, puis tomates, pommes de terre et thym 12 min ; poulet ajouté pour 12 à 15 min à feu doux." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Oignon, ail, poivron, tomates et pommes de terre 12 min à couvert à 800 W en remuant à mi-cuisson, puis poulet et thym 6 à 7 min ; vérifier que le poulet est blanc à cœur." }
+    - { methode: autocuiseur, cuissonMin: 13, consigne: "Tout dans la cuve avec un petit fond d'eau, 7 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Poivron et tomate sans peau, poulet effiloché dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Peler le poivron à l'économe, l'épépiner et le couper en dés de 1 cm. Peler les tomates, les épépiner et les couper en dés.
+    - Éplucher les pommes de terre et les couper en dés de 1 cm. Éplucher l'oignon et l'ail, puis les émincer finement. Couper le poulet en dés de 1 cm.
+    - Cuire l'oignon, l'ail et le poivron à couvert avec un filet d'eau jusqu'à ce qu'ils soient souples. Ajouter les tomates, les pommes de terre et le thym, puis mijoter à couvert jusqu'à ce que les pommes de terre commencent à s'attendrir. Ajouter le poulet et cuire jusqu'à ce qu'il soit blanc à cœur et que les légumes soient fondants.
+    - Mixer pour les plus petits. Écraser à la fourchette ou servir en morceaux fondants pour les grands.
+
+- id: colombo-doux-porc-courgette
+  nom: Colombo doux de porc à la courgette et à la patate douce
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 90 }
+    - { id: aubergine, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: patate-douce, g: 65 }
+    - { id: porc, g: 20 }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: cumin, g: 0.1, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Porc, oignon, curcuma, cumin et thym 12 min à couvert avec un fond d'eau, puis patate douce, courgette et aubergine 20 min à feu doux." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Porc, oignon, épices, légumes et un petit fond d'eau, 8 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Patate douce, aubergine, oignon et 4 c. à s. d'eau 8 min à couvert à 800 W, puis porc, courgette et épices 9 à 10 min en remuant 2 fois ; vérifier que le porc est cuit à cœur, sans trace rosée." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Porc haché finement ou effiloché, légumes en dés fondants." }
+    m24-36: { note: "Porc en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver la courgette et la couper en dés de 1 cm. Éplucher l'aubergine et la couper en dés de 1 cm.
+    - Éplucher la patate douce et la couper en dés de 1 cm. Éplucher l'oignon et le ciseler. Couper le porc en dés de 1 cm. Presser le citron et retirer les pépins.
+    - Cuire le porc et l'oignon à couvert avec le curcuma, le cumin, le thym et un fond d'eau. Ajouter la patate douce, la courgette et l'aubergine, puis mijoter jusqu'à ce que les légumes soient fondants et le porc cuit à cœur, sans trace rosée.
+    - Ajouter le jus de citron hors du feu. Mixer pour les plus petits. Écraser à la fourchette ou servir en morceaux fondants pour les grands.
+
+- id: brochettes-sans-pique-poulet-yaourt
+  nom: Brochettes sans pique de poulet au yaourt, courgette et poivron, boulgour
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 75 }
+    - { id: poivron, g: 55 }
+    - { id: boulgour, g: 25 }
+    - { id: poulet, g: 20 }
+    - { id: yaourt, g: 15 }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: huile-olive, g: 3 }
+    - { id: paprika, g: 0.3, secondaire: true }
+    - { id: menthe, g: 0.5, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Courgette et poivron 10 min à 200 °C sur plaque, couverts de papier cuisson, puis poulet ajouté 12 à 15 min à découvert ; boulgour cuit à part dans 2 fois son volume d'eau." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "Courgette et poivron 6 min à 180 °C, puis poulet ajouté 10 à 12 min, en secouant à mi-cuisson ; boulgour cuit à part." }
+    - { methode: poele, cuissonMin: 22, consigne: "Courgette et poivron 12 min à couvert avec un filet d'eau, puis poulet 8 à 10 min à feu moyen en remuant ; boulgour cuit à part." }
+  ages:
+    m12-24: { note: "Poulet effiloché ou en tout petits dés, légumes très fondants, boulgour bien cuit." }
+    m24-36: { note: "Poulet et légumes en petits dés, toujours sans pique." }
+    m36+: { note: "Dés alignés dans l'assiette comme une brochette, toujours sans pique." }
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Couper le poulet en dés de 1 cm. Presser le citron et retirer les pépins. Mélanger le poulet avec le yaourt, le paprika et la moitié du jus de citron. Laisser mariner 30 min au réfrigérateur si possible.
+    - Laver la courgette et la couper en dés de 1 cm. Peler le poivron à l'économe, l'épépiner et le couper en carrés de 1 cm. Enrober la courgette et le poivron d'huile d'olive.
+    - Cuire la courgette et le poivron jusqu'à ce qu'ils s'écrasent entre deux doigts. Ajouter le poulet mariné et cuire jusqu'à ce qu'il soit blanc à cœur. Jeter le reste de marinade crue.
+    - Cuire le boulgour jusqu'à ce que les grains soient très tendres, puis l'égoutter.
+    - Ajouter le reste du jus de citron et la menthe ciselée au boulgour. Aligner les dés de poulet et de légumes dans l'assiette comme une brochette, sans jamais utiliser de pique. Effilocher le poulet et écraser un peu les légumes pour les plus petits.
+
+- id: pastitsio-doux-agneau-aubergine
+  nom: Pastitsio doux, gratin grec de macaronis à l'agneau et à l'aubergine
+  type: dejeuner
+  ingredients:
+    - { id: aubergine, g: 75 }
+    - { id: pulpe-tomate, g: 40 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pates, g: 26 }
+    - { id: agneau, g: 18 }
+    - { id: lait, g: 45 }
+    - { id: maizena, g: 4 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 22
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Sauce à l'agneau 25 min à couvert à la casserole et pâtes cuites à l'eau ; gratin monté puis 20 à 25 min à 180 °C." }
+    - { methode: casserole, cuissonMin: 32, consigne: "Sans four, sauce à l'agneau 25 min à couvert à feu doux, pâtes cuites à part, béchamel nappée au service et emmental fondu 2 min à couvert." }
+    - { methode: micro-ondes, cuissonMin: 24, consigne: "Aubergine, oignon et 3 c. à s. d'eau 6 min à couvert à 800 W, puis agneau émietté et pulpe 9 à 10 min en remuant toutes les 3 min, jusqu'à disparition de toute trace rosée ; pâtes cuites à part ; gratin monté 4 à 5 min à 800 W à couvert." }
+  ages:
+    m8-12: { note: "Pâtes très cuites, gratin écrasé à la fourchette." }
+    m12-24: { note: "Macaronis coupés en petits morceaux, dessus du gratin sans croûte dure." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher l'aubergine et la couper en dés de 5 mm. Éplucher l'oignon et le ciseler.
+    - Dégraisser l'agneau et le hacher finement, au couteau ou au robot. Délayer la fécule dans le lait froid.
+    - Cuire l'agneau et l'oignon avec un filet d'eau, en émiettant la viande jusqu'à disparition de toute trace rosée. Ajouter l'aubergine, la pulpe de tomate, la cannelle et un demi-verre d'eau, puis mijoter jusqu'à ce que l'aubergine soit fondante.
+    - Cuire les pâtes un peu plus longtemps que pour les adultes, puis les égoutter. Chauffer le mélange de lait et de fécule en fouettant jusqu'à ce que la béchamel épaississe.
+    - Étaler les pâtes dans le plat, puis la sauce à l'agneau. Napper de béchamel et parsemer d'emmental. Gratiner jusqu'à ce que le dessus soit doré.
+    - Laisser tiédir 10 min avant de servir. Écraser la part des plus petits à la fourchette, couper les macaronis en petits morceaux pour les moins de 2 ans.
+
+- id: gratin-polenta-mais-boeuf-poivron
+  nom: Gratin tex-mex doux, bœuf et poivron sous croûte de polenta au maïs
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 65 }
+    - { id: pulpe-tomate, g: 45 }
+    - { id: mais, g: 30 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: polenta, g: 24 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: huile-olive, g: 3 }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 48, consigne: "Sauce au bœuf 20 min à la casserole et polenta au maïs cuite 5 min ; gratin monté puis 20 à 25 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, sauce au bœuf 20 min à couvert, polenta au maïs cuite 5 min dans une autre casserole et servie crémeuse sous la sauce." }
+    - { methode: micro-ondes, cuissonMin: 24, consigne: "Poivron et oignon 5 min à couvert à 800 W avec 2 c. à s. d'eau, puis bœuf émietté, pulpe et cumin 8 min en remuant toutes les 2 min, jusqu'à disparition de toute trace rosée ; polenta, maïs mixé et eau 5 min dans un grand bol en remuant chaque minute ; gratin monté 3 min." }
+  ages:
+    m8-12: { note: "Maïs finement mixé dans la polenta, gratin écrasé à la fourchette." }
+    m12-24: { note: "Maïs finement mixé, jamais en grains entiers ; croûte coupée en petits morceaux moelleux." }
+    m24-36: { note: "Maïs finement mixé, jamais en grains entiers." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Peler le poivron à l'économe, l'épépiner et le couper en dés de 5 mm. Éplucher l'oignon et le ciseler. Garder le bœuf haché au réfrigérateur jusqu'au dernier moment.
+    - Rincer et égoutter le maïs, puis le mixer avec un peu d'eau jusqu'à obtenir une purée lisse. Sans mixeur, écraser le maïs à la fourchette sans laisser un seul grain entier.
+    - Cuire le bœuf haché et l'oignon avec un filet d'eau, en émiettant la viande jusqu'à disparition de toute trace rosée. Ajouter le poivron, la pulpe de tomate et le cumin, puis mijoter à couvert jusqu'à ce que le poivron soit fondant.
+    - Verser la polenta en pluie dans 4 fois son volume d'eau frémissante avec la purée de maïs, puis cuire 5 min en remuant. Étaler la sauce au bœuf dans le plat et la recouvrir de polenta. Arroser la polenta d'huile d'olive et gratiner jusqu'à ce que le dessus soit doré.
+    - Laisser tiédir 10 min avant de servir. Écraser la part des plus petits à la fourchette avec la sauce, servir en parts pour les grands.
+
+# ---------- Automne : fenouil, chou-fleur, brocoli, butternut, champignons ----------
+
+- id: osso-bucco-doux-veau-fenouil
+  nom: Veau façon osso bucco doux au fenouil, polenta fondante
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 85 }
+    - { id: pulpe-tomate, g: 45 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: polenta, g: 23 }
+    - { id: veau, g: 20 }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 40, consigne: "Veau, oignon, ail, fenouil, pulpe et un demi-verre d'eau 35 à 40 min à couvert à feu doux ; polenta cuite 5 min dans 4 fois son volume d'eau, en remuant." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Veau, oignon, ail, fenouil, pulpe et un petit fond d'eau, 12 min sous pression ; polenta cuite à part." }
+    - { methode: four, cuissonMin: 70, consigne: "Veau, oignon, ail, fenouil, pulpe et un verre d'eau 1 h 10 à 160 °C en cocotte couverte ; polenta cuite à part." }
+  ages:
+    m6-8: { note: "Mixer finement, le fenouil est filandreux." }
+    m8-12: { note: "Veau et fenouil hachés finement, puis écrasés dans la polenta." }
+    m12-24: { note: "Veau effiloché, fenouil en dés très fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le fenouil, retirer la base et les parties dures, puis le couper en dés de 5 mm. Éplucher l'oignon et l'ail, puis les émincer finement.
+    - Couper le veau en dés de 1 cm. Presser le citron et retirer les pépins.
+    - Mijoter le veau, l'oignon, l'ail, le fenouil et la pulpe de tomate à couvert avec un peu d'eau, jusqu'à ce que le fenouil soit très fondant et que le veau, cuit à cœur, s'effiloche.
+    - Verser la polenta en pluie dans l'eau frémissante et la cuire en remuant jusqu'à ce qu'elle soit fondante.
+    - Ajouter le jus de citron et le persil ciselé à la sauce hors du feu. Détendre la polenta avec un peu d'eau chaude, car elle fige en refroidissant. Mixer la sauce et la polenta ensemble pour les plus petits. Servir la polenta nappée de veau effiloché pour les grands.
+
+- id: dinde-shawarma-doux-chou-fleur
+  nom: Dinde façon shawarma doux, chou-fleur et pommes de terre, sauce sésame-citron
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: dinde, g: 20 }
+    - { id: puree-sesame, g: 5, secondaire: true }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Chou-fleur, pommes de terre et oignon avec 3 c. à s. d'eau 20 min à 200 °C sur plaque, couverts de papier cuisson, puis dinde ajoutée 12 à 15 min." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Pommes de terre, chou-fleur et oignon 12 min à couvert avec un fond d'eau, puis dinde ajoutée 12 min à feu doux." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Pommes de terre, chou-fleur, oignon et 4 c. à s. d'eau 9 min à couvert à 800 W, puis dinde 6 à 7 min en remuant à mi-cuisson ; vérifier que la dinde est blanche à cœur." }
+  ages:
+    m6-8: { note: "Purée de sésame bien délayée dans la part mixée, jamais pure à la cuillère." }
+    m8-12: { note: "Légumes cuits à couvert pour rester fondants, dinde hachée finement." }
+    m12-24: { note: "Chou-fleur très tendre, dinde effilochée, sauce mélangée aux légumes." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Détailler le chou-fleur en fleurettes de 2 cm. Éplucher les pommes de terre et les couper en dés de 1 cm. Éplucher l'oignon et l'émincer finement.
+    - Couper la dinde en fines lanières. Presser le citron et retirer les pépins. Enrober la dinde de cumin, de paprika et de la moitié du jus de citron.
+    - Cuire le chou-fleur, les pommes de terre et l'oignon jusqu'à ce qu'une pointe de couteau s'enfonce facilement. Ajouter la dinde et cuire jusqu'à ce qu'elle soit blanche à cœur et que les légumes soient fondants.
+    - Délayer la purée de sésame avec le reste du jus de citron et un peu d'eau tiède, jusqu'à obtenir une sauce lisse et coulante. Mixer les légumes, la dinde et la sauce pour les plus petits. Servir en morceaux nappés de sauce pour les grands.
+
+- id: mini-pizzas-dinde-brocoli
+  nom: Mini-pizzas maison à la dinde, au brocoli et à la mozzarella
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 80 }
+    - { id: pulpe-tomate, g: 30 }
+    - { id: farine, g: 26 }
+    - { id: levure-chimique, g: 1 }
+    - { id: yaourt, g: 17 }
+    - { id: huile-olive, g: 3 }
+    - { id: dinde, g: 20 }
+    - { id: mozzarella, g: 12, secondaire: true }
+    - { id: herbes-provence, g: 0.1, secondaire: true }
+  preparationMin: 22
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 27, consigne: "Brocoli et dinde 12 min à couvert à la casserole avec un fond d'eau ; mini-pizzas 12 à 15 min à 200 °C sur plaque." }
+    - { methode: airfryer, cuissonMin: 24, consigne: "Brocoli et dinde 12 min à couvert à la casserole avec un fond d'eau ; mini-pizzas 8 à 10 min à 180 °C, en plusieurs fournées." }
+    - { methode: poele, cuissonMin: 30, consigne: "Brocoli et dinde 12 min à couvert à la casserole avec un fond d'eau ; disques de pâte 4 min à feu doux dans une poêle antiadhésive, retournés, garnis, puis 6 à 8 min à couvert, jusqu'à ce que la pâte soit cuite à cœur." }
+  ages:
+    m12-24: { note: "Pizza en petits morceaux moelleux, sans bord dur, brocoli écrasé sur la pâte." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Mélanger la farine et la levure chimique dans un saladier. Ajouter le yaourt et l'huile d'olive, puis pétrir 2 min jusqu'à obtenir une boule souple. Laisser reposer la pâte 10 min sous un torchon.
+    - Détailler le brocoli en très petites fleurettes. Couper la dinde en dés de 5 mm. Couper la mozzarella en tout petits dés et l'égoutter.
+    - Cuire le brocoli et la dinde jusqu'à ce que le brocoli soit très tendre et la dinde blanche à cœur. Égoutter le brocoli et la dinde, puis écraser grossièrement le brocoli.
+    - Étaler la pâte en disques de 10 cm de diamètre et de 5 mm d'épaisseur. Garnir les disques de pulpe de tomate, d'herbes de Provence, de brocoli, de dinde et de mozzarella. Cuire jusqu'à ce que la pâte soit gonflée et cuite à cœur, en la gardant moelleuse.
+    - Laisser tiédir 5 min, car la mozzarella fondue est brûlante. Retirer les bords durs et couper en petits morceaux pour les moins de 2 ans, en parts pour les grands.
+
+- id: nids-butternut-boeuf-quinoa
+  nom: Nids de butternut au bœuf, champignons et quinoa
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 110 }
+    - { id: champignon, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: quinoa, g: 21 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Butternut 35 min à 200 °C dans un plat couvert avec un fond d'eau ; quinoa cuit à part ; champignons, oignon et bœuf émietté 12 min à la casserole, jusqu'à disparition de toute trace rosée." }
+    - { methode: casserole, cuissonMin: 28, consigne: "Butternut 18 à 20 min à couvert avec un fond d'eau ; quinoa cuit à part ; champignons, oignon et bœuf émietté 12 min dans une autre casserole, jusqu'à disparition de toute trace rosée." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Butternut et 4 c. à s. d'eau 9 à 10 min à couvert à 800 W ; champignons, oignon et bœuf émietté 6 à 7 min à couvert en remuant toutes les 2 min, jusqu'à disparition de toute trace rosée ; quinoa cuit à part." }
+  ages:
+    m6-8: { note: "Butternut, quinoa et farce mixés ensemble." }
+    m8-12: { note: "Champignons et bœuf finement émiettés dans la butternut écrasée." }
+    m12-24: { note: "Champignons en tout petits morceaux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la butternut, l'épépiner et la couper en cubes de 2 cm. Nettoyer les champignons et les émincer très finement. Éplucher l'oignon et le ciseler.
+    - Rincer le quinoa à l'eau froide et l'égoutter. Garder le bœuf haché au réfrigérateur jusqu'au dernier moment.
+    - Cuire la butternut jusqu'à ce qu'elle s'écrase sans effort. Cuire le quinoa jusqu'à ce que les grains soient éclatés et tendres.
+    - Faire suer les champignons et l'oignon avec un filet d'eau. Ajouter le bœuf haché et le thym, puis cuire en émiettant jusqu'à disparition de toute trace rosée.
+    - Mélanger la farce au quinoa et au comté. Écraser la butternut à la fourchette et former un nid dans chaque assiette ou dans chaque boîte. Garnir les nids de farce pour les grands. Mixer la butternut et la farce pour les plus petits.
+
+# ---------- Hiver : chou vert, navet, poireau, betterave ----------
+
+- id: potee-douce-chou-porc
+  nom: Potée douce au chou vert et au porc
+  type: dejeuner
+  ingredients:
+    - { id: chou-vert, g: 75 }
+    - { id: navet, g: 35, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: porc, g: 20 }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Chou blanchi 5 min à l'eau bouillante et égoutté ; porc, chou, navet, oignon et thym avec de l'eau à hauteur 25 min à couvert, puis pommes de terre ajoutées 18 à 20 min." }
+    - { methode: autocuiseur, cuissonMin: 22, consigne: "Chou blanchi 5 min à l'eau bouillante et égoutté, puis porc, légumes, thym et un fond d'eau, 12 min sous pression." }
+  ages:
+    m6-8: { note: "Mixer finement ; commencer par une petite portion, car le chou peut ballonner." }
+    m8-12: { note: "Chou très cuit et haché finement, porc effiloché." }
+    m12-24: { note: "Chou en fines lanières bien fondantes, coupées court." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le chou vert, retirer les côtes dures et l'émincer en lanières courtes. Éplucher le navet et le couper en dés de 1 cm.
+    - Éplucher les pommes de terre et les couper en dés de 2 cm. Éplucher l'oignon et le ciseler. Couper le porc en dés de 1 cm.
+    - Blanchir le chou vert 5 min à l'eau bouillante, puis l'égoutter et jeter l'eau.
+    - Mijoter le porc, le chou vert, le navet, l'oignon et le thym à couvert dans de l'eau à hauteur. Ajouter les pommes de terre et cuire jusqu'à ce que le chou soit fondant et le porc cuit à cœur, sans trace rosée.
+    - Égoutter en gardant un peu de jus de cuisson. Mixer finement avec ce jus pour les plus petits. Écraser à la fourchette ou servir en morceaux fondants pour les grands.
+
+- id: galettes-boeuf-betterave-poireaux
+  nom: Galettes de bœuf à la betterave façon Lindström, poireaux fondants
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 75 }
+    - { id: betterave, g: 45 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: maizena, g: 5 }
+    - { id: huile-colza, g: 2 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 22
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 35, consigne: "Pommes de terre 15 min à l'eau et poireaux 15 min à couvert dans une autre casserole ; bœuf émietté et oignon 6 min à la poêle, jusqu'à disparition de toute trace rosée ; galettes 4 min par face à feu doux dans une poêle légèrement huilée." }
+    - { methode: four, cuissonMin: 40, consigne: "Pommes de terre, poireaux et bœuf cuits sur les plaques ; galettes 18 à 20 min à 190 °C sur papier cuisson huilé, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 32, consigne: "Pommes de terre, poireaux et bœuf cuits sur les plaques ; galettes légèrement huilées 10 à 12 min à 180 °C, retournées à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galettes en bâtonnets fondants faciles à saisir, poireaux hachés très finement. La betterave peut colorer les selles, c'est sans gravité." }
+    m12-24: { note: "Galettes en petits morceaux, poireaux en brins très courts." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver soigneusement les poireaux et les émincer très finement. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Éplucher la betterave, la râper finement et la presser pour retirer le jus. Éplucher l'oignon et le ciseler. Garder le bœuf haché au réfrigérateur jusqu'au dernier moment.
+    - Cuire les pommes de terre jusqu'à ce qu'elles soient fondantes, puis les égoutter et les écraser. Cuire les poireaux à couvert avec un filet d'eau jusqu'à ce qu'ils soient très fondants.
+    - Cuire le bœuf haché et l'oignon en émiettant la viande jusqu'à disparition de toute trace rosée. Toujours cuire le bœuf avant d'ajouter la betterave, car le rouge de la betterave masquerait une viande mal cuite.
+    - Mélanger le bœuf, les pommes de terre écrasées, la betterave, la fécule et la ciboulette ciselée. Façonner des galettes de 1,5 cm d'épaisseur. Faire dorer les galettes des deux côtés, sur une surface légèrement huilée, jusqu'à ce qu'elles soient brûlantes à cœur.
+    - Laisser tiédir avant de servir avec les poireaux. Couper les galettes en bâtonnets fondants pour les plus petits et les laisser entières pour les grands.
+
+- id: gratin-dauphinois-poulet-poireaux
+  nom: Gratin dauphinois au poulet et aux poireaux
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 95 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: poulet, g: 20 }
+    - { id: lait, g: 35 }
+    - { id: creme-fraiche, g: 6, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Poireaux et poulet 12 min à couvert à la casserole ; pommes de terre 10 min à feu doux dans le lait allongé d'eau ; gratin monté puis 35 min à 180 °C, couvert les 20 premières minutes." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, pommes de terre 10 min à feu doux dans le lait allongé d'eau, poireaux et poulet ajoutés 18 à 20 min à couvert en remuant délicatement ; crème et emmental fondus au service." }
+    - { methode: micro-ondes, cuissonMin: 24, consigne: "Poireaux et poulet 7 min à couvert à 800 W avec 2 c. à s. d'eau, poulet blanc à cœur ; pommes de terre, lait et un peu d'eau 8 min à couvert à 600 W ; gratin monté 7 à 8 min à 800 W." }
+  ages:
+    m8-12: { note: "Gratin écrasé à la fourchette, sans la croûte." }
+    m12-24: { note: "Pommes de terre et poireaux très fondants, poulet effiloché." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver soigneusement les poireaux et les émincer finement. Éplucher les pommes de terre et les couper en tranches de 3 mm.
+    - Couper le poulet en dés de 1 cm. Éplucher l'ail et l'écraser.
+    - Cuire les poireaux et le poulet à couvert avec un filet d'eau, jusqu'à ce que les poireaux soient fondants et le poulet blanc à cœur. Cuire les pommes de terre 10 min à feu doux dans le lait allongé d'un peu d'eau, avec l'ail et la muscade.
+    - Alterner dans le plat les pommes de terre, les poireaux et le poulet. Mélanger la crème fraîche au lait chaud et verser le tout sur le gratin. Parsemer d'emmental et gratiner jusqu'à ce que les pommes de terre soient fondantes.
+    - Laisser tiédir 10 min avant de servir. Écraser la part des plus petits à la fourchette, servir en parts pour les grands.
+
+- id: gateau-chou-farci-veau-riz
+  nom: Gâteau de chou farci au veau, riz et champignons
+  type: dejeuner
+  ingredients:
+    - { id: chou-vert, g: 75 }
+    - { id: pulpe-tomate, g: 35 }
+    - { id: champignon, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 23 }
+    - { id: veau, g: 18 }
+    - { id: oeuf, g: 6 }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 60, consigne: "Chou blanchi 8 min à l'eau bouillante, riz cuit et farce au veau 10 min à la casserole ; gâteau monté puis 35 à 40 min à 180 °C dans un plat couvert, jusqu'à ce que le centre soit ferme." }
+    - { methode: casserole, cuissonMin: 50, consigne: "Sans four, chou blanchi 8 min, riz cuit et farce au veau 10 min ; couches montées dans une casserole à fond épais avec la pulpe et un fond d'eau, 30 min à couvert à feu doux, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 32, consigne: "Chou et un fond d'eau 10 min à couvert à 800 W ; veau, champignons et oignon 6 min en remuant toutes les 2 min ; riz cuit à part ; gâteau monté 12 à 14 min à 600 W à couvert, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m12-24: { note: "Gâteau coupé en petits cubes, chou très fondant en brins courts." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver le chou vert, retirer les côtes dures et l'émincer en fines lanières courtes. Nettoyer les champignons et les émincer très finement. Éplucher l'oignon et le ciseler.
+    - Hacher finement le veau, au couteau ou au robot.
+    - Blanchir le chou vert 8 min à l'eau bouillante, puis l'égoutter en le pressant bien. Cuire le riz jusqu'à ce qu'il soit très tendre, puis l'égoutter.
+    - Cuire le veau, les champignons et l'oignon avec un filet d'eau, en émiettant la viande jusqu'à ce qu'elle soit cuite à cœur. Laisser tiédir la farce 5 min, puis la mélanger au riz, à l'œuf battu et au persil ciselé.
+    - Alterner dans le plat des couches de chou et de farce, en terminant par le chou. Napper de pulpe de tomate et cuire à couvert jusqu'à ce que le chou soit fondant et l'œuf bien pris au centre.
+    - Laisser reposer 10 min avant de couper. Couper en petits cubes fondants pour les moins de 2 ans, en parts pour les grands.

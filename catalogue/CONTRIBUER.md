@@ -2,7 +2,7 @@
 
 Chaque recette est une entrée YAML dans un fichier de `catalogue/recettes/`. Le moteur sélectionne et combine les recettes automatiquement. Une recette bien décrite, c'est-à-dire déclarée pour beaucoup d'âges, avec plusieurs cuissons possibles et des ingrédients secondaires marqués, sera proposée à beaucoup plus de familles.
 
-Après chaque modification, lancez `npm run valider` à la racine du projet. La commande doit afficher « Catalogue valide. »
+Après chaque modification, lancez `npm run valider` à la racine du projet : la commande doit afficher « Catalogue valide. ». Lancez ensuite `npm run relire`, qui cherche les aliments cités mais absents des ingrédients.
 
 ## Format
 
@@ -61,6 +61,16 @@ Le moteur adapte les quantités à chaque âge : il applique un facteur de porti
 | **Goûter** | 60 à 130 g |
 
 Au total, la viande, le poisson et l'œuf d'une portion ne doivent pas dépasser 26 g, y compris l'œuf utilisé pour lier une préparation. La validation le vérifie.
+
+## Écrire des étapes utiles
+Le déroulé de la session découpe les étapes **phrase par phrase** et les range en trois temps : avant, pendant et après la cuisson.
+- **Une phrase = un geste**, dans l'ordre chronologique, avec un verbe d'action et la taille de coupe : « Couper les carottes en dés de 1 cm. »
+- Ne pas mélanger préparation et cuisson dans une même phrase : écrire « Éplucher la courge et la couper en cubes. », puis « Cuire jusqu'à ce qu'elle soit fondante. »
+- **Nommer l'ingrédient** plutôt que d'utiliser un pronom : « Couper le saumon en dés », et non « Le couper en dés ».
+- Ne pas répéter les quantités : le site les affiche déjà.
+- Terminer par l'adaptation : qui a la part mixée, écrasée ou en morceaux.
+- **Tout ce qui est cité doit figurer dans `ingredients`** (beurre, lait, farine…). C'est vital pour les allergies.
+- Mettre entre guillemets une étape qui contient « : », sinon YAML la lit comme un objet.
 
 ## Équilibre
 - Un **déjeuner** à partir de 6 mois doit contenir un légume **et** une protéine : viande, poisson, œuf, légumineuse ou tofu. Ajouter un féculent dès que possible.

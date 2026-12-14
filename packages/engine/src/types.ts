@@ -159,6 +159,20 @@ export interface Enfant {
   evitements?: string[];
 }
 
+/** Avec ou sans viande, poisson ou œuf. */
+export type Genre = 'animal' | 'vegetal';
+
+/**
+ * Place dans un menu déjà composé. `id` nul : place à pourvoir (plat à remplacer), avec un genre
+ * souhaité. `enfants` : positions, dans la demande, des enfants servis.
+ */
+export interface PlaceMenu {
+  type: TypeRepas;
+  id: string | null;
+  enfants: number[];
+  genre?: Genre;
+}
+
 export interface DemandeSession {
   enfants: Enfant[];
   foyer?: { exclusions?: Exclusions; regimes?: Regime[] };
@@ -174,6 +188,8 @@ export interface DemandeSession {
   graine?: number;
   /** Recettes à ne pas proposer (« remplacer cette recette »). */
   recettesExclues?: string[];
+  /** Menu déjà composé : seuls les plats à pourvoir sont choisis, les autres ne bougent pas. */
+  menu?: PlaceMenu[];
   /** Nombre de personnes en cuisine (1 à 3). Défaut : 1. */
   cuisiniers?: number;
 }

@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { chargerCatalogue } from '../src/charger.ts';
 import { resoudreIngredients } from '../src/eligibilite.ts';
 import {
-  CAPACITE_APPAREIL, genererSession, profilsDesEnfants, raisonInadaptee, trancheDeLAge, type Appareil, type DemandeSession, type Session,
+  CAPACITE_APPAREIL, genererSession, genreDe, menuDeLaSession, profilsDesEnfants, raisonInadaptee, trancheDeLAge, type Appareil, type DemandeSession, type Session,
 } from '../src/index.ts';
 
 const catalogue = chargerCatalogue();
@@ -264,6 +264,40 @@ describe('genererSession', () => {
         if (ageMois < 12) {
           assert.ok(!s.recettes.some((r) => r.type !== 'dejeuner' && familles(r).includes('oeuf')), 'pas d\'œuf en plus du déjeuner');
         }
+      }
+    }
+  });
+
+  it('retrouve une session à l\'identique à partir de son menu', () => {
+    for (const graine of [1, 2, 3, 4, 5, 6]) {
+      for (const dureeMaxMin of [90, 240]) {
+        const d = demande({ graine, dureeMaxMin });
+        const avant = genererSession(d, catalogue);
+        const apres = genererSession({ ...d, graine: 999, menu: menuDeLaSession(avant) }, catalogue);
+        assert.deepEqual(apres, avant, `graine ${graine}, ${dureeMaxMin} min`);
+      }
+    }
+  });
+
+  it('remplace un seul plat, du genre demandé, sans toucher aux autres', () => {
+    for (const graine of [1, 2, 3]) {
+      for (const genre of ['animal', 'vegetal', undefined] as const) {
+        const d = demande({ graine, dureeMaxMin: 240 });
+        const avant = genererSession(d, catalogue);
+        const menu = menuDeLaSession(avant);
+        menu.forEach((place, rang) => {
+          if (place.type !== 'dejeuner') return;
+          const nouveau = menu.map((p, i) => (i === rang ? { ...p, id: null, genre } : p));
+          const apres = genererSession({ ...d, menu: nouveau, recettesExclues: [place.id!] }, catalogue);
+          const ids = apres.recettes.map((r) => r.recette.id);
+          assert.ok(!ids.includes(place.id!), 'le plat écarté ne revient pas');
+          for (const p of menu) if (p.id !== place.id) assert.ok(ids.includes(p.id!), `${p.id} conservé`);
+          const choisis = apres.recettes.filter((r) => !menu.some((p) => p.id === r.recette.id));
+          assert.ok(choisis.length >= 1);
+          assert.equal(ids.indexOf(choisis[0]!.recette.id), rang, 'même rang');
+          if (genre) for (const c of choisis) assert.equal(genreDe(c.recette, catalogue), genre);
+          for (const e of place.enfants) assert.ok(choisis.some((c) => c.parts.some((p) => p.enfant === e)), 'chaque enfant est servi');
+        });
       }
     }
   });

@@ -139,7 +139,7 @@ select { padding-right: 8px; }
 .commun { color: var(--vert); font-size: 0.8rem; font-weight: 600; }
 .courses .pour { color: var(--doux); font-size: 0.8rem; }
 .encart { background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
-.encart h3 { font-size: 1rem; }
+.encart summary { cursor: pointer; font-weight: 600; }
 .mises-en-place { margin: 8px 0 0; padding-left: 18px; font-size: 0.9rem; }
 .mises-en-place li + li { margin-top: 6px; }
 .avertissements { list-style: none; margin: 0; padding: 12px 16px; background: var(--ambre-clair); border: 1px solid #ecd28e; border-radius: var(--rayon); color: #5c4100; font-size: 0.9rem; }
@@ -158,15 +158,32 @@ select { padding-right: 8px; }
 .groupe-recettes h3, .rayon h3, .panneau > h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--doux); margin: 18px 0 8px; }
 .groupe-recettes:first-child h3 { margin-top: 4px; }
 
-.recette { background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px; margin-bottom: 8px; box-shadow: var(--ombre); }
-.recette summary { list-style: none; cursor: pointer; padding: 14px 16px; display: grid; gap: 2px; position: relative; padding-right: 40px; }
+.grille-recettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; align-items: start; }
+.carte-plat { background: var(--surface); border: 1px solid var(--bordure); border-radius: 16px; box-shadow: var(--ombre); min-width: 0; }
+.carte-plat:has(.recette[open]) { grid-column: 1 / -1; }
+.illustration { position: relative; }
+.illustration svg { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 15px 15px 0 0; }
+.carte-plat:has(.recette[open]) .illustration svg { aspect-ratio: auto; height: clamp(180px, 34vw, 280px); }
+.illustration > .aplat { position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; font-size: 0.85rem; box-shadow: 0 0 0 2px #fff; }
+.changer, .illustration > .bouton-changer { position: absolute; right: 10px; top: 10px; }
+.bouton-changer { border: none; border-radius: 999px; background: rgb(255 255 255 / 94%); color: var(--texte); padding: 7px 13px; min-height: 36px; font-weight: 600; font-size: 0.85rem; box-shadow: 0 1px 4px rgb(31 42 36 / 22%); }
+.bouton-changer:hover { background: #fff; color: var(--vert-fonce); }
+.changer-choix { position: absolute; z-index: 6; right: 0; top: calc(100% + 6px); width: 232px; background: #fff; border: 1px solid var(--bordure); border-radius: 14px; box-shadow: 0 10px 30px rgb(31 42 36 / 22%); padding: 6px; }
+.changer-choix p { margin: 6px 10px 4px; font-size: 0.8rem; color: var(--doux); }
+.changer-choix button { display: block; width: 100%; text-align: left; border: none; background: none; border-radius: 9px; padding: 9px 10px; }
+.changer-choix button:hover, .changer-choix button:focus-visible { background: var(--vert-clair); }
+.changer-choix button span { display: block; font-size: 0.82rem; color: var(--doux); }
+.recette summary { list-style: none; cursor: pointer; padding: 12px 14px 14px; display: grid; gap: 3px; }
 .recette summary::-webkit-details-marker { display: none; }
-.recette summary::after { content: '▾'; position: absolute; right: 16px; top: 14px; color: var(--doux); transition: transform 0.15s; }
-.recette[open] summary::after { transform: rotate(180deg); }
-.recette-titre { font-weight: 700; }
+.recette-titre { font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .recette-meta { color: var(--doux); font-size: 0.875rem; }
+.voir-recette { color: var(--vert); font-weight: 600; font-size: 0.875rem; margin-top: 6px; }
+.voir-recette::after { content: ' ▾'; }
+.recette[open] .voir-recette { font-size: 0; }
+.recette[open] .voir-recette::before { content: 'Replier la recette ▴'; font-size: 0.875rem; }
+.recette[open] .voir-recette::after { content: none; }
 .parts { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.parts li { background: var(--vert-clair); color: var(--vert-fonce); border-radius: 8px; padding: 3px 8px; font-size: 0.85rem; }
+.parts li { background: var(--vert-clair); color: var(--vert-fonce); border-radius: 8px; padding: 3px 8px; font-size: 0.82rem; }
 .recette-corps { padding: 0 16px 16px; border-top: 1px solid var(--bordure); }
 .recette-corps h4 { font-size: 0.9rem; margin: 14px 0 6px; }
 .recette-corps p { margin: 8px 0; font-size: 0.925rem; }
@@ -195,22 +212,34 @@ select { padding-right: 8px; }
 .reperes .couloir-piste { background: none; height: 18px; }
 .repere { position: absolute; font-size: 0.7rem; color: var(--doux); transform: translateX(-50%); }
 .repere:first-child { transform: none; }
-.barre { position: absolute; top: 3px; bottom: 3px; border-radius: 5px; font-size: 0.7rem; padding: 0 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 22px; border-right: 1px solid #fff; }
-.barre.mise-en-place { background: #b9dcc7; color: #123827; font-weight: 600; }
-.barre.preparation { background: #cfe5d8; color: #1e4a35; }
-.barre.cuisson { background: #f4c7b3; color: #6d2c11; }
-.barre.finition { background: #cddcf0; color: #22446d; }
-.barre.rangement { background: #e3ded5; color: #4a4a4a; }
-.legende { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
-.legende .barre { position: static; display: inline-block; padding: 2px 8px; font-size: 0.8rem; border-radius: 6px; line-height: 1.4; }
+.barre { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; padding: 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 22px; color: var(--texte); background: #d9d3c7; border-right: 2px solid #f6f2ec; }
+.barre[class*='teinte-'] { background: color-mix(in srgb, var(--teinte) 38%, #fff); border-left: 4px solid var(--teinte); }
+.barre.ronde { border: 2px solid var(--teinte); line-height: 18px; background: #fff; }
+.barre:hover { filter: brightness(0.95); }
+.legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 12px 0 18px; padding: 0; font-size: 0.85rem; }
+
+/* ---------- Couleur d'un plat : teinte + numéro, et forme ronde au-delà de huit plats ---------- */
+.teinte-1 { --teinte: #257de0; --encre: #fff; }
+.teinte-2 { --teinte: #f47230; --encre: #191919; }
+.teinte-3 { --teinte: #00b894; --encre: #191919; }
+.teinte-4 { --teinte: #f2a600; --encre: #191919; }
+.teinte-5 { --teinte: #ee7fac; --encre: #191919; }
+.teinte-6 { --teinte: #008a17; --encre: #fff; }
+.teinte-7 { --teinte: #6a4ce2; --encre: #fff; }
+.teinte-8 { --teinte: #ec4647; --encre: #191919; }
+.aplat { display: inline-grid; place-items: center; flex: none; width: 1.45em; height: 1.45em; border-radius: 5px; background: var(--teinte); color: var(--encre); font-size: 0.8em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; vertical-align: 0.08em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.aplat.ronde { border-radius: 50%; background: #fff; color: var(--texte); box-shadow: inset 0 0 0 2px var(--teinte); width: 1.7em; height: 1.7em; }
+.illustration > .aplat.ronde { box-shadow: inset 0 0 0 4px var(--teinte), 0 0 0 2px #fff; }
+.aplat.neutre { background: #d9d3c7; }
+.nom-plat { background: color-mix(in srgb, var(--teinte) 13%, #fff); border-radius: 6px; padding: 1px 6px 1px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.legende .nom-plat, .repas-jour .nom-plat, .etiquette .nom-plat { background: none; padding: 0; }
+.aplats { display: inline-flex; gap: 3px; margin-left: 8px; vertical-align: middle; }
+.aplats .aplat { font-size: 0.72rem; }
+.pour-plats { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
 
 .taches { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.tache { background: var(--surface); border: 1px solid var(--bordure); border-radius: 12px; padding: 10px 14px; }
-.tache.mise-en-place { border-left: 4px solid #6fae8a; }
-.tache.preparation { border-left: 4px solid #a9d3ba; }
-.tache.cuisson { border-left: 4px solid #e9a487; background: #fffaf7; }
-.tache.finition { border-left: 4px solid #9fbbe0; }
-.tache.rangement { border-left: 4px solid #cfc8bc; }
+.tache { background: var(--surface); border: 1px solid var(--bordure); border-left: 5px solid var(--teinte, #d9d3c7); border-radius: 12px; padding: 12px 14px; }
+.tache.cuisson { background: #fffaf7; }
 .tache.faite { opacity: 0.55; }
 .tache.faite .titre { text-decoration: line-through; }
 .tache-tete { display: flex; align-items: baseline; gap: 10px; cursor: pointer; }
@@ -275,9 +304,11 @@ select { padding-right: 8px; }
   .panneau { display: block !important; break-before: page; }
   .panneau:first-of-type { break-before: auto; }
   .imprime { display: block; font-size: 1.3rem; margin-bottom: 8px; }
-  .recette, .resume, .gantt, .courses, .taches, .semaine { box-shadow: none; }
-  .recette { break-inside: avoid; }
-  .recette summary::after { display: none; }
+  .carte-plat, .resume, .gantt, .courses, .taches, .semaine { box-shadow: none; }
+  .carte-plat { break-inside: avoid; }
+  .grille-recettes { display: block; }
+  .illustration svg { height: 120px !important; aspect-ratio: auto !important; }
+  .changer, .bouton-changer, .voir-recette { display: none !important; }
   .gantt { overflow: visible; }
   .couloir { min-width: 0; }
 }

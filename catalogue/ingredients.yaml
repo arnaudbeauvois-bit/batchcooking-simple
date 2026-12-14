@@ -200,6 +200,21 @@ blette:
   substituts: [epinards, courgette]
   # Riche en nitrates : pas avant 6 mois (à valider).
   ageMinMois: 6
+chou-vert:
+  nom: Chou vert
+  categorie: legume
+  famille: chou
+  rayon: fruits-legumes
+  saisons: [10, 11, 12, 1, 2, 3]
+  rendement: 0.8
+  miseEnPlace: { consigne: "Laver, retirer les côtes et émincer", minParKg: 12 }
+  substituts: [chou-fleur, poireau]
+mais:
+  nom: Maïs doux (boîte, sans sel ajouté)
+  categorie: legume
+  famille: mais
+  rayon: epicerie
+  substituts: [petits-pois]
 champignon:
   nom: Champignons de Paris
   categorie: legume
@@ -499,6 +514,28 @@ pates:
   allergenes: [gluten]
   placard: true
   substituts: [petites-pates, riz]
+lasagnes:
+  nom: Feuilles de lasagne
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  # Beaucoup de marques contiennent de l'œuf : on le déclare toujours.
+  allergenes: [gluten, oeufs]
+  placard: true
+tortilla-ble:
+  nom: Tortillas de blé
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  # Produit du commerce, assez salé : réservé aux plus grands.
+  ageMinMois: 36
+farine-sarrasin:
+  nom: Farine de sarrasin
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  placard: true
 boulgour:
   nom: Boulgour
   categorie: feculent
@@ -709,6 +746,18 @@ flageolets:
   famille: legumineuse
   rayon: epicerie
   substituts: [haricots-blancs]
+haricots-rouges:
+  nom: Haricots rouges (bocal)
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  substituts: [haricots-blancs, pois-chiches]
+farine-pois-chiche:
+  nom: Farine de pois chiche
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  placard: true
 tofu:
   nom: Tofu ferme
   categorie: proteine
@@ -946,6 +995,12 @@ herbes-provence:
   rayon: epicerie
   placard: true
   ageMinMois: 6
+aneth:
+  nom: Aneth
+  categorie: autre
+  famille: herbe
+  rayon: fruits-legumes
+  substituts: [ciboulette, persil]
 ciboulette:
   nom: Ciboulette
   categorie: autre

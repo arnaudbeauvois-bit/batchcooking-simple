@@ -1,8 +1,8 @@
 // Configuration de la famille : conversion vers une demande du moteur, partage par URL, mémoire locale.
 
 import {
-  ALLERGENES, APPAREILS, MIXAGE, USTENSILES, type Allergene, type DemandeSession, type Equipement, type Regime,
-  type TypeRepas,
+  ALLERGENES, APPAREILS, MIXAGE, USTENSILES, type Allergene, type DemandeSession, type Equipement, type PlaceMenu,
+  type Regime, type TypeRepas, TYPES_REPAS,
 } from '@batchcooking/engine';
 import { catalogue, GROUPES_ALIMENTS, REGIMES } from './donnees.ts';
 
@@ -28,6 +28,8 @@ export interface Config {
   regimes: Regime[];
   graine: number;
   exclues: string[];
+  /** Menu affiché : le conserver garantit de retrouver les mêmes plats, même si le catalogue s'enrichit. */
+  menu: PlaceMenu[] | null;
 }
 
 /** Nom affiché d'une personne en cuisine. */
@@ -49,6 +51,7 @@ export const CONFIG_DEFAUT = (): Config => ({
   regimes: [],
   graine: 1,
   exclues: [],
+  menu: null,
 });
 
 const idsDuGroupe = (cle: string) => {
@@ -83,6 +86,7 @@ export function versDemande(c: Config): DemandeSession {
     mois: c.mois,
     graine: c.graine,
     recettesExclues: c.exclues,
+    menu: c.menu ?? undefined,
   };
 }
 
@@ -100,7 +104,22 @@ function depuisBase64Url(code: string): string {
   return new TextDecoder().decode(Uint8Array.from(binaire, (c) => c.charCodeAt(0)));
 }
 
-export const encoderConfig = (c: Config) => enBase64Url(JSON.stringify(c));
+/** Forme compacte d'une place du menu, pour des liens courts : « dejeuner|carotte-poulet-riz|01 ». */
+const compacter = (c: Config) => ({
+  ...c, menu: c.menu?.filter((p) => p.id).map((p) => `${p.type}|${p.id}|${p.enfants.join('')}`) ?? null,
+});
+
+function lireMenu(brut: unknown): PlaceMenu[] | null {
+  if (!Array.isArray(brut)) return null;
+  const places = brut.slice(0, 40).flatMap((x): PlaceMenu[] => {
+    const m = typeof x === 'string' ? /^([a-z]+)\|([a-z0-9-]+)\|([0-5]{1,6})$/.exec(x) : null;
+    const type = TYPES_REPAS.find((t) => t === m?.[1]);
+    return m && type ? [{ type, id: m[2]!, enfants: [...m[3]!].map(Number) }] : [];
+  });
+  return places.length ? places : null;
+}
+
+export const encoderConfig = (c: Config) => enBase64Url(JSON.stringify(compacter(c)));
 
 const EQUIPEMENTS = new Set<string>([...APPAREILS, ...MIXAGE, ...USTENSILES]);
 const entier = (v: unknown, min: number, max: number, defaut: number) =>
@@ -135,6 +154,7 @@ export function nettoyerConfig(brut: unknown): Config {
     regimes: Array.isArray(c.regimes) ? c.regimes.filter((r) => REGIMES.some((x) => x.id === r)) : [],
     graine: entier(c.graine, 1, 1e6, 1),
     exclues: Array.isArray(c.exclues) ? c.exclues.filter((x) => typeof x === 'string').slice(0, 100) : [],
+    menu: lireMenu(c.menu),
   };
 }
 
@@ -160,8 +180,11 @@ export function configInitiale(): Config {
   if (partagee) return partagee;
   try {
     const memo = localStorage.getItem(CLE_STOCKAGE);
-    // Le mois reprend la date du jour : une configuration gardée en mémoire date peut-être d'un autre mois.
-    if (memo) return { ...nettoyerConfig(JSON.parse(memo)), mois: moisCourant(), exclues: [] };
+    if (memo) {
+      const c = nettoyerConfig(JSON.parse(memo));
+      // Même mois : on retrouve la session en cours. Sinon, les saisons ont changé : nouveau menu.
+      return c.mois === moisCourant() ? c : { ...c, mois: moisCourant(), exclues: [], menu: null };
+    }
   } catch { /* stockage indisponible */ }
   return CONFIG_DEFAUT();
 }
@@ -172,7 +195,7 @@ export function memoriser(c: Config): void {
   url.hash = `c=${encoderConfig(c)}`;
   history.replaceState(null, '', url);
   try {
-    localStorage.setItem(CLE_STOCKAGE, JSON.stringify(c));
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify(compacter(c)));
   } catch { /* stockage indisponible */ }
 }
 

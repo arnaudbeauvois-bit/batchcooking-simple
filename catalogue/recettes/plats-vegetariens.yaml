@@ -1,0 +1,1117 @@
+# Plats végétariens : 35 déjeuners sans viande, poisson ni œuf, même en ingrédient secondaire.
+# La protéine est toujours une légumineuse. Aucun tofu (réservé aux plus de 3 ans) : tous ces plats
+# conviennent dès 6, 8 ou 12 mois.
+# Quantités en grammes par portion de référence (12-24 mois).
+# Légumineuses sèches : 25 à 28 g. Farine de pois chiche : 25 à 32 g. En bocal (déjà cuites) : 42 à 45 g, toujours
+# rincées pour retirer une partie du sel.
+# Légumineuses entières : toujours mixées ou écrasées avant 3 ans (c'est dit dans les étapes ou les notes).
+# Cumin, paprika et muscade (dès 8 mois) n'apparaissent que dans les plats qui commencent à 8 mois ou plus.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — LENTILLES CORAIL
+# =====================================================================
+
+- id: risotto-champignons-lentilles-corail
+  nom: Risotto crémeux aux champignons et lentilles corail
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: echalote, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Échalote et champignons 5 min à feu moyen dans l'huile ; riz, lentilles corail, thym et 4 fois leur volume d'eau 18 à 20 min à petits frémissements, en remuant souvent." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Échalote et champignons 5 min à couvert à 800 W ; riz, lentilles corail, thym et 4 fois leur volume d'eau 17 min dans un grand récipient, en remuant à mi-cuisson, puis 3 min de repos à couvert." }
+    - { methode: autocuiseur, cuissonMin: 13, consigne: "Échalote et champignons 4 min à découvert dans l'huile ; riz, lentilles corail, thym et 3 fois leur volume d'eau 7 min sous pression, puis remuer 2 min à découvert." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Champignons mixés ou hachés très finement." }
+    m12-24: { note: "Champignons hachés finement, car ils restent souples sous la dent." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer les champignons et les hacher finement. Ciseler l'échalote. Laver et ciseler le persil. Rincer les lentilles corail à l'eau froide.
+    - Cuire les champignons et l'échalote jusqu'à ce qu'ils soient fondants.
+    - Ajouter le riz, les lentilles corail, le thym et l'eau. Cuire en remuant jusqu'à ce que le riz soit très tendre et que les lentilles se défassent.
+    - Ajouter le persil hors du feu. Mixer la part des petits avec un peu d'eau chaude, écraser celle des 8-12 mois et servir le risotto tel quel aux grands.
+
+- id: bolognaise-lentilles-corail-courgette
+  nom: Petites pâtes à la bolognaise de lentilles corail et courgette
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 70 }
+    - { id: pulpe-tomate, g: 45 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: petites-pates, g: 22 }
+    - { id: carotte, g: 25, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon et carotte 5 min à couvert dans l'huile ; courgette, lentilles corail et 2 fois leur volume d'eau 12 min, puis pulpe de tomate et herbes 8 min ; petites pâtes 8 min dans une autre casserole d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Carotte, oignon, courgette, lentilles corail et 2 fois leur volume d'eau 13 min à couvert à 800 W ; pulpe de tomate et herbes 4 min en remuant à mi-cuisson ; petites pâtes 8 min dans un grand volume d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Légumes en tout petits dés fondants dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver la courgette et la couper en dés de 5 mm. Éplucher la carotte et la râper. Ciseler l'oignon. Rincer les lentilles corail à l'eau froide.
+    - Cuire la carotte, l'oignon, la courgette et les lentilles corail jusqu'à ce que les lentilles se défassent.
+    - Ajouter la pulpe de tomate et les herbes de Provence, puis laisser épaissir la sauce.
+    - Cuire les petites pâtes jusqu'à ce qu'elles soient bien tendres.
+    - Égoutter les petites pâtes et les mélanger à la sauce. Mixer la part des petits, écraser celle des 8-12 mois et servir les pâtes en sauce aux grands.
+
+- id: coquillettes-chou-fleur-lentilles-corail
+  nom: Coquillettes, sauce crémeuse au chou-fleur, lentilles corail et comté
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: pates, g: 22 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: lait, g: 40 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Chou-fleur et lentilles corail 18 à 20 min à couvert, à hauteur d'eau ; coquillettes 10 min dans une autre casserole d'eau bouillante ; lait chauffé 1 à 2 min sans bouillir." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Chou-fleur, lentilles corail et 2 fois leur volume d'eau 15 min à couvert à 800 W, en remuant à mi-cuisson ; coquillettes 10 min dans un grand volume d'eau ; lait chauffé 30 s." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Chou-fleur 20 min à la vapeur ; pendant ce temps, lentilles corail 15 min et coquillettes 10 min à l'eau, dans deux casseroles ; lait chauffé 1 à 2 min sans bouillir." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Coquillettes très cuites, écrasées dans la sauce." }
+    m12-24: {}
+    m24-36: {}
+    m36+: { note: "Ajouter les petites fleurettes réservées dans la sauce." }
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes et les laver. Rincer les lentilles corail à l'eau froide.
+    - Cuire le chou-fleur et les lentilles corail jusqu'à ce qu'ils s'écrasent sans résistance. Cuire les coquillettes jusqu'à ce qu'elles soient bien tendres.
+    - Égoutter les coquillettes, ainsi que le chou-fleur et les lentilles corail s'il reste beaucoup d'eau. Réserver quelques fleurettes de chou-fleur pour les plus de 3 ans. Mixer le reste du chou-fleur et les lentilles corail avec le lait chaud et le curcuma, jusqu'à obtenir une sauce lisse.
+    - Mélanger la sauce bien chaude avec le comté et les coquillettes. Mixer la part des petits, écraser celle des 8-12 mois et servir les coquillettes en sauce aux grands.
+
+- id: curry-asperges-petits-pois-lentilles-corail
+  nom: Curry doux d'asperges vertes et petits pois aux lentilles corail, riz
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 75 }
+    - { id: petits-pois, g: 35, secondaire: true }
+    - { id: lentilles-corail, g: 25 }
+    - { id: riz, g: 22 }
+    - { id: lait-coco, g: 25, secondaire: true }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Échalote, lentilles corail, curcuma et 3 fois leur volume d'eau 10 min à petits frémissements ; asperges, petits pois et lait de coco ajoutés, 10 à 12 min à couvert ; riz 15 à 18 min dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler à couvert ; échalote, lentilles corail, curcuma et 3 fois leur volume d'eau 8 min à couvert ; asperges, petits pois et lait de coco ajoutés, 8 min en remuant à mi-cuisson." }
+  ages:
+    m6-8: { note: "Mixer très finement, avec surtout les pointes et le haut des tiges d'asperges." }
+    m8-12: {}
+    m12-24: { note: "Asperges en petits tronçons fondants, petits pois légèrement écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges et éplucher les tiges. Couper les asperges en tronçons de 1 cm. Ciseler l'échalote. Rincer les lentilles corail à l'eau froide.
+    - Cuire les lentilles corail avec l'échalote et le curcuma jusqu'à ce qu'elles commencent à se défaire.
+    - Ajouter les asperges, les petits pois et le lait de coco. Cuire jusqu'à ce que les asperges s'écrasent entre deux doigts. Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Retirer les morceaux d'asperges restés filandreux. Mixer le curry avec le riz pour les petits, écraser la part des 8-12 mois et servir le curry sur le riz aux grands.
+
+- id: veloute-panais-chataignes-lentilles-corail
+  nom: Velouté-repas de panais et châtaignes aux lentilles corail
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 110 }
+    - { id: chataigne, g: 40 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: creme-fraiche, g: 6, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Panais, oignon, lentilles corail, thym et 3 fois leur volume d'eau 18 min à couvert à petits frémissements ; châtaignes ajoutées les 7 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Panais, oignon, lentilles corail, châtaignes, thym et 2 fois leur volume d'eau 8 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Panais, oignon, lentilles corail, thym et 3 fois leur volume d'eau 15 min à couvert à 800 W dans un grand récipient, en remuant à mi-cuisson ; châtaignes ajoutées 5 min." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Châtaignes mixées dans la soupe, panais écrasé." }
+    m12-24: { note: "Châtaignes toujours mixées dans la soupe ; seuls les dés de panais fondants restent en morceaux." }
+    m24-36: { note: "Châtaignes toujours mixées avant 3 ans ; seuls les dés de panais restent en morceaux." }
+    m36+: { note: "Châtaignes mixées dans la soupe, panais en dés." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher le panais et le couper en dés de 1 cm, en retirant le cœur s'il est dur. Émincer l'oignon. Rincer les lentilles corail à l'eau froide.
+    - Cuire le panais, l'oignon, les lentilles corail et le thym jusqu'à ce que le panais soit fondant. Ajouter les châtaignes et cuire jusqu'à ce qu'elles s'émiettent.
+    - Prélever quelques dés de panais pour les plus de 8 mois. Mixer finement tout le reste, avec toutes les châtaignes. Ajouter la crème fraîche hors du feu.
+    - Servir le velouté lisse aux petits, ajouter du panais écrasé dans la part des 8-12 mois et les dés de panais dans celle des plus grands.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — LENTILLES VERTES
+# =====================================================================
+
+- id: parmentier-lentilles-vertes-patate-douce
+  nom: Parmentier de lentilles vertes et carottes, purée de patate douce
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 75 }
+    - { id: patate-douce, g: 75 }
+    - { id: lentilles-vertes, g: 28 }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Lentilles vertes, carotte, oignon et thym 28 min à l'eau frémissante, pulpe de tomate ajoutée les 8 dernières minutes ; patate douce 15 min à l'eau ou à la vapeur en même temps ; parmentier assemblé 15 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Lentilles vertes, carotte, oignon et thym 28 à 30 min à l'eau frémissante, pulpe de tomate ajoutée les 8 dernières minutes ; patate douce 15 min à l'eau dans une autre casserole ; monter en couches dans les pots, sans passage au four." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Lentilles vertes, carotte, oignon, thym et 2 fois leur volume d'eau 12 min sous pression ; ouvrir, ajouter la pulpe de tomate et laisser 5 min à découvert ; patate douce 15 min à l'eau, dans une casserole." }
+  ages:
+    m6-8: { note: "Mixer très finement les lentilles, jusqu'à ce que les peaux disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Lentilles écrasées à la fourchette, carotte en petits dés fondants." }
+    m24-36: { note: "Lentilles écrasées à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et la couper en dés de 5 mm. Éplucher la patate douce et la couper en cubes de 2 cm. Ciseler l'oignon. Rincer les lentilles vertes.
+    - Cuire les lentilles vertes avec la carotte, l'oignon et le thym jusqu'à ce que les lentilles s'écrasent facilement. Ajouter la pulpe de tomate et laisser épaissir.
+    - Cuire la patate douce jusqu'à ce qu'elle soit fondante.
+    - Écraser la patate douce avec l'huile d'olive. Écraser les lentilles vertes et la carotte à la fourchette.
+    - Étaler les lentilles dans le plat et couvrir de purée de patate douce. Faire dorer le dessus si le four est prévu.
+    - Mixer la part des petits sans la croûte, écraser celle des 8-12 mois et servir le parmentier à la cuillère aux grands.
+
+- id: daube-champignons-lentilles-vertes-polenta
+  nom: Daube végétale de champignons aux lentilles vertes, polenta moelleuse
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 80 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: lentilles-vertes, g: 25 }
+    - { id: polenta, g: 20 }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+    - { id: laurier, g: 0.1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 40, consigne: "Oignon, champignons et carotte 8 min dans l'huile ; lentilles vertes, herbes, laurier et 3 fois leur volume d'eau 22 min à couvert, puis pulpe de tomate 10 min ; polenta versée en pluie dans 4 fois son volume d'eau frémissante, 5 à 8 min en remuant." }
+    - { methode: autocuiseur, cuissonMin: 22, consigne: "Oignon, champignons et carotte 5 min à découvert dans l'huile ; lentilles vertes, herbes, laurier et 2 fois leur volume d'eau 12 min sous pression ; ouvrir, ajouter la pulpe de tomate et laisser 5 min à découvert ; polenta 5 à 8 min à la casserole." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des lentilles disparaissent." }
+    m8-12: { note: "Champignons hachés très finement, lentilles écrasées dans la polenta." }
+    m12-24: { note: "Champignons hachés finement et lentilles écrasées à la fourchette." }
+    m24-36: { note: "Lentilles écrasées à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer les champignons et les couper en petits morceaux de 5 mm. Éplucher la carotte et la couper en dés de 5 mm. Ciseler l'oignon. Rincer les lentilles vertes.
+    - Cuire l'oignon, les champignons et la carotte jusqu'à ce que l'eau des champignons soit évaporée.
+    - Ajouter les lentilles vertes, les herbes de Provence, le laurier et l'eau. Cuire jusqu'à ce que les lentilles s'écrasent facilement, puis ajouter la pulpe de tomate et laisser épaissir.
+    - Cuire la polenta en remuant jusqu'à ce qu'elle soit lisse et crémeuse.
+    - Retirer la feuille de laurier. Mixer la daube avec la polenta pour les petits, écraser les lentilles pour les 8 mois à 3 ans et servir la daube sur la polenta aux plus grands.
+    - Détendre la polenta avec un peu d'eau chaude au réchauffage, car elle se raffermit au froid.
+
+- id: riz-blettes-lentilles-vertes
+  nom: Riz fondant aux blettes et aux lentilles vertes
+  type: dejeuner
+  ingredients:
+    - { id: blette, g: 110 }
+    - { id: lentilles-vertes, g: 25 }
+    - { id: riz, g: 22 }
+    - { id: oignon, g: 15, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Lentilles vertes 12 min à couvert dans 5 fois leur volume d'eau frémissante, riz ajouté, 18 min de plus ; oignon et blettes 15 min à couvert dans l'huile et un fond d'eau, dans une autre casserole." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Lentilles vertes, riz, oignon, côtes de blettes, huile et 3 fois leur volume d'eau 12 min sous pression ; ouvrir, ajouter les feuilles de blettes et cuire 5 min à découvert." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les fils des blettes et les peaux des lentilles disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Côtes de blettes en petits dés fondants, lentilles écrasées à la fourchette." }
+    m24-36: { note: "Lentilles écrasées à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver les blettes et retirer les fils des côtes. Couper les côtes de blettes en dés de 5 mm et émincer finement les feuilles. Émincer l'oignon. Rincer les lentilles vertes.
+    - Cuire les lentilles vertes et le riz jusqu'à ce qu'ils s'écrasent facilement. Cuire l'oignon et les blettes jusqu'à ce que les côtes soient fondantes.
+    - Égoutter le riz et les lentilles vertes s'il reste de l'eau, puis les mélanger aux blettes avec quelques gouttes de citron.
+    - Mixer la part des petits, écraser les lentilles pour les 8 mois à 3 ans et servir le riz tel quel aux plus grands. Refroidir rapidement le riz avant de le mettre au frais.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — POIS CHICHES
+# =====================================================================
+
+- id: harira-douce-pois-chiches
+  nom: Harira douce, soupe-repas aux pois chiches, tomate, carotte et riz
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 70 }
+    - { id: pulpe-tomate, g: 45 }
+    - { id: pois-chiches, g: 45 }
+    - { id: riz, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon 3 min dans l'huile ; carotte, riz, curcuma et 5 fois leur volume d'eau 12 min à couvert ; pulpe de tomate et pois chiches ajoutés, 10 min à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Oignon, carotte, riz, pulpe de tomate, pois chiches, curcuma, huile et 3 fois leur volume d'eau 8 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 23, consigne: "Oignon, carotte, riz, curcuma et 5 fois leur volume d'eau 15 min à couvert à 800 W dans un grand récipient, en remuant à mi-cuisson ; pulpe de tomate et pois chiches ajoutés, 8 min." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des pois chiches disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, pois chiches écrasés et carotte en petits dés fondants." }
+    m24-36: { note: "Pois chiches écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et la couper en dés de 5 mm. Ciseler l'oignon. Laver et ciseler le persil. Rincer les pois chiches en bocal à l'eau froide et les égoutter.
+    - Cuire l'oignon, la carotte et le riz dans l'eau avec le curcuma jusqu'à ce que la carotte soit presque tendre.
+    - Ajouter la pulpe de tomate et les pois chiches. Cuire jusqu'à ce que la carotte et le riz soient fondants.
+    - Prélever la part des plus de 3 ans. Écraser les pois chiches des 8 mois à 3 ans et mixer toute la part des petits. Parsemer de persil.
+
+- id: epinards-pois-chiches-andalouse-pdt
+  nom: Épinards aux pois chiches façon andalouse, pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 90 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: pois-chiches, g: 42 }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Pommes de terre 15 min à hauteur d'eau ; ail et pulpe de tomate 3 min dans une autre casserole, épinards surgelés et pois chiches ajoutés, 10 min à couvert ; mélanger le tout et laisser 2 min sur le feu." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Pommes de terre 8 min à couvert à 800 W avec 4 c. à s. d'eau ; épinards surgelés, ail et pulpe de tomate 7 min en remuant à mi-cuisson ; pois chiches ajoutés, 3 min." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pommes de terre 20 min à la vapeur ; épinards surgelés, ail, pulpe de tomate et pois chiches 10 min à couvert dans une casserole." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des pois chiches disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés à la fourchette, pommes de terre en petits dés fondants." }
+    m24-36: { note: "Pois chiches écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en dés de 1 cm. Écraser l'ail. Rincer les pois chiches en bocal à l'eau froide et les égoutter.
+    - Cuire les pommes de terre jusqu'à ce qu'elles soient fondantes. Cuire les épinards avec l'ail, la pulpe de tomate et les pois chiches jusqu'à ce que l'eau des épinards soit évaporée.
+    - Prélever quelques pois chiches entiers pour les plus de 3 ans et écraser tous les autres dans la sauce.
+    - Mélanger les épinards et les pommes de terre avec l'huile d'olive. Mixer la part des petits avec un peu d'eau chaude, écraser celle des 8-12 mois et servir en petits dés aux grands.
+
+- id: mijote-provencal-fenouil-pois-chiches
+  nom: Mijoté provençal de fenouil, tomate et pois chiches, pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 70 }
+    - { id: tomate, g: 45 }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: pois-chiches, g: 42 }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Fenouil et ail 8 min à couvert dans l'huile ; tomate, pommes de terre, thym et de l'eau à mi-hauteur 17 min à couvert ; pois chiches ajoutés les 5 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Fenouil, ail, tomate, pommes de terre, pois chiches, thym, huile et de l'eau à mi-hauteur 10 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Fenouil, ail, pommes de terre et 4 c. à s. d'eau 12 min à couvert à 800 W, en remuant à mi-cuisson ; tomate, thym et pois chiches ajoutés, 8 min." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les fils du fenouil et les peaux des pois chiches disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés à la fourchette, légumes en petits dés fondants." }
+    m24-36: { note: "Pois chiches écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer les tiges et la première couche du fenouil, puis émincer le fenouil très finement. Ébouillanter et peler la tomate, puis la couper en dés. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Écraser l'ail. Rincer les pois chiches en bocal à l'eau froide et les égoutter.
+    - Cuire le fenouil, l'ail, la tomate, les pommes de terre et le thym jusqu'à ce que le fenouil soit très fondant. Ajouter les pois chiches et cuire encore quelques minutes.
+    - Prélever la part des plus de 3 ans et écraser les pois chiches des autres parts. Mixer la part des petits, écraser les légumes des 8-12 mois et servir le mijoté en petits dés aux grands.
+
+- id: caponata-douce-pois-chiches-semoule
+  nom: Caponata douce d'aubergine aux pois chiches, semoule
+  type: dejeuner
+  ingredients:
+    - { id: aubergine, g: 80 }
+    - { id: tomate, g: 45 }
+    - { id: pois-chiches, g: 42 }
+    - { id: semoule, g: 22 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pruneau, g: 6, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Oignon et aubergine 10 min à couvert dans l'huile et un fond d'eau ; tomate et pruneau ajoutés, 15 min à couvert ; pois chiches les 5 dernières minutes ; semoule gonflée 5 min à couvert dans son volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Oignon, aubergine, huile et 3 c. à s. d'eau 9 min à couvert à 800 W ; tomate, pruneau et pois chiches ajoutés, 11 min en remuant à mi-cuisson ; semoule gonflée 5 min à couvert dans son volume d'eau bouillante." }
+    - { methode: four, cuissonMin: 45, consigne: "Aubergine, oignon, tomate, pruneau et huile 40 min à 190 °C dans un plat couvert, en remuant à mi-cuisson ; pois chiches ajoutés 5 min ; semoule gonflée 5 min à couvert dans son volume d'eau bouillante." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des pois chiches disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés à la fourchette, pruneau haché très finement." }
+    m24-36: { note: "Pois chiches écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher l'aubergine et la couper en dés de 1 cm. Ébouillanter et peler la tomate, puis la couper en dés. Ciseler l'oignon. Laver et ciseler le basilic.
+    - Vérifier qu'il ne reste aucun noyau dans les pruneaux, puis les hacher très finement. Rincer les pois chiches en bocal à l'eau froide et les égoutter.
+    - Cuire l'oignon et l'aubergine jusqu'à ce que l'aubergine soit tendre. Ajouter la tomate et les pruneaux, puis cuire jusqu'à ce que l'ensemble soit confit.
+    - Faire gonfler la semoule à couvert dans l'eau bouillante, puis l'égrener à la fourchette. Ajouter les pois chiches à la caponata et cuire encore quelques minutes.
+    - Prélever la part des plus de 3 ans et écraser les pois chiches des autres parts. Ajouter le basilic. Mixer la caponata et la semoule ensemble pour les petits, écraser la part des 8-12 mois et servir la caponata sur la semoule aux grands.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — HARICOTS BLANCS
+# =====================================================================
+
+- id: soupe-pistou-haricots-blancs
+  nom: Soupe au pistou douce, courgette, haricots blancs et petites pâtes
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 60 }
+    - { id: haricot-vert, g: 40, secondaire: true }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: haricots-blancs, g: 42 }
+    - { id: petites-pates, g: 18 }
+    - { id: basilic, g: 3, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Haricots verts, ail et 4 fois leur volume d'eau 10 min à couvert ; courgette et pulpe de tomate ajoutées, 7 min ; petites pâtes et haricots blancs ajoutés, 8 min." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Haricots verts, courgette, ail, pulpe de tomate et 3 fois leur volume d'eau 16 min à couvert à 800 W dans un grand récipient ; petites pâtes et haricots blancs ajoutés, 9 min en remuant à mi-cuisson." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Haricots verts, courgette, ail, pulpe de tomate et 3 fois leur volume d'eau 5 min sous pression ; ouvrir, ajouter petites pâtes et haricots blancs, 8 min à découvert." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des haricots disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, haricots blancs écrasés et haricots verts en tronçons de 5 mm." }
+    m24-36: { note: "Haricots blancs écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver la courgette et la couper en dés de 5 mm. Équeuter les haricots verts et les couper en tronçons de 5 mm. Écraser l'ail. Rincer les haricots blancs en bocal à l'eau froide et les égoutter.
+    - Laver et sécher le basilic, puis le mixer avec l'huile d'olive pour obtenir un pistou.
+    - Cuire les haricots verts, la courgette, l'ail et la pulpe de tomate jusqu'à ce que les haricots verts soient tendres. Ajouter les petites pâtes et les haricots blancs, puis cuire jusqu'à ce que les pâtes soient bien tendres.
+    - Prélever la part des plus de 3 ans et écraser les haricots blancs des autres parts. Ajouter le pistou hors du feu. Mixer la part des petits, écraser les légumes des 8-12 mois et servir la soupe épaisse aux grands.
+
+- id: coquillettes-creme-haricots-blancs-brocoli
+  nom: Coquillettes à la crème de haricots blancs et brocoli
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 110 }
+    - { id: haricots-blancs, g: 45 }
+    - { id: pates, g: 22 }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 18, consigne: "Brocoli et ail 12 min à l'eau frémissante, haricots blancs ajoutés les 3 dernières minutes ; coquillettes 10 min dans une autre casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Brocoli et ail 15 min à la vapeur, haricots blancs posés dessus les 3 dernières minutes ; coquillettes 10 min à l'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Coquillettes 10 min à 800 W dans un grand volume d'eau ; brocoli, ail et 4 c. à s. d'eau 7 min à couvert ; haricots blancs ajoutés, 2 min." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Coquillettes très cuites, écrasées dans la sauce." }
+    m12-24: { note: "Petites fleurettes de brocoli bien fondantes dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Détailler le brocoli en petites fleurettes et les laver. Éplucher l'ail. Rincer les haricots blancs en bocal à l'eau froide et les égoutter.
+    - Cuire le brocoli et l'ail jusqu'à ce qu'ils soient fondants, en ajoutant les haricots blancs à la fin. Cuire les coquillettes jusqu'à ce qu'elles soient bien tendres.
+    - Garder un verre d'eau de cuisson, puis égoutter les coquillettes. Réserver quelques petites fleurettes de brocoli pour les grands.
+    - Mixer finement les haricots blancs, l'ail, le reste du brocoli, l'huile d'olive et quelques gouttes de citron avec un peu d'eau de cuisson, jusqu'à obtenir une crème lisse.
+    - Mélanger la crème avec les coquillettes. Mixer la part des petits, écraser celle des 8-12 mois et ajouter les fleurettes dans la part des grands.
+
+- id: risotto-asperges-haricots-blancs
+  nom: Risotto printanier aux asperges vertes et à la crème de haricots blancs
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: haricots-blancs, g: 42 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Échalote et tiges d'asperges 5 min dans l'huile ; riz et 4 fois son volume d'eau ajoutés peu à peu, 18 à 20 min à petits frémissements en remuant souvent ; pointes d'asperges ajoutées les 8 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Échalote, tiges d'asperges et 2 c. à s. d'eau 5 min à couvert à 800 W ; riz et 4 fois son volume d'eau 17 min, en remuant et en ajoutant les pointes d'asperges à mi-cuisson, puis 3 min de repos à couvert." }
+  ages:
+    m6-8: { note: "Mixer très finement, avec surtout les pointes et le haut des tiges d'asperges." }
+    m8-12: {}
+    m12-24: { note: "Pointes d'asperges coupées en petits morceaux fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges et éplucher les tiges. Couper les tiges d'asperges en rondelles de 5 mm et garder les pointes à part. Ciseler l'échalote.
+    - Rincer les haricots blancs en bocal à l'eau froide et les égoutter. Mixer finement les haricots blancs avec un peu d'eau pour obtenir une crème.
+    - Cuire l'échalote et les tiges d'asperges jusqu'à ce qu'elles soient tendres.
+    - Ajouter le riz et l'eau peu à peu, puis les pointes d'asperges. Cuire en remuant jusqu'à ce que le riz soit très tendre et que les pointes s'écrasent entre deux doigts.
+    - Incorporer la crème de haricots blancs et cuire encore une minute. Ajouter le comté hors du feu.
+    - Mixer la part des petits, écraser celle des 8-12 mois et servir le risotto tel quel aux grands.
+
+- id: blanquette-vegetale-navets-haricots-blancs
+  nom: Blanquette végétale de navets et carottes, sauce aux haricots blancs, riz
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 60 }
+    - { id: carotte, g: 45, secondaire: true }
+    - { id: haricots-blancs, g: 42 }
+    - { id: lait, g: 40 }
+    - { id: riz, g: 22 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: laurier, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Navets, carottes, oignon et laurier 20 min à couvert, à hauteur d'eau ; sauce aux haricots blancs ajoutée sur les légumes égouttés, 3 à 5 min à feu doux en remuant ; riz 15 à 18 min dans une autre casserole." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Navets, carottes et oignon 20 à 25 min à la vapeur ; sauce aux haricots blancs chauffée 3 à 5 min à feu doux avec le laurier ; riz 15 à 18 min à l'eau." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler à couvert ; navets, carottes, oignon, laurier et 5 c. à s. d'eau 13 min à couvert ; sauce aux haricots blancs ajoutée, 3 min en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Navets et carottes en petits dés très fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les navets et les carottes, puis les couper en dés de 1 cm. Ciseler l'oignon.
+    - Rincer les haricots blancs en bocal à l'eau froide et les égoutter. Mixer finement les haricots blancs avec le lait pour obtenir une sauce lisse.
+    - Cuire les navets, les carottes et l'oignon avec le laurier jusqu'à ce qu'ils soient fondants. Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Égoutter les légumes. Napper les légumes de sauce aux haricots blancs et cuire à feu doux jusqu'à ce que la sauce épaississe.
+    - Retirer la feuille de laurier. Mixer les légumes, la sauce et le riz pour les petits, écraser la part des 8-12 mois et servir la blanquette sur le riz aux grands.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — HARICOTS ROUGES
+# =====================================================================
+
+- id: chili-vegetal-haricots-rouges-mais
+  nom: Chili végétal tout doux aux haricots rouges, maïs et riz
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 50 }
+    - { id: pulpe-tomate, g: 50 }
+    - { id: poivron, g: 25, secondaire: true }
+    - { id: mais, g: 15, secondaire: true }
+    - { id: haricots-rouges, g: 42 }
+    - { id: riz, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Oignon, ail, carotte et poivron 10 min à couvert dans l'huile et un fond d'eau ; pulpe de tomate, haricots rouges et maïs ajoutés avec un fond d'eau, 15 à 18 min à petits frémissements ; riz 15 à 18 min dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 30, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler à couvert ; oignon, ail, carotte, poivron et 4 c. à s. d'eau 10 min à couvert ; pulpe de tomate, haricots rouges et maïs ajoutés, 8 min en remuant à mi-cuisson." }
+    - { methode: autocuiseur, cuissonMin: 13, consigne: "Oignon, ail, carotte, poivron, pulpe de tomate, haricots rouges, maïs, riz, huile et 2 fois leur volume d'eau 8 min sous pression." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des haricots et du maïs disparaissent." }
+    m8-12: { note: "Maïs et haricots rouges mixés, riz et légumes écrasés." }
+    m12-24: { note: "Maïs et haricots rouges mixés grossièrement, sans grain entier." }
+    m24-36: { note: "Maïs et haricots rouges écrasés ou mixés grossièrement avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et la couper en dés de 5 mm. Éplucher le poivron à l'économe, retirer ses graines et le couper en petits dés. Ciseler l'oignon et écraser l'ail.
+    - Rincer les haricots rouges en bocal (déjà cuits) et le maïs à l'eau froide, puis les égoutter.
+    - Cuire l'oignon, l'ail, la carotte et le poivron jusqu'à ce que la carotte soit tendre. Ajouter la pulpe de tomate, les haricots rouges et le maïs, puis cuire jusqu'à ce que la sauce épaississe. Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Prélever la part des plus de 3 ans. Mixer grossièrement le chili des 8 mois à 3 ans, pour qu'il ne reste ni haricot ni grain de maïs entier. Mixer finement le chili et le riz pour les petits.
+    - Servir le chili avec le riz, écrasé pour les 8-12 mois. Refroidir rapidement le riz avant de le mettre au frais.
+
+- id: bortsch-doux-haricots-rouges
+  nom: Bortsch doux de betterave, carotte et pommes de terre aux haricots rouges
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 60 }
+    - { id: carotte, g: 45 }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: haricots-rouges, g: 42 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: aneth, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Oignon 3 min dans l'huile ; carotte, pommes de terre et 2 fois leur volume d'eau 18 min à couvert ; betterave et haricots rouges ajoutés, 7 min à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 13, consigne: "Oignon, carotte, pommes de terre, betterave, haricots rouges, huile et 2 fois leur volume d'eau 8 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Oignon, carotte, pommes de terre et 2 fois leur volume d'eau 14 min à couvert à 800 W dans un grand récipient ; betterave et haricots rouges ajoutés, 6 min." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des haricots disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, haricots rouges écrasés et légumes en petits dés fondants." }
+    m24-36: { note: "Haricots rouges écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et les pommes de terre, puis les couper en dés de 1 cm. Couper la betterave cuite en dés de 5 mm. Ciseler l'oignon. Laver et ciseler l'aneth.
+    - Rincer les haricots rouges en bocal (déjà cuits) à l'eau froide et les égoutter.
+    - Cuire l'oignon, la carotte et les pommes de terre jusqu'à ce qu'elles soient fondantes. Ajouter la betterave et les haricots rouges, puis cuire encore quelques minutes.
+    - Prélever la part des plus de 3 ans et écraser les haricots rouges des autres parts. Ajouter l'aneth et quelques gouttes de citron.
+    - Mixer la part des petits, écraser les légumes des 8-12 mois et servir la soupe épaisse aux grands. La betterave peut colorer les selles et les urines, sans gravité.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — POIS CASSÉS
+# =====================================================================
+
+- id: puree-pois-casses-petits-pois-menthe
+  nom: Purée toute verte de pois cassés et petits pois à la menthe, pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 95 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: pois-casses, g: 27 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: menthe, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Pois cassés, oignon et 5 fois leur volume d'eau 25 min à petits frémissements, en écumant ; pommes de terre ajoutées, 15 à 18 min ; petits pois les 7 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 23, consigne: "Pois cassés, pommes de terre, oignon et 3 fois leur volume d'eau 15 min sous pression, cuve remplie à moitié au plus car les pois cassés moussent ; ouvrir, ajouter les petits pois et cuire 6 à 8 min à découvert." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Petits pois et pommes de terre écrasés, sans pois entier." }
+    m24-36: { note: "Ajouter quelques petits pois réservés, légèrement écrasés." }
+    m36+: { note: "Ajouter quelques petits pois réservés, entiers." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les pois cassés. Éplucher les pommes de terre et les couper en cubes de 2 cm. Émincer l'oignon. Laver et ciseler la menthe.
+    - Cuire les pois cassés et l'oignon jusqu'à ce que les pois commencent à se défaire. Ajouter les pommes de terre, puis les petits pois, et cuire jusqu'à ce que tout s'écrase sans résistance.
+    - Égoutter les légumes en gardant un verre d'eau de cuisson. Réserver quelques petits pois pour les grands.
+    - Ajouter la menthe et l'huile d'olive. Mixer finement la part des petits avec un peu d'eau de cuisson, et passer la purée au moulin à légumes si des peaux subsistent.
+    - Écraser la part des 8 mois et plus à la fourchette, puis ajouter les petits pois réservés dans celle des grands.
+
+- id: puree-pois-casses-grecque-courgette-tomate
+  nom: Purée de pois cassés à la grecque, compotée de courgettes et tomates
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 65 }
+    - { id: tomate, g: 45 }
+    - { id: pomme-de-terre, g: 45 }
+    - { id: pois-casses, g: 27 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Pois cassés, oignon et 5 fois leur volume d'eau 25 min à petits frémissements, en écumant ; pommes de terre ajoutées, 20 à 25 min ; courgette, tomate et herbes 20 min à couvert dans une autre casserole." }
+    - { methode: autocuiseur, cuissonMin: 20, consigne: "Pois cassés, pommes de terre, oignon et 3 fois leur volume d'eau 15 min sous pression, cuve remplie à moitié au plus car les pois cassés moussent ; courgette, tomate et herbes 20 min à couvert dans une casserole." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Courgettes en petits dés fondants sur la purée lisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les pois cassés. Éplucher les pommes de terre et les couper en cubes de 2 cm. Émincer l'oignon.
+    - Laver la courgette et la couper en dés de 5 mm. Ébouillanter et peler la tomate, puis l'épépiner et la couper en dés.
+    - Cuire les pois cassés, l'oignon et les pommes de terre jusqu'à ce que les pois se défassent complètement. Cuire la courgette, la tomate et les herbes de Provence jusqu'à ce que la compotée soit confite.
+    - Égoutter les pois cassés et les pommes de terre en gardant un peu d'eau. Mixer ou écraser finement avec l'huile d'olive et quelques gouttes de citron, pour obtenir une purée lisse.
+    - Mixer la compotée avec la purée pour les petits, écraser la compotée des 8-12 mois et servir la purée couverte de petits dés de légumes aux grands.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — FLAGEOLETS
+# =====================================================================
+
+- id: haricots-verts-flageolets-pistou-pdt
+  nom: Haricots verts et flageolets au pistou doux de basilic et comté, pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 100 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: flageolets, g: 42 }
+    - { id: basilic, g: 3, secondaire: true }
+    - { id: comte, g: 4, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Haricots verts et pommes de terre 18 à 20 min à l'eau frémissante, flageolets ajoutés les 4 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Haricots verts et pommes de terre 25 min à la vapeur, flageolets posés dessus les 5 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 17, consigne: "Haricots verts, pommes de terre et 5 c. à s. d'eau 14 min à couvert à 800 W, en remuant à mi-cuisson ; flageolets ajoutés, 3 min." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les fils des haricots verts et les peaux des flageolets disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Flageolets écrasés, haricots verts en tronçons de 5 mm très fondants." }
+    m24-36: { note: "Flageolets écrasés à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Équeuter les haricots verts et les couper en tronçons de 1 cm. Éplucher les pommes de terre et les couper en dés de 1 cm. Rincer les flageolets en bocal à l'eau froide et les égoutter.
+    - Laver et sécher le basilic, puis le mixer avec l'huile d'olive et le comté pour obtenir un pistou.
+    - Cuire les haricots verts et les pommes de terre jusqu'à ce qu'ils s'écrasent entre deux doigts. Ajouter les flageolets et cuire encore quelques minutes.
+    - Égoutter les légumes en gardant un peu d'eau. Prélever la part des plus de 3 ans et écraser les flageolets des autres parts.
+    - Mélanger les légumes avec le pistou hors du feu. Mixer la part des petits avec un peu d'eau gardée, écraser celle des 8-12 mois et servir en petits morceaux aux grands.
+
+- id: petites-pates-flageolets-epinards
+  nom: Petites pâtes vertes à la crème de flageolets et d'épinards
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 100 }
+    - { id: flageolets, g: 45 }
+    - { id: petites-pates, g: 22 }
+    - { id: ricotta, g: 15, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 5
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Épinards surgelés et ail 10 à 12 min à couvert, flageolets ajoutés les 4 dernières minutes ; petites pâtes 8 min dans une autre casserole d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Petites pâtes 8 min à 800 W dans un grand volume d'eau ; épinards surgelés et ail 7 min à couvert en remuant à mi-cuisson ; flageolets ajoutés, 3 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Petites pâtes entières bien tendres dans la crème lisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Rincer les flageolets en bocal à l'eau froide et les égoutter. Écraser l'ail.
+    - Cuire les épinards et l'ail jusqu'à ce que l'eau des épinards soit évaporée, en ajoutant les flageolets à la fin. Cuire les petites pâtes jusqu'à ce qu'elles soient bien tendres.
+    - Garder un verre d'eau de cuisson, puis égoutter les petites pâtes.
+    - Mixer finement les épinards, les flageolets, l'huile d'olive et un peu d'eau de cuisson, jusqu'à ce que les peaux des flageolets disparaissent. Incorporer la ricotta.
+    - Mélanger la crème verte avec les petites pâtes. Mixer la part des petits, écraser celle des 8-12 mois et servir les pâtes en sauce aux grands.
+
+# =====================================================================
+# PLATS EN MORCEAUX (8 mois et plus) — GRATINS, CRUMBLE, LÉGUMES FARCIS, BOWL
+# =====================================================================
+
+- id: crumble-courgette-tomate-lentilles-corail
+  nom: Crumble salé de courgettes et tomates aux lentilles corail
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 80 }
+    - { id: tomate, g: 45 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: flocons-avoine, g: 18 }
+    - { id: huile-olive, g: 5 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Courgettes, oignon, lentilles corail et 2 fois le volume des lentilles en eau 12 min à couvert à la casserole, tomates ajoutées 8 min ; crumble assemblé 20 à 25 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Garniture cuite 20 min à couvert à la casserole ; crumble assemblé dans un plat adapté 12 à 15 min à 170 °C, couvert s'il dore trop vite." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Courgettes, oignon, lentilles corail et 2 fois le volume des lentilles en eau 12 min à couvert à 800 W, tomates ajoutées 6 min ; flocons mêlés à l'huile dorés 4 min à la poêle et parsemés dessus." }
+  ages:
+    m8-12: { note: "Flocons mélangés à la garniture pour les ramollir, le tout écrasé à la fourchette." }
+    m12-24: { note: "Crumble bien imbibé de sauce, sans morceau croquant." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver les courgettes et les couper en dés de 1 cm. Ébouillanter et peler les tomates, puis les couper en dés. Ciseler l'oignon. Rincer les lentilles corail à l'eau froide.
+    - Mixer brièvement les flocons d'avoine pour obtenir une poudre grossière. Mélanger les flocons d'avoine avec l'huile d'olive et les herbes de Provence, du bout des doigts.
+    - Cuire les courgettes, l'oignon et les lentilles corail jusqu'à ce que les lentilles se défassent. Ajouter les tomates et laisser épaissir.
+    - Verser la garniture dans le plat et couvrir de crumble. Cuire jusqu'à ce que le dessus soit doré.
+    - Écraser la part des 8-12 mois avec la garniture, imbiber de sauce celle des 12-24 mois et servir le crumble à la cuillère aux grands.
+
+- id: tomates-farcies-lentilles-vertes-riz
+  nom: Tomates farcies au riz et aux lentilles vertes
+  type: dejeuner
+  ingredients:
+    - { id: tomate, g: 120 }
+    - { id: lentilles-vertes, g: 25 }
+    - { id: riz, g: 22 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 60, consigne: "Lentilles vertes 12 min à l'eau frémissante, riz et oignon ajoutés, 18 min de plus ; tomates farcies 30 min à 180 °C dans un plat huilé, avec un fond d'eau." }
+    - { methode: casserole, cuissonMin: 55, consigne: "Lentilles vertes 12 min à l'eau frémissante, riz et oignon ajoutés, 18 min de plus ; tomates farcies serrées dans une cocotte huilée, 20 à 25 min à couvert à feu doux avec un fond d'eau." }
+    - { methode: airfryer, cuissonMin: 48, consigne: "Lentilles vertes 12 min à l'eau frémissante, riz et oignon ajoutés, 18 min de plus ; tomates farcies 15 à 18 min à 170 °C dans un plat adapté." }
+  ages:
+    m8-12: { note: "Sans la peau de la tomate, farce et chair écrasées ensemble." }
+    m12-24: { note: "Retirer la peau de la tomate et couper la chair en petits morceaux." }
+    m24-36: { note: "Retirer la peau de la tomate, qui peut coller au palais." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver les tomates, couper un chapeau et les évider à la petite cuillère. Garder la pulpe des tomates et retirer les parties dures. Ciseler l'oignon. Laver et ciseler le persil. Rincer les lentilles vertes.
+    - Cuire les lentilles vertes, le riz et l'oignon jusqu'à ce qu'ils s'écrasent facilement, puis bien les égoutter.
+    - Écraser grossièrement les lentilles vertes et le riz à la fourchette. Mélanger avec la pulpe de tomate, le persil, les herbes de Provence et la moitié de l'huile d'olive.
+    - Remplir les tomates de farce et les ranger dans le plat huilé. Cuire jusqu'à ce que les tomates soient fondantes et la farce chaude à cœur.
+    - Retirer la peau des tomates pour les moins de 3 ans. Écraser la part des 8-12 mois et couper celle des 12-24 mois en petits morceaux.
+
+- id: bowl-quinoa-lentilles-vertes-betterave-avocat
+  nom: Bowl tiède de quinoa, lentilles vertes, betterave et avocat
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: betterave, g: 65 }
+    - { id: carotte, g: 35, secondaire: true }
+    - { id: avocat, g: 30 }
+    - { id: lentilles-vertes, g: 25 }
+    - { id: quinoa, g: 20 }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Lentilles vertes 28 à 30 min à l'eau frémissante, quinoa et carotte ajoutés les 15 dernières minutes ; betterave réchauffée 2 min avec le tout après avoir égoutté." }
+    - { methode: autocuiseur, cuissonMin: 17, consigne: "Lentilles vertes, quinoa, carotte et 3 fois leur volume d'eau 12 min sous pression ; betterave ajoutée hors du feu, 5 min à couvert." }
+  ages:
+    m8-12: { note: "Lentilles, betterave, carotte et avocat écrasés ensemble." }
+    m12-24: { note: "Lentilles écrasées avec l'avocat, betterave et carotte en petits dés fondants." }
+    m24-36: { note: "Lentilles écrasées à la fourchette avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte et la couper en dés de 5 mm. Couper la betterave cuite en dés de 5 mm. Laver et ciseler la ciboulette. Rincer le quinoa et les lentilles vertes.
+    - Cuire les lentilles vertes, le quinoa et la carotte jusqu'à ce qu'ils s'écrasent entre deux doigts.
+    - Égoutter le mélange et ajouter la betterave. Prélever la part des plus de 3 ans et écraser les lentilles des autres parts.
+    - Le jour du service seulement, écraser l'avocat avec le citron et la ciboulette, car l'avocat ne se garde pas et ne se congèle pas.
+    - Servir le bowl tiède avec l'avocat écrasé, tout écrasé ensemble pour les 8-12 mois.
+
+- id: tian-courgette-tomate-haricots-blancs
+  nom: Tian de courgettes et tomates sur écrasé de haricots blancs
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 65 }
+    - { id: tomate, g: 50 }
+    - { id: pomme-de-terre, g: 45 }
+    - { id: haricots-blancs, g: 42 }
+    - { id: chevre-frais, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 22
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 60, consigne: "Pommes de terre et ail 15 min à l'eau ; tian 40 à 45 min à 180 °C, couvert les 25 premières minutes pour que les courgettes soient fondantes." }
+    - { methode: casserole, cuissonMin: 40, consigne: "Pommes de terre et ail 15 min à l'eau ; tian monté dans une sauteuse huilée, 25 min à couvert à feu très doux avec 3 c. à s. d'eau." }
+    - { methode: micro-ondes, cuissonMin: 24, consigne: "Pommes de terre, ail et 4 c. à s. d'eau 8 min à couvert à 800 W ; tian 14 à 16 min à couvert à 800 W, jusqu'à ce que les courgettes soient fondantes." }
+  ages:
+    m8-12: { note: "Tranches de légumes écrasées dans la purée de haricots." }
+    m12-24: { note: "Tranches de courgette et de tomate recoupées en petits morceaux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en cubes de 1 cm. Éplucher l'ail. Rincer les haricots blancs en bocal à l'eau froide et les égoutter.
+    - Laver les courgettes et les couper en rondelles de 3 mm. Ébouillanter et peler les tomates, puis les couper en tranches fines.
+    - Cuire les pommes de terre et l'ail jusqu'à ce qu'ils soient fondants, puis les égoutter.
+    - Écraser finement les pommes de terre, l'ail et les haricots blancs avec le chèvre frais, jusqu'à ce qu'il ne reste aucun haricot entier. Étaler cette purée dans le plat.
+    - Ranger les courgettes et les tomates en alternance sur la purée. Arroser d'huile d'olive et parsemer de thym. Cuire jusqu'à ce que la lame d'un couteau traverse les courgettes sans résistance.
+    - Écraser la part des 8-12 mois, recouper celle des 12-24 mois en petits morceaux et servir le tian en parts aux grands.
+
+- id: poivrons-farcis-quinoa-haricots-rouges
+  nom: Poivrons farcis au quinoa, haricots rouges et maïs
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 90 }
+    - { id: pulpe-tomate, g: 30 }
+    - { id: haricots-rouges, g: 42 }
+    - { id: quinoa, g: 20 }
+    - { id: mais, g: 12, secondaire: true }
+    - { id: mozzarella, g: 8, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 55, consigne: "Quinoa 15 min à l'eau frémissante ; poivrons farcis 35 à 40 min à 190 °C dans un plat huilé, avec un fond d'eau, couverts les 25 premières minutes." }
+    - { methode: casserole, cuissonMin: 45, consigne: "Quinoa 15 min à l'eau frémissante ; poivrons farcis serrés dans une cocotte huilée, 30 min à couvert à feu doux avec un fond d'eau." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Quinoa 12 min à 800 W dans 3 fois son volume d'eau ; poivrons farcis 14 à 16 min à couvert à 800 W avec 4 c. à s. d'eau, jusqu'à ce que la chair soit fondante." }
+  ages:
+    m12-24: { note: "Retirer la peau du poivron et couper la chair en petits morceaux, mélangés à la farce." }
+    m24-36: { note: "Retirer la peau du poivron, difficile à mâcher." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver les poivrons, les couper en deux et retirer les graines et les filaments. Rincer le quinoa. Rincer les haricots rouges en bocal (déjà cuits) et le maïs à l'eau froide, puis les égoutter.
+    - Cuire le quinoa jusqu'à ce qu'il soit très tendre, puis l'égoutter.
+    - Mixer grossièrement les haricots rouges et le maïs, pour qu'il ne reste ni haricot ni grain entier. Mélanger avec le quinoa, la pulpe de tomate et le paprika.
+    - Garnir les demi-poivrons de farce et parsemer de mozzarella. Si le poivron est surgelé en lanières, tapisser le plat de poivron et couvrir de farce.
+    - Cuire dans le plat huilé jusqu'à ce que la chair des poivrons soit fondante et la farce chaude à cœur.
+    - Retirer la peau des poivrons pour les moins de 3 ans. Couper la part des 12-24 mois en petits morceaux et servir un demi-poivron aux grands.
+
+- id: gratin-endives-flageolets-comte
+  nom: Gratin d'endives, pommes de terre et flageolets au comté
+  type: dejeuner
+  ingredients:
+    - { id: endive, g: 100 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: flageolets, g: 42 }
+    - { id: lait, g: 30 }
+    - { id: maizena, g: 3, secondaire: true }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Pommes de terre et endives 20 min à la vapeur ou à l'eau, bien égouttées ; gratin 20 à 25 min à 190 °C." }
+    - { methode: micro-ondes, cuissonMin: 24, consigne: "Pommes de terre, endives et 3 c. à s. d'eau 14 min à couvert à 800 W, égouttées ; sauce 2 min en remuant à mi-cuisson ; gratin assemblé 7 à 8 min." }
+    - { methode: casserole, cuissonMin: 28, consigne: "Version sans gratin. Endives 20 min à couvert avec un fond d'eau, pommes de terre 15 min à l'eau dans une autre casserole ; sauce et flageolets ajoutés, 5 à 8 min à feu doux." }
+  ages:
+    m8-12: { note: "Endives hachées finement, le tout écrasé à la fourchette." }
+    m12-24: { note: "Endives coupées en petits morceaux fondants, sans longs filaments." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Retirer la première feuille et le cône amer des endives, puis couper les endives en tronçons de 1 cm. Éplucher les pommes de terre et les couper en dés de 1 cm.
+    - Rincer les flageolets en bocal à l'eau froide et les égoutter. Écraser les flageolets à la fourchette, jusqu'à ce qu'il n'en reste aucun entier.
+    - Cuire les endives et les pommes de terre jusqu'à ce qu'elles soient fondantes, puis bien les égoutter.
+    - Délayer la fécule de maïs dans le lait froid, puis chauffer en remuant jusqu'à épaississement. Ajouter la muscade et les flageolets écrasés à la sauce.
+    - Mélanger les endives, les pommes de terre et la sauce dans le plat, puis parsemer de comté. Cuire jusqu'à ce que le gratin soit chaud à cœur et le comté fondu.
+    - Écraser la part des 8-12 mois, couper finement les endives des 12-24 mois et servir le gratin à la cuillère aux grands.
+
+# =====================================================================
+# PLATS EN MORCEAUX (8 mois et plus) — BOULETTES, GALETTES, CROQUETTES
+# =====================================================================
+
+- id: falafels-petits-pois-puree-carotte
+  nom: Falafels moelleux aux petits pois et au persil, écrasé de carottes
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 70 }
+    - { id: petits-pois, g: 35 }
+    - { id: pomme-de-terre, g: 35, secondaire: true }
+    - { id: pois-chiches, g: 45 }
+    - { id: farine-pois-chiche, g: 10 }
+    - { id: persil, g: 2, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Carottes et pommes de terre 20 min à l'eau ou à la vapeur, petits pois 6 min à part ; falafels 20 à 22 min à 190 °C sur plaque huilée, retournés à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Carottes et pommes de terre 20 min à l'eau ou à la vapeur, petits pois 6 min à part ; falafels légèrement huilés 12 à 14 min à 180 °C, retournés à mi-cuisson." }
+    - { methode: poele, cuissonMin: 32, consigne: "Carottes et pommes de terre 20 min à l'eau, petits pois 6 min à part ; falafels 4 à 5 min par face à feu moyen dans l'huile, à couvert." }
+  ages:
+    m8-12: { note: "Falafels peu dorés, écrasés dans la purée de carottes." }
+    m12-24: { note: "Falafels aplatis et moelleux, coupés en bâtonnets." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes et les pommes de terre, puis les couper en dés de 1 cm. Rincer les pois chiches en bocal (déjà cuits) à l'eau froide, les égoutter et les sécher.
+    - Cuire les carottes et les pommes de terre jusqu'à ce qu'elles soient fondantes. Cuire les petits pois jusqu'à ce qu'ils soient tendres, puis bien les égoutter.
+    - Mixer les pois chiches, les petits pois, le persil et le cumin, jusqu'à ce qu'il ne reste aucun pois entier. Ajouter la farine de pois chiche et laisser reposer la pâte 10 min. Former des boulettes de 3 cm et les aplatir.
+    - Cuire les falafels jusqu'à ce qu'ils soient dorés et fermes à cœur.
+    - Écraser les carottes et les pommes de terre à la fourchette. Servir les falafels avec l'écrasé de carottes, émiettés dedans pour les 8-12 mois et coupés en bâtonnets pour les 12-24 mois.
+
+- id: galettes-betterave-haricots-rouges
+  nom: Galettes rouges de betterave et haricots rouges, petits pois, sauce à la ciboulette
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 50 }
+    - { id: petits-pois, g: 55, secondaire: true }
+    - { id: haricots-rouges, g: 45 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: fromage-blanc, g: 20, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 4, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Galettes 22 à 25 min à 190 °C sur plaque huilée, retournées à mi-cuisson ; petits pois 8 min à l'eau frémissante." }
+    - { methode: poele, cuissonMin: 14, consigne: "Galettes 5 à 6 min par face à feu moyen dans l'huile, à couvert ; petits pois 8 min à l'eau frémissante, dans une casserole." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "Galettes légèrement huilées 13 à 15 min à 180 °C, retournées à mi-cuisson ; petits pois 8 min à l'eau frémissante." }
+  ages:
+    m8-12: { note: "Galette écrasée avec les petits pois et un peu de sauce." }
+    m12-24: { note: "Galettes en bâtonnets moelleux, petits pois écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Râper la betterave cuite et la presser dans les mains pour retirer le jus. Rincer les haricots rouges en bocal (déjà cuits) à l'eau froide et bien les égoutter.
+    - Mixer brièvement les flocons d'avoine pour obtenir une poudre grossière. Écraser finement les haricots rouges, jusqu'à ce qu'il n'en reste aucun entier.
+    - Mélanger la betterave, les haricots rouges, les flocons d'avoine et le paprika. Laisser reposer la pâte 10 min, puis former des galettes de 1 cm d'épaisseur.
+    - Cuire les galettes jusqu'à ce qu'elles soient fermes et chaudes à cœur. Cuire les petits pois jusqu'à ce qu'ils soient tendres.
+    - Le jour du service, laver et ciseler la ciboulette, puis la mélanger au fromage blanc. Garder cette sauce à part au frais, sans la congeler.
+    - Écraser les galettes et les petits pois pour les 8-12 mois, couper les galettes en bâtonnets pour les 12-24 mois et les servir entières aux grands. La betterave peut colorer les selles et les urines, sans gravité.
+
+- id: croquettes-pois-casses-poireau-comte
+  nom: Croquettes de pois cassés aux poireaux et au comté, carottes fondantes
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 60 }
+    - { id: carotte, g: 60, secondaire: true }
+    - { id: pois-casses, g: 28 }
+    - { id: farine-riz, g: 12 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+    - { id: huile-colza, g: 4, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 65, consigne: "Pois cassés 40 à 45 min à l'eau frémissante, en écumant ; carottes 20 min et poireaux 15 min à couvert en même temps ; croquettes 20 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: poele, cuissonMin: 55, consigne: "Pois cassés 40 à 45 min à l'eau frémissante, en écumant ; carottes 20 min et poireaux 15 min à couvert en même temps ; croquettes 4 à 5 min par face à feu moyen dans l'huile." }
+    - { methode: airfryer, cuissonMin: 58, consigne: "Pois cassés 40 à 45 min à l'eau frémissante, en écumant ; carottes 20 min et poireaux 15 min à couvert en même temps ; croquettes légèrement huilées 12 à 14 min à 190 °C." }
+  ages:
+    m8-12: { note: "Croquette écrasée avec les carottes fondantes et un peu d'eau chaude." }
+    m12-24: { note: "Croquettes en bâtonnets moelleux, carottes en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Rincer les pois cassés. Fendre les poireaux, les laver soigneusement et les émincer très finement. Éplucher les carottes et les couper en petits dés.
+    - Cuire les pois cassés jusqu'à ce qu'ils se défassent, puis bien les égoutter. Cuire les carottes et les poireaux jusqu'à ce qu'ils soient fondants.
+    - Écraser les pois cassés en purée épaisse et laisser tiédir 10 min, car la purée se raffermit. Ajouter les poireaux bien égouttés, la farine de riz, le comté et la muscade. Former de petites croquettes aplaties.
+    - Cuire les croquettes jusqu'à ce qu'elles soient dorées et chaudes à cœur.
+    - Servir les croquettes avec les carottes fondantes, écrasées ensemble pour les 8-12 mois et en bâtonnets pour les 12-24 mois.
+
+# =====================================================================
+# PLATS EN MORCEAUX (8 mois et plus) — FARINE DE POIS CHICHE
+# La farine de pois chiche se mange toujours bien cuite : ne pas faire goûter la pâte crue.
+# =====================================================================
+
+- id: socca-epaisse-courgette-basilic
+  nom: Socca épaisse et moelleuse aux courgettes et au basilic
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 120 }
+    - { id: farine-pois-chiche, g: 32 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 5 }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Courgettes et oignon 10 min à la casserole, à couvert puis à découvert ; socca de 1,5 cm d'épaisseur 22 à 25 min à 200 °C dans un plat huilé, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: poele, cuissonMin: 25, consigne: "Courgettes et oignon 10 min à couvert puis à découvert ; petites soccas épaisses 5 à 6 min par face à feu moyen-doux dans l'huile, à couvert, jusqu'à ce que le centre soit ferme." }
+    - { methode: airfryer, cuissonMin: 28, consigne: "Courgettes et oignon 10 min à la casserole, à couvert puis à découvert ; socca dans un plat adapté huilé 15 à 18 min à 180 °C, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+  ages:
+    m8-12: { note: "Socca bien moelleuse, sans les bords dorés, écrasée avec les courgettes gardées à part." }
+    m12-24: { note: "Socca en bâtonnets moelleux, sans les bords croustillants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Verser la farine de pois chiche dans un saladier et ajouter peu à peu 2 fois son poids d'eau tiède, en fouettant pour éviter les grumeaux. Ajouter la moitié de l'huile d'olive et laisser reposer la pâte.
+    - Laver les courgettes et les couper en dés de 5 mm. Émincer finement l'oignon. Laver et ciseler le basilic.
+    - Cuire les courgettes et l'oignon jusqu'à ce qu'ils soient fondants et que leur eau soit évaporée.
+    - Garder un tiers des courgettes pour le service. Mélanger le reste des courgettes et le basilic à la pâte, puis verser dans le plat ou la poêle huilés.
+    - Cuire jusqu'à ce que la socca soit ferme au centre, sans pâte crue ni liquide.
+    - Laisser tiédir la socca 5 min avant de la couper. Écraser la part des 8-12 mois avec les courgettes réservées, couper celle des 12-24 mois en bâtonnets et servir en parts aux grands.
+
+- id: panisses-dorees-poivron-tomate
+  nom: Panisses dorées, compotée de poivrons et tomates
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 55 }
+    - { id: tomate, g: 70 }
+    - { id: farine-pois-chiche, g: 30 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 5 }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Pâte à panisses 10 min à la casserole en remuant sans arrêt, puis 30 min de repos au frais ; compotée de poivrons, tomates et oignon 25 à 30 min à couvert dans une autre casserole ; panisses 25 à 30 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 28, consigne: "Pâte à panisses 10 min à la casserole en remuant sans arrêt, puis 30 min de repos au frais ; compotée de poivrons, tomates et oignon 25 à 30 min à couvert dans une autre casserole ; panisses légèrement huilées 15 à 18 min à 190 °C." }
+    - { methode: poele, cuissonMin: 30, consigne: "Pâte à panisses 10 min à la casserole en remuant sans arrêt, puis 30 min de repos au frais ; compotée de poivrons, tomates et oignon 25 à 30 min à couvert dans une autre casserole ; panisses 4 à 5 min par face à feu moyen dans l'huile." }
+  ages:
+    m12-24: { note: "Panisses peu dorées, moelleuses, servies avec beaucoup de compotée ; écarter les bouts croustillants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les poivrons à l'économe, retirer leurs graines et les couper en petits dés. Ébouillanter et peler les tomates, puis les couper en dés. Ciseler l'oignon. Huiler un plat.
+    - Délayer la farine de pois chiche dans 4 fois son poids d'eau froide, en fouettant pour éviter les grumeaux.
+    - Cuire la pâte en remuant sans arrêt, jusqu'à ce qu'elle soit très épaisse et se détache des bords.
+    - Étaler la pâte sur 1 cm d'épaisseur dans le plat huilé. Laisser tiédir la pâte, puis la raffermir 30 min au frais.
+    - Cuire les poivrons, les tomates, l'oignon et les herbes de Provence en compotée, jusqu'à ce que les poivrons soient très fondants.
+    - Couper la pâte raffermie en bâtonnets de 2 cm de large et badigeonner les panisses d'huile d'olive. Cuire les panisses jusqu'à ce qu'elles soient dorées dehors et moelleuses dedans.
+    - Servir les panisses avec la compotée, en petits morceaux peu dorés pour les 12-24 mois et en bâtonnets aux grands.
+
+- id: tortilla-vegetale-epinards-pdt
+  nom: Tortilla végétale aux épinards et pommes de terre, à la farine de pois chiche
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 90 }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: farine-pois-chiche, g: 28 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 5 }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Pommes de terre et oignon 15 min à l'eau ou à la vapeur, épinards surgelés 8 min à découvert ; tortilla 25 à 30 min à 190 °C dans un plat huilé, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: poele, cuissonMin: 35, consigne: "Pommes de terre et oignon 15 min à l'eau, épinards surgelés 8 min à découvert ; tortilla 10 min à couvert à feu doux dans l'huile, puis 8 min sur l'autre face, jusqu'à ce que le centre soit ferme." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Pommes de terre et oignon 15 min à l'eau ou à la vapeur, épinards surgelés 8 min à découvert ; tortilla dans un plat adapté huilé 18 à 20 min à 170 °C, couverte si elle dore trop vite." }
+  ages:
+    m8-12: { note: "Tortilla bien moelleuse, sans les bords dorés, écrasée avec un peu d'eau chaude." }
+    m12-24: { note: "Tortilla en bâtonnets moelleux, sans les bords croustillants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en dés de 1 cm. Émincer finement l'oignon.
+    - Verser la farine de pois chiche et le curcuma dans un saladier, puis ajouter peu à peu 2 fois le poids de la farine en eau tiède, en fouettant pour éviter les grumeaux. Ajouter la moitié de l'huile d'olive et laisser reposer la pâte.
+    - Cuire les pommes de terre et l'oignon jusqu'à ce qu'ils soient fondants. Cuire les épinards jusqu'à ce que leur eau soit évaporée, puis les presser.
+    - Mélanger les pommes de terre, l'oignon et les épinards à la pâte, puis verser dans le plat ou la poêle huilés.
+    - Cuire jusqu'à ce que la tortilla soit ferme au centre, sans pâte crue ni liquide.
+    - Laisser tiédir la tortilla 5 min avant de la couper. Écraser la part des 8-12 mois, couper celle des 12-24 mois en bâtonnets et servir en parts aux grands.
+
+- id: clafoutis-vegetal-asperges-petits-pois
+  nom: Clafoutis végétal aux asperges vertes et petits pois, à la ciboulette
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 80 }
+    - { id: petits-pois, g: 30, secondaire: true }
+    - { id: farine-pois-chiche, g: 25 }
+    - { id: lait, g: 80 }
+    - { id: maizena, g: 5, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Asperges et petits pois 10 min à l'eau ou à la vapeur ; clafoutis 30 à 35 min à 180 °C dans un plat huilé, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Asperges et petits pois 10 min à l'eau ou à la vapeur ; clafoutis dans un plat adapté huilé 22 à 25 min à 160 °C, couvert s'il dore trop vite." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Asperges, petits pois et 3 c. à s. d'eau 7 min à couvert à 800 W, puis bien égouttés ; clafoutis 9 à 11 min à 600 W dans un plat huilé, par paliers de 2 min, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Clafoutis écrasé à la fourchette, avec un peu de lait chaud si besoin." }
+    m12-24: { note: "En bâtonnets fondants, petits pois écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges et éplucher les tiges. Couper les asperges en tronçons de 5 mm. Laver et ciseler la ciboulette.
+    - Mélanger la farine de pois chiche et la fécule de maïs, puis ajouter le lait peu à peu en fouettant pour éviter les grumeaux. Laisser reposer la pâte.
+    - Précuire les asperges et les petits pois jusqu'à ce qu'ils s'écrasent entre deux doigts, puis bien les égoutter.
+    - Écraser légèrement les petits pois. Mélanger les asperges, les petits pois, la ciboulette et l'emmental à la pâte, puis verser dans le plat huilé.
+    - Cuire jusqu'à ce que le clafoutis soit ferme au centre, sans pâte crue ni liquide.
+    - Laisser tiédir le clafoutis 10 min pour qu'il se raffermisse. Écraser la part des 8-12 mois, couper celle des 12-24 mois en bâtonnets et servir en parts aux grands.

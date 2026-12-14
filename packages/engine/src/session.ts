@@ -14,7 +14,7 @@ import { planifier, type Travail } from './planning.ts';
 import { detaillerTaches } from './deroule.ts';
 import { TEXTURES_MIXEES } from './regles.ts';
 import {
-  type Catalogue, type DemandeSession, type Ingredient, type LigneCourse, type MiseEnPlaceGroupee, type PartEnfant,
+  type Catalogue, type DemandeSession, type Ingredient, type LigneCourse, type MiseEnPlaceGroupee, type PartEnfant, type PlaceMenu,
   type Rangement,
   type Recette, type RecetteRetenue, type Session, type TypeRepas, TYPES_REPAS,
 } from './types.ts';
@@ -40,6 +40,11 @@ function arrondir(quantite: number, unite: LigneCourse['unite']): number {
   return Math.ceil(quantite / 50) * 50;
 }
 
+/** Menu correspondant à une session, pour la retrouver à l'identique ou n'en changer qu'un plat. */
+export function menuDeLaSession(session: Session): PlaceMenu[] {
+  return session.recettes.map((r) => ({ type: r.type, id: r.recette.id, enfants: r.parts.map((p) => p.enfant) }));
+}
+
 export function genererSession(demande: DemandeSession, catalogue: Catalogue): Session {
   const avertissements: string[] = [];
   const profils = profilsDesEnfants(demande);
@@ -57,14 +62,20 @@ export function genererSession(demande: DemandeSession, catalogue: Catalogue): S
     recettesExclues: new Set(demande.recettesExclues ?? []),
   };
   const types = TYPES_REPAS.filter((t) => (demande.repas[t] ?? 0) > 0);
+  // Menu déjà composé : le nombre de plats est celui du menu, on ne le réduit plus.
+  const menu = demande.menu?.length ? demande.menu : undefined;
+  const platsDuMenu = (t: TypeRepas) => Math.max(...profils.map((p) =>
+    menu!.filter((x) => x.type === t && x.enfants.includes(p.index)).length), 1);
   const parType = new Map<TypeRepas, number>(types.map((t) => [
-    t, Math.max(1, demande.recettesParType?.[t] ?? recettesParDefaut(demande.repas[t]!)),
+    t, menu ? platsDuMenu(t) : Math.max(1, demande.recettesParType?.[t] ?? recettesParDefaut(demande.repas[t]!)),
   ]));
 
   // On réduit la variété jusqu'à tenir dans le temps imparti.
   let essai = construire(demande, profils, ctx, types, parType);
-  const variteDemandee = new Map(parType);
-  while (!essai.planning.tientDansLeTemps) {
+  const variteDemandee = new Map<TypeRepas, number>(types.map((t) => [
+    t, menu ? recettesParDefaut(demande.repas[t]!) : parType.get(t)!,
+  ]));
+  while (!menu && !essai.planning.tientDansLeTemps) {
     const aReduire = [...parType.entries()].filter(([, k]) => k > 1).sort((a, b) => b[1] - a[1])[0];
     if (!aReduire) break;
     parType.set(aReduire[0], aReduire[1] - 1);
@@ -89,10 +100,14 @@ function construire(
   const hasard = aleatoire(demande.graine ?? 1);
   const affectations: Affectation[] = [];
   for (const type of types) {
-    const { affectations: nouvelles, manques } = selectionnerType(
+    const { affectations: nouvelles, manques, genresIntrouvables } = selectionnerType(
       type, parType.get(type)!, demande.repas[type]!, profils, ctx, affectations, hasard,
+      demande.menu?.length ? demande.menu.filter((p) => p.type === type) : undefined,
     );
     affectations.push(...nouvelles);
+    for (const g of new Set(genresIntrouvables)) {
+      avertissements.push(`Plus aucun ${LIBELLE_TYPE[type]} ${g === 'animal' ? 'avec viande, poisson ou œuf' : 'sans viande, poisson ni œuf'} à proposer avec ces critères : en voici un autre.`);
+    }
     for (const m of manques) {
       const p = profils[m.enfant]!;
       avertissements.push(m.obtenu === 0

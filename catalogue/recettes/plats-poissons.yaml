@@ -1,0 +1,700 @@
+# Plats de poisson : risotto, pilaf, curry, soupe-repas, waterzooï, blanquette, couscous, papillote,
+# parmentier, lasagnes, gratin, tian, quenelles, boulettes, rillettes, galettes de sarrasin…
+# 12 recettes de poisson blanc (cabillaud, colin, merlu, lieu noir), 8 de poisson gras (saumon, truite,
+# maquereau, sardine).
+# Quantités en grammes par portion de référence (12-24 mois).
+# Poisson + œuf : 26 g maximum cumulés par portion de référence (œuf de liaison compris).
+# Poisson : arêtes vérifiées deux fois, dans une phrase à part : avant puis après cuisson, ou avant puis après
+# hachage pour les quenelles et les boulettes. La phrase d'avant cuisson dit « les filets » plutôt que le nom
+# du poisson, pour que le déroulé ne la retire pas quand la mise en place est groupée.
+# Petits pois et maïs : écrasés ou mixés avant 3 ans.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — toute l'année
+# =====================================================================
+
+- id: risotto-rose-betterave-cabillaud
+  nom: Risotto rose à la betterave et au cabillaud
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 110 }
+    - { id: riz, g: 28 }
+    - { id: cabillaud, g: 20 }
+    - { id: echalote, g: 6, secondaire: true }
+    - { id: creme-fraiche, g: 8, secondaire: true }
+    - { id: comte, g: 4, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 24, consigne: "Échalote fondue 3 min dans un fond d'eau, riz mouillé d'eau chaude louche après louche (4 fois son volume), 20 min en remuant souvent ; betterave et cabillaud ajoutés les 8 dernières minutes, à couvert." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Riz, échalote et 3 fois le volume d'eau du riz, 7 min sous pression ; ouvrir, ajouter betterave et cabillaud, 6 à 8 min à petits frémissements." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Riz, échalote et 3 fois leur volume d'eau 12 min à couvert à 800 W, en remuant à mi-cuisson ; ajouter betterave et cabillaud, 5 à 6 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Risotto crémeux, cabillaud en petits morceaux effeuillés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Râper finement la betterave cuite. Ciseler l'échalote.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le cabillaud en cubes de 2 cm.
+    - Cuire le riz avec l'échalote en remuant souvent, jusqu'à ce qu'il soit très fondant.
+    - Cuire le cabillaud dans le riz avec la betterave râpée, jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Émietter le cabillaud dans le risotto. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Hors du feu, ajouter la crème fraîche, le comté et la ciboulette ciselée. Refroidir rapidement le risotto avant de le mettre au frais.
+    - Mixer la part des petits avec un peu d'eau chaude, et laisser le risotto crémeux pour les grands. La betterave peut colorer les selles et les urines, sans gravité.
+
+- id: soupe-repas-mais-cabillaud
+  nom: Soupe-repas au maïs, patate douce et cabillaud, au lait de coco
+  type: dejeuner
+  ingredients:
+    - { id: mais, g: 60 }
+    - { id: poireau, g: 50 }
+    - { id: patate-douce, g: 60 }
+    - { id: cabillaud, g: 20 }
+    - { id: lait-coco, g: 25 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Poireau fondu 5 min à couvert avec un fond d'eau, patate douce et maïs 12 min à hauteur d'eau, puis lait de coco et cabillaud 8 min à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Poireau, patate douce et maïs à hauteur d'eau, 6 min sous pression ; ouvrir, ajouter lait de coco et cabillaud, 6 à 8 min à petits frémissements." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Poireau, patate douce et maïs 12 min à couvert à 800 W avec un fond d'eau, puis lait de coco et cabillaud 5 à 6 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: { note: "Mixer très finement, puis passer au moulin à légumes ou au tamis s'il reste des peaux de maïs." }
+    m8-12: { texture: mixe-epais, note: "Soupe bien mixée, sans aucun grain de maïs entier." }
+    m12-24: { texture: mixe-epais, note: "Soupe mixée, sans aucun grain de maïs entier, avec le cabillaud émietté dedans." }
+    m24-36: { texture: mixe-epais, note: "Soupe mixée, sans aucun grain de maïs entier, avec le cabillaud émietté dedans." }
+    m36+: { note: "Soupe en petits morceaux, patate douce en dés et grains de maïs légèrement écrasés." }
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Rincer et égoutter le maïs. Fendre le poireau, le laver soigneusement et l'émincer finement.
+    - Éplucher la patate douce et la couper en dés de 1 cm.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le cabillaud en gros morceaux.
+    - Cuire le poireau, la patate douce et le maïs jusqu'à ce que la patate douce s'écrase facilement.
+    - Cuire le cabillaud dans la soupe au lait de coco, jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Sortir le cabillaud de la soupe et l'émietter. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Mettre de côté la part des plus de 3 ans. Mixer tout le reste de la soupe, pour qu'il ne reste aucun grain de maïs entier.
+    - Remettre le cabillaud dans la soupe et parsemer de ciboulette ciselée. Mixer le cabillaud avec la soupe pour les moins de 1 an.
+
+- id: petites-pates-sauce-rose-saumon
+  nom: Petites pâtes sauce rose au saumon, tomate et ricotta
+  type: dejeuner
+  ingredients:
+    - { id: pulpe-tomate, g: 110 }
+    - { id: petites-pates, g: 25 }
+    - { id: saumon, g: 20 }
+    - { id: ricotta, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 8
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Oignon fondu 3 min dans un fond d'eau, pulpe de tomate 8 min à couvert, puis saumon en dés 7 à 8 min à petits frémissements ; petites pâtes 8 min dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Petites pâtes 8 min à 800 W dans un grand volume d'eau, égouttées ; oignon et pulpe de tomate 5 min à couvert, puis saumon en dés 4 à 5 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Saumon en petits morceaux dans la sauce, sur les petites pâtes." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Ciseler très finement l'oignon.
+    - Retirer la peau du saumon. Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le saumon en dés de 1 cm.
+    - Cuire l'oignon et la pulpe de tomate jusqu'à ce que la sauce épaississe.
+    - Cuire le saumon dans la sauce jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Cuire les petites pâtes jusqu'à ce qu'elles soient bien tendres, puis les égoutter.
+    - Émietter le saumon dans la sauce. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Hors du feu, ajouter la ricotta et le basilic ciselé, puis remuer jusqu'à ce que la sauce devienne rose.
+    - Mélanger la sauce et les petites pâtes. Mixer la part des petits, et servir les pâtes telles quelles aux grands.
+
+- id: pilaf-aneth-petits-pois-lieu-noir
+  nom: Pilaf de riz à l'aneth, petits pois et lieu noir
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: lieu-noir, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: aneth, g: 1, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 24, consigne: "Oignon fondu 3 min dans l'huile, riz mouillé de 3 fois son volume d'eau chaude 20 min à couvert ; petits pois ajoutés à mi-cuisson, lieu noir posé dessus les 8 dernières minutes." }
+    - { methode: four, cuissonMin: 38, consigne: "Riz, oignon, huile et 3 fois le volume d'eau bouillante du riz, 20 min à 180 °C dans un plat couvert ; petits pois et lieu noir ajoutés, 15 à 18 min à couvert." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Riz, oignon, huile et 3 fois leur volume d'eau 12 min à couvert à 800 W, en remuant à mi-cuisson ; petits pois et lieu noir posés dessus 6 à 7 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des petits pois disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Petits pois écrasés à la fourchette dans le riz, lieu noir émietté." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Ciseler l'oignon.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le lieu noir en morceaux de 3 cm.
+    - Cuire le riz avec l'oignon et l'huile d'olive jusqu'à ce qu'il soit très tendre.
+    - Cuire les petits pois dans le riz jusqu'à ce qu'ils s'écrasent facilement.
+    - Cuire le lieu noir sur le riz, à couvert, jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Émietter le lieu noir. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Ajouter au pilaf le lieu noir, l'aneth ciselé et quelques gouttes de citron. Refroidir rapidement le pilaf avant de le mettre au frais.
+    - Mixer la part des petits avec un peu d'eau chaude, écraser les petits pois avant 3 ans et servir le pilaf tel quel aux grands.
+
+- id: polenta-verte-epinards-maquereau
+  nom: Polenta verte aux épinards, maquereau effeuillé au citron
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 100 }
+    - { id: polenta, g: 25 }
+    - { id: lait, g: 45, secondaire: true }
+    - { id: maquereau, g: 20 }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: citron, g: 3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 18, consigne: "Épinards et ail 8 min à couvert ; maquereau poché 8 min à part dans l'eau frémissante ; polenta versée en pluie dans 4 fois son volume de lait et d'eau frémissants, 5 à 8 min en remuant." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Épinards et ail 5 min à couvert à 800 W ; maquereau 4 à 5 min à couvert avec 2 c. à s. d'eau, à prolonger si le centre reste translucide ; polenta, lait et eau 4 min en remuant chaque minute." }
+    - { methode: four, cuissonMin: 20, consigne: "Maquereau en papillote 15 à 18 min à 180 °C ; épinards à l'ail et polenta préparés sur le feu pendant ce temps." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Maquereau effeuillé en petits morceaux sur la polenta verte." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Décongeler les épinards et les presser pour retirer l'eau. Écraser l'ail.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le maquereau en deux tronçons.
+    - Cuire le maquereau jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Cuire les épinards avec l'ail jusqu'à ce qu'ils soient fondants.
+    - Cuire la polenta dans le lait et l'eau en remuant, jusqu'à ce qu'elle soit lisse et crémeuse.
+    - Mélanger les épinards à la polenta.
+    - Retirer la peau du maquereau et l'effeuiller finement. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Arroser le maquereau de quelques gouttes de citron et le poser sur la polenta verte.
+    - Mixer le tout pour les petits, et effeuiller simplement le maquereau pour les grands. Détendre la polenta avec un peu d'eau chaude au réchauffage, car elle se raffermit en refroidissant.
+
+- id: parmentier-colin-champignons-patate-douce
+  nom: Parmentier de colin aux champignons, purée de patate douce
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 90 }
+    - { id: oignon, g: 12, secondaire: true }
+    - { id: patate-douce, g: 80 }
+    - { id: colin, g: 20 }
+    - { id: creme-fraiche, g: 8, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Patate douce 15 min à l'eau ; champignons et oignon 8 min à couvert, puis colin 7 min avec eux ; parmentier assemblé et gratiné 12 à 15 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Patate douce 15 min à l'eau ; champignons et oignon 8 min à couvert avec un fond d'eau, puis colin 7 à 8 min avec eux ; monter en couches, sans gratiner." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Patate douce 8 min à couvert à 800 W avec 3 c. à s. d'eau ; champignons et oignon 5 min à couvert, puis colin 4 à 5 min avec eux ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Champignons hachés finement, mélangés à la purée." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la patate douce et la couper en cubes de 2 cm. Nettoyer les champignons et les hacher finement. Ciseler l'oignon.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le colin en gros morceaux.
+    - Cuire la patate douce jusqu'à ce qu'elle s'écrase facilement.
+    - Cuire les champignons hachés et l'oignon à couvert jusqu'à ce qu'ils soient fondants.
+    - Cuire le colin avec les champignons jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Émietter le colin dans les champignons. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Ajouter le persil ciselé, puis étaler la garniture dans le plat. Écraser la patate douce avec la crème fraîche et l'étaler dessus.
+    - Gratiner le parmentier si la cuisson choisie est au four.
+    - Mixer ensemble les deux couches pour les petits, et servir le parmentier en parts pour les grands.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus) — de saison
+# =====================================================================
+
+- id: papillote-truite-asperges-petits-pois
+  nom: Papillote de truite aux asperges et petits pois, semoule au citron
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 80 }
+    - { id: petits-pois, g: 40, secondaire: true }
+    - { id: semoule, g: 25 }
+    - { id: truite, g: 20 }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Papillotes fermées 22 à 25 min à 180 °C ; semoule gonflée 5 min à couvert dans son volume d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Papillotes 20 à 22 min dans le panier vapeur ; semoule gonflée 5 min à couvert dans son volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Papillotes en papier cuisson (jamais d'aluminium) 8 à 9 min à 800 W, puis 2 min de repos ; prolonger si le centre de la truite reste translucide ; semoule gonflée 5 min à couvert dans l'eau bouillante." }
+  ages:
+    m6-8: { note: "Mixer très finement, avec surtout les pointes et le haut des tiges d'asperges." }
+    m8-12: {}
+    m12-24: { note: "Asperges en petits tronçons fondants, petits pois écrasés, truite émiettée dans la semoule." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les couper en tronçons de 1 cm.
+    - Retirer la peau de la truite. Passer le doigt sur les filets et retirer les arêtes à la pince.
+    - Déposer les tronçons d'asperges et les petits pois sur du papier cuisson avec une cuillère à soupe d'eau par papillote. Poser la truite dessus, arroser d'huile d'olive et fermer hermétiquement.
+    - Cuire les papillotes jusqu'à ce que les asperges s'écrasent facilement et que la chair de la truite soit opaque à cœur et s'effeuille.
+    - Faire gonfler la semoule à couvert dans l'eau bouillante. Égrener la semoule à la fourchette avec quelques gouttes de citron et la ciboulette ciselée.
+    - Émietter la truite. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Mixer la part des petits avec le jus de la papillote, écraser les petits pois avant 3 ans et servir la papillote sur la semoule aux grands.
+
+- id: blanquette-mer-colin-navets
+  nom: Blanquette de la mer au colin, navets et petits pois, riz
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 70 }
+    - { id: petits-pois, g: 40, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: colin, g: 20 }
+    - { id: lait, g: 45 }
+    - { id: maizena, g: 3, secondaire: true }
+    - { id: echalote, g: 6, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 14
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Navets et échalote 15 min à couvert à mi-hauteur d'eau, petits pois 5 min ; lait et fécule ajoutés 2 min en remuant, puis colin 7 à 8 min à petits frémissements ; riz 15 à 18 min à part." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Navets et échalote 22 min à la vapeur, petits pois et colin posés dessus les 10 dernières minutes ; lait et fécule épaissis 3 min sur le feu ; riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler ; navets et échalote 8 min à couvert avec 4 c. à s. d'eau, petits pois, lait et fécule 3 min en remuant chaque minute, puis colin 4 à 5 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: { note: "Mixer très finement, jusqu'à ce que les peaux des petits pois disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Navets en petits dés fondants, petits pois écrasés, colin émietté dans la sauce." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher les navets et les couper en dés de 1 cm. Ciseler l'échalote.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le colin en morceaux de 3 cm.
+    - Délayer la fécule dans le lait froid.
+    - Cuire les navets avec l'échalote jusqu'à ce qu'ils soient fondants.
+    - Cuire les petits pois jusqu'à ce qu'ils s'écrasent facilement.
+    - Cuire le lait et la fécule en remuant, jusqu'à ce que la sauce épaississe.
+    - Cuire le colin à petits frémissements ou à la vapeur, jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Cuire le riz jusqu'à ce qu'il soit bien tendre.
+    - Émietter le colin. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Mélanger le colin, les légumes et la sauce avec le persil ciselé. Refroidir rapidement le riz avant de le mettre au frais.
+    - Mixer la blanquette et le riz pour les petits, écraser les petits pois avant 3 ans et servir la blanquette sur le riz aux grands.
+
+- id: curry-vert-merlu-courgette
+  nom: Curry vert doux de merlu à la courgette, basilic et lait de coco, riz
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: merlu, g: 20 }
+    - { id: lait-coco, g: 25 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: basilic, g: 2, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Oignon et ail fondus 3 min dans un fond d'eau, courgettes et lait de coco allongé d'eau 10 min à couvert, puis merlu 7 à 8 min à petits frémissements ; riz 15 à 18 min à part." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Courgettes, oignon et ail 15 min à la vapeur, merlu posé dessus les 8 dernières minutes ; lait de coco chauffé à part ; riz 15 à 18 min à l'eau." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler ; courgettes, oignon et ail 7 min à couvert, puis lait de coco et merlu 5 à 6 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Merlu en petits morceaux dans la sauce verte, courgettes en dés fondants, sur le riz." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Laver les courgettes, les éplucher une bande sur deux et les couper en dés de 1 cm. Émincer finement l'oignon et l'ail.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le merlu en morceaux de 3 cm.
+    - Cuire les courgettes avec l'oignon et l'ail jusqu'à ce qu'elles soient très fondantes.
+    - Cuire le merlu jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Cuire le riz jusqu'à ce qu'il soit bien tendre.
+    - Mettre le merlu de côté et l'émietter. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Écraser ou mixer la moitié des courgettes avec le lait de coco chaud et le basilic, pour obtenir une sauce verte.
+    - Remettre le merlu dans la sauce avec quelques gouttes de citron. Refroidir rapidement le riz avant de le mettre au frais.
+    - Mixer le curry et le riz pour les petits, et servir le curry sur le riz pour les grands.
+
+- id: couscous-merlu-potiron-navet
+  nom: Couscous de poisson doux au merlu, potiron et navet
+  type: dejeuner
+  ingredients:
+    - { id: potiron, g: 70 }
+    - { id: navet, g: 40, secondaire: true }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: semoule, g: 25 }
+    - { id: merlu, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Oignon fondu 3 min dans l'huile, navet, pulpe de tomate et curcuma à hauteur d'eau 8 min à couvert, potiron 8 min, puis merlu 8 min à petits frémissements ; semoule gonflée 5 min dans son volume d'eau bouillante." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Oignon, navet, potiron, pulpe de tomate, curcuma, huile et eau à mi-hauteur 6 min sous pression ; ouvrir, ajouter le merlu, 6 à 8 min à petits frémissements ; semoule gonflée à part dans l'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 19, consigne: "Oignon, navet, potiron, pulpe de tomate, curcuma, huile et 4 c. à s. d'eau 13 min à couvert à 800 W en remuant à mi-cuisson, puis merlu 5 à 6 min ; prolonger si le centre du poisson reste translucide ; semoule gonflée à couvert dans l'eau bouillante." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Légumes en petits dés fondants, merlu émietté dans la semoule bien mouillée de jus." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher et épépiner le potiron, le couper en cubes de 2 cm. Éplucher le navet et le couper en dés de 1 cm. Émincer l'oignon.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le merlu en morceaux de 3 cm.
+    - Cuire le navet, le potiron et l'oignon avec l'huile d'olive, la pulpe de tomate et le curcuma jusqu'à ce qu'ils soient fondants.
+    - Cuire le merlu dans le jus des légumes jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Faire gonfler la semoule à couvert dans l'eau bouillante, puis l'égrener à la fourchette.
+    - Émietter le merlu. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Mixer les légumes, le merlu et la semoule avec leur jus pour les petits. Servir la semoule, les légumes et le merlu arrosés de jus aux grands.
+
+- id: waterzooi-lieu-noir-celeri-poireau
+  nom: Waterzooï doux de lieu noir, céleri-rave et poireau
+  type: dejeuner
+  ingredients:
+    - { id: celeri-rave, g: 50 }
+    - { id: poireau, g: 60 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: lieu-noir, g: 20 }
+    - { id: creme-fraiche, g: 10, secondaire: true }
+    - { id: laurier, g: 0.1, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Poireau fondu 4 min à couvert avec un fond d'eau, céleri-rave, pomme de terre et laurier 15 min à hauteur d'eau, puis lieu noir 8 min à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Poireau, céleri-rave, pomme de terre et laurier à hauteur d'eau, 7 min sous pression ; ouvrir, ajouter le lieu noir, 6 à 8 min à petits frémissements." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Poireau, céleri-rave, pomme de terre et laurier 14 min à couvert à 800 W avec un grand verre d'eau, en remuant à mi-cuisson, puis lieu noir 5 à 6 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Légumes en petits dés fondants, lieu noir émietté dans la soupe crémeuse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher le céleri-rave et la pomme de terre, les couper en dés de 1 cm. Fendre le poireau, le laver soigneusement et l'émincer finement.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le lieu noir en morceaux de 3 cm.
+    - Cuire le poireau, le céleri-rave et la pomme de terre avec le laurier, jusqu'à ce qu'ils soient très tendres.
+    - Cuire le lieu noir dans l'eau des légumes jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Retirer le laurier. Émietter le lieu noir dans la soupe. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Écraser quelques dés de pomme de terre pour épaissir la soupe. Hors du feu, ajouter la crème fraîche et le persil ciselé.
+    - Mixer en velouté épais pour les petits, et laisser en petits dés pour les grands.
+
+# =====================================================================
+# PLATS EN MORCEAUX (8 ou 12 mois et plus)
+# =====================================================================
+
+- id: fish-and-chips-doux-cabillaud
+  nom: Fish and chips doux, cabillaud pané, frites et petits pois à la menthe
+  type: dejeuner
+  ingredients:
+    - { id: cabillaud, g: 20 }
+    - { id: yaourt, g: 10 }
+    - { id: pain, g: 12 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: petits-pois, g: 100 }
+    - { id: huile-olive, g: 4, secondaire: true }
+    - { id: menthe, g: 0.5, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 38, consigne: "Pommes de terre précuites 5 min à l'eau, puis 25 à 30 min à 200 °C sur une plaque couverte de papier cuisson, retournées à mi-cuisson ; cabillaud pané sur une seconde plaque les 12 à 15 dernières minutes ; petits pois 10 min à l'eau." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Pommes de terre précuites 5 min à l'eau, puis 15 à 18 min à 190 °C en secouant le panier ; cabillaud pané 10 à 12 min à 190 °C en une seule couche ; petits pois 10 min à l'eau pendant ce temps." }
+    - { methode: poele, cuissonMin: 28, consigne: "Pommes de terre précuites 8 min à l'eau et huilées, puis dorées 10 min ; cabillaud pané 4 min par face à feu moyen dans un filet d'huile d'olive ; petits pois 10 min à l'eau pendant ce temps." }
+  ages:
+    m12-24: { note: "Cabillaud ouvert et émietté, panure ramollie dans les petits pois écrasés, frites très tendres coupées en petits morceaux." }
+    m24-36: { note: "Petits pois écrasés, cabillaud pané coupé en petits morceaux." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Émietter très finement le pain de mie, ou le mixer en chapelure. Mélanger la chapelure et le paprika.
+    - Éplucher les pommes de terre et les couper en bâtonnets de 1 cm.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le cabillaud en bâtonnets de 2 cm.
+    - Enrober les bâtonnets de cabillaud de yaourt, puis de chapelure.
+    - Précuire les bâtonnets de pommes de terre à l'eau, puis les égoutter et les enrober d'huile d'olive.
+    - Cuire les pommes de terre jusqu'à ce qu'elles soient dorées et s'écrasent entre deux doigts.
+    - Cuire le cabillaud pané jusqu'à ce que la panure soit dorée et que la chair soit opaque à cœur et s'effeuille.
+    - Cuire les petits pois jusqu'à ce qu'ils soient très tendres.
+    - Écraser les petits pois avec la menthe ciselée.
+    - Ouvrir les bâtonnets de cabillaud des plus jeunes. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Servir en bâtonnets pour les grands, et en petits morceaux tendres avec les petits pois écrasés avant 3 ans.
+
+- id: rillettes-maquereau-asperges
+  nom: Rillettes de maquereau cuit à la ricotta, asperges fondantes et mouillettes
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 110 }
+    - { id: maquereau, g: 20 }
+    - { id: ricotta, g: 20 }
+    - { id: pain, g: 25 }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 10
+  cuissons:
+    - { methode: vapeur, cuissonMin: 18, consigne: "Asperges 15 à 18 min à la vapeur, maquereau posé dessus les 10 dernières minutes." }
+    - { methode: casserole, cuissonMin: 15, consigne: "Asperges 12 à 15 min dans l'eau frémissante ; maquereau poché 8 min à part dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Asperges 8 min à couvert à 800 W avec 4 c. à s. d'eau ; maquereau 4 à 5 min à couvert avec 2 c. à s. d'eau, à prolonger si le centre reste translucide." }
+  ages:
+    m8-12: { note: "Asperges écrasées, rillettes bien lisses, pain de mie émietté dedans pour le ramollir." }
+    m12-24: { note: "Asperges en petits tronçons fondants, rillettes étalées sur de petits morceaux de pain de mie moelleux, non grillé." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges et éplucher les tiges.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le maquereau en deux tronçons.
+    - Cuire les asperges jusqu'à ce qu'elles s'écrasent entre deux doigts.
+    - Cuire le maquereau jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Retirer la peau du maquereau et l'écraser finement à la fourchette. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Mélanger le maquereau, la ricotta, la ciboulette ciselée et quelques gouttes de citron. Mettre les rillettes au frais sans attendre.
+    - Le jour du service, couper le pain de mie en mouillettes. Réchauffer à cœur les rillettes qui ont été congelées, puis les laisser tiédir.
+    - Servir les rillettes fraîches ou tièdes, avec les asperges écrasées pour les petits, en bâtonnets à tremper pour les grands.
+
+- id: tian-lieu-noir-tomate-aubergine
+  nom: Tian de lieu noir, tomate, aubergine et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: tomate, g: 65 }
+    - { id: aubergine, g: 55 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: lieu-noir, g: 20 }
+    - { id: huile-olive, g: 4, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Pommes de terre et aubergine précuites 10 min à l'eau ; tian 30 à 35 min à 180 °C, couvert les 20 premières minutes." }
+    - { methode: casserole, cuissonMin: 35, consigne: "Pommes de terre et aubergine précuites 10 min à l'eau ; couches montées dans une cocotte avec un fond d'eau, 20 à 25 min à couvert à feu doux." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Pommes de terre et aubergine 9 min à couvert à 800 W avec 4 c. à s. d'eau ; tian assemblé 10 à 12 min à couvert à 800 W ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m8-12: { note: "Écraser le tout à la fourchette avec le jus du plat." }
+    m12-24: { note: "Rondelles fondantes coupées en petits morceaux, lieu noir émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Ébouillanter la tomate, la peler et la couper en fines rondelles. Éplucher l'aubergine et la couper en rondelles de 5 mm. Éplucher les pommes de terre et les couper en rondelles de 3 mm.
+    - Écraser l'ail et le mélanger à l'huile d'olive et aux herbes de Provence.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le lieu noir en tranches de 1 cm.
+    - Précuire les rondelles de pommes de terre et d'aubergine jusqu'à ce qu'elles commencent à fondre, puis les égoutter.
+    - Alterner en couches les pommes de terre, l'aubergine, le lieu noir et la tomate. Arroser d'huile parfumée.
+    - Cuire le tian jusqu'à ce que les pommes de terre soient fondantes et que la chair du lieu noir soit opaque à cœur et s'effeuille.
+    - Ouvrir les couches et émietter le lieu noir des plus jeunes. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Écraser la part des petits, et servir le tian en parts pour les grands.
+
+- id: quenelles-merlu-coulis-poivron
+  nom: Quenelles maison de merlu, coulis doux de poivron et tomate
+  type: dejeuner
+  ingredients:
+    - { id: merlu, g: 17 }
+    - { id: oeuf, g: 8 }
+    - { id: semoule, g: 20 }
+    - { id: lait, g: 65 }
+    - { id: poivron, g: 65 }
+    - { id: pulpe-tomate, g: 50 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+  preparationMin: 22
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Poivron, oignon, pulpe de tomate et thym 20 min à couvert avec un fond d'eau ; semoule 4 à 5 min dans le lait frémissant en remuant ; quenelles pochées 10 min dans une grande casserole d'eau frémissante, sans gros bouillons." }
+    - { methode: four, cuissonMin: 45, consigne: "Coulis 20 min à couvert et semoule 5 min, tous deux sur le feu ; quenelles posées dans un plat sur le coulis allongé d'eau, couvertes, 20 à 25 min à 180 °C." }
+    - { methode: vapeur, cuissonMin: 30, consigne: "Poivron et oignon 18 à 20 min à la vapeur, puis pulpe de tomate et thym 3 min sur le feu ; semoule 5 min dans le lait en remuant ; quenelles 12 à 15 min à la vapeur sur du papier cuisson." }
+  ages:
+    m8-12: { note: "Quenelles écrasées à la fourchette dans le coulis." }
+    m12-24: { note: "Quenelles coupées en petits morceaux moelleux, nappées de coulis." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher le poivron à l'économe, retirer les graines et le couper en dés. Émincer l'oignon.
+    - Retirer la peau du merlu. Passer le doigt sur les filets et retirer les arêtes à la pince.
+    - Hacher très finement la chair du poisson au couteau ou au mixeur. Vérifier une nouvelle fois qu'il ne reste aucune arête dans la chair hachée.
+    - Cuire le poivron, l'oignon, la pulpe de tomate et le thym jusqu'à ce que le poivron soit très fondant. Mixer le coulis, ou l'écraser finement à la fourchette.
+    - Cuire la semoule dans le lait en remuant, jusqu'à obtenir une pâte épaisse. Laisser tiédir la semoule 5 min.
+    - Mélanger la semoule, le merlu haché et l'œuf battu. Façonner de petites quenelles avec deux cuillères mouillées.
+    - Cuire les quenelles jusqu'à ce qu'elles soient fermes, l'œuf bien pris et la chair opaque jusqu'au centre. Ouvrir une quenelle pour contrôler qu'il ne reste aucune partie translucide.
+    - Napper les quenelles de coulis.
+    - Écraser les quenelles dans le coulis pour les petits, et servir les quenelles entières aux grands.
+
+- id: boulettes-saumon-aneth-brocoli
+  nom: Boulettes de saumon à l'aneth, écrasé de brocoli et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: saumon, g: 18 }
+    - { id: oeuf, g: 7 }
+    - { id: flocons-avoine, g: 7 }
+    - { id: brocoli, g: 110 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: aneth, g: 1, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Pommes de terre 20 min à l'eau, brocoli ajouté les 12 dernières minutes ; boulettes 15 min à 190 °C sur une plaque couverte de papier cuisson, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Pommes de terre 20 min à l'eau, brocoli ajouté les 12 dernières minutes ; boulettes 10 à 12 min à 180 °C en une seule couche." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Pommes de terre 20 min à l'eau, brocoli ajouté les 12 dernières minutes, puis égoutter ; boulettes pochées 10 min dans l'eau frémissante, sans gros bouillons." }
+  ages:
+    m8-12: { note: "Boulettes écrasées à la fourchette avec le brocoli et la pomme de terre." }
+    m12-24: { note: "Boulettes ouvertes et coupées en petits morceaux moelleux." }
+    m24-36: { note: "Boulettes coupées en quatre." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en cubes de 2 cm. Détailler le brocoli en petites fleurettes.
+    - Retirer la peau du saumon. Passer le doigt sur les filets et retirer les arêtes à la pince.
+    - Hacher finement la chair du poisson au couteau. Vérifier une nouvelle fois qu'il ne reste aucune arête dans la chair hachée.
+    - Mixer ou écraser finement les flocons d'avoine. Mélanger le saumon haché, l'œuf battu, les flocons d'avoine et l'aneth ciselé.
+    - Laisser reposer la préparation 5 min, puis former de petites boulettes légèrement aplaties.
+    - Cuire les pommes de terre et le brocoli jusqu'à ce qu'ils s'écrasent facilement.
+    - Cuire les boulettes jusqu'à ce qu'elles soient fermes, l'œuf bien pris et la chair opaque jusqu'au centre. Ouvrir une boulette pour contrôler qu'il ne reste aucune partie translucide.
+    - Écraser les pommes de terre et le brocoli avec un peu d'eau chaude et quelques gouttes de citron.
+    - Écraser les boulettes dans la purée pour les petits, les couper en morceaux avant 3 ans et les laisser entières pour les plus grands.
+
+- id: pates-sicilienne-sardine-fenouil
+  nom: Pâtes à la sicilienne douces, sardine et fenouil fondant
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 80 }
+    - { id: pulpe-tomate, g: 45 }
+    - { id: pates, g: 28 }
+    - { id: sardine, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Fenouil, oignon et ail 15 min à couvert avec un fond d'eau, pulpe de tomate 8 min, puis sardines 4 à 5 min ; pâtes cuites dans une autre casserole, 2 min de plus que le temps du paquet." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Fenouil, oignon, ail, pulpe de tomate et un verre d'eau 8 min sous pression ; ouvrir, ajouter les sardines, 4 à 5 min à petits frémissements ; pâtes cuites à part." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Pâtes 12 min à 800 W dans un grand volume d'eau, égouttées ; fenouil, oignon, ail et 4 c. à s. d'eau 9 min à couvert, pulpe de tomate 3 min, puis sardines 2 à 3 min." }
+  ages:
+    m12-24: { note: "Fenouil haché finement et très fondant, pâtes bien tendres coupées si besoin." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer les tiges et la première couche du fenouil, puis l'émincer très finement. Ciseler l'oignon et l'ail.
+    - Égoutter les sardines et les éponger avec du papier absorbant. Ouvrir les sardines en deux, puis retirer la peau et l'arête centrale.
+    - Écraser les sardines à la fourchette. Vérifier du bout des doigts qu'il ne reste aucune arête.
+    - Cuire le fenouil émincé avec l'oignon et l'ail jusqu'à ce qu'il s'écrase entre deux doigts.
+    - Cuire la pulpe de tomate avec le fenouil jusqu'à ce que la sauce épaississe.
+    - Cuire les sardines écrasées dans la sauce jusqu'à ce qu'elles soient brûlantes à cœur. Leur chair est déjà opaque et s'effeuille, car elles sont cuites en boîte.
+    - Cuire les pâtes jusqu'à ce qu'elles soient bien tendres, puis les égoutter.
+    - Mélanger les pâtes, la sauce et le persil ciselé. Ne pas saler, car les sardines le sont déjà.
+    - Couper les pâtes en petits morceaux pour les plus jeunes, et servir telles quelles aux grands.
+
+- id: lasagnes-saumon-poireaux
+  nom: Lasagnes au saumon et aux poireaux fondants
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 110 }
+    - { id: lasagnes, g: 22 }
+    - { id: saumon, g: 20 }
+    - { id: lait, g: 75 }
+    - { id: maizena, g: 4, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Poireaux 12 min à couvert avec un fond d'eau, sauce au lait 4 à 5 min sur le feu ; lasagnes assemblées 30 à 35 min à 180 °C, couvertes la première moitié du temps." }
+    - { methode: micro-ondes, cuissonMin: 30, consigne: "Poireaux 8 min à couvert à 800 W avec 3 c. à s. d'eau ; sauce au lait 3 min en remuant chaque minute ; lasagnes assemblées 12 à 14 min à couvert à 800 W, puis 5 min de repos ; prolonger si le centre du saumon reste translucide." }
+    - { methode: casserole, cuissonMin: 28, consigne: "Version sans four. Poireaux 12 min à couvert, lait et fécule ajoutés 3 min en remuant, saumon 7 à 8 min dans cette sauce ; feuilles de lasagne 10 min à part dans l'eau bouillante, puis montées en couches avec la garniture chaude." }
+  ages:
+    m8-12: { note: "Lasagnes bien tendres, écrasées à la fourchette avec la sauce." }
+    m12-24: { note: "Lasagnes coupées en petits carrés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Fendre les poireaux, les laver soigneusement et les émincer très finement.
+    - Retirer la peau du saumon. Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le saumon en dés de 1 cm.
+    - Délayer la fécule dans le lait froid avec la muscade.
+    - Cuire les poireaux à couvert jusqu'à ce qu'ils soient fondants.
+    - Cuire le lait et la fécule en remuant, jusqu'à ce que la sauce nappe la cuillère. Mélanger la sauce et les poireaux.
+    - Alterner dans le plat les feuilles de lasagne, les poireaux en sauce et le saumon. Finir par une couche de sauce et l'emmental.
+    - Cuire les lasagnes jusqu'à ce que les feuilles soient tendres sous la lame d'un couteau et que la chair du saumon soit opaque à cœur et s'effeuille.
+    - Laisser reposer les lasagnes 5 min, puis ouvrir la part des plus jeunes. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Écraser la part des petits à la fourchette, et servir en carrés pour les grands.
+
+- id: gratin-macaronis-colin-chou-fleur
+  nom: Gratin de macaronis au colin, sauce veloutée de chou-fleur
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: pates, g: 25 }
+    - { id: colin, g: 20 }
+    - { id: lait, g: 45 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Chou-fleur 15 min et macaronis 8 min à l'eau, en même temps ; gratin assemblé 20 à 25 min à 190 °C." }
+    - { methode: micro-ondes, cuissonMin: 30, consigne: "Macaronis 10 min à 800 W dans un grand volume d'eau, égouttés ; chou-fleur 9 min à couvert avec 4 c. à s. d'eau ; gratin assemblé 8 à 10 min à couvert ; prolonger si le centre du poisson reste translucide." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Version sans gratin. Chou-fleur 15 min et macaronis 10 min à l'eau ; colin en dés 7 à 8 min à petits frémissements dans la sauce au chou-fleur, puis macaronis et comté ajoutés." }
+  ages:
+    m8-12: { note: "Macaronis bien cuits, écrasés avec la sauce et le colin." }
+    m12-24: { note: "Macaronis bien tendres coupés en petits morceaux, colin émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes.
+    - Passer le doigt sur les filets et retirer les arêtes à la pince. Couper le colin en dés de 1 cm.
+    - Cuire le chou-fleur jusqu'à ce qu'il soit très tendre, puis l'égoutter.
+    - Cuire les macaronis jusqu'à ce qu'ils soient bien tendres, puis les égoutter.
+    - Mixer le chou-fleur avec le lait et la muscade, ou l'écraser très finement.
+    - Mélanger les macaronis, le colin et la sauce au chou-fleur dans le plat. Parsemer de comté.
+    - Cuire le gratin jusqu'à ce que la chair du colin soit opaque à cœur et s'effeuille.
+    - Émietter le colin des plus jeunes. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Écraser la part des petits, et servir le gratin tel quel aux grands.
+
+- id: galettes-sarrasin-truite-chou-vert
+  nom: Galettes de sarrasin à la truite et au chou vert fondant
+  type: dejeuner
+  ingredients:
+    - { id: chou-vert, g: 110 }
+    - { id: farine-sarrasin, g: 25 }
+    - { id: oeuf, g: 8 }
+    - { id: truite, g: 18 }
+    - { id: creme-fraiche, g: 10, secondaire: true }
+    - { id: echalote, g: 6, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: poele, cuissonMin: 35, consigne: "Chou vert et échalote 25 min à couvert dans une casserole avec un fond d'eau, truite posée dessus les 10 dernières minutes ; pendant ce temps, galettes fines 2 min par face à feu moyen dans une poêle huilée." }
+    - { methode: four, cuissonMin: 30, consigne: "Chou vert et échalote 25 min à couvert sur le feu avec un fond d'eau, truite posée dessus les 10 dernières minutes ; pâte étalée finement sur une plaque couverte de papier cuisson huilé, 12 à 15 min à 200 °C, puis coupée en rectangles." }
+  ages:
+    m12-24: { note: "Galette souple coupée en petits morceaux et mêlée au chou vert très fondant, truite émiettée." }
+    m24-36: { note: "Galette roulée, coupée en petits tronçons." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Fouetter la farine de sarrasin et l'œuf avec deux fois le poids de la farine en eau, jusqu'à obtenir une pâte fluide et sans grumeaux. Laisser reposer la pâte pendant la préparation du chou vert.
+    - Laver le chou vert, retirer les côtes et l'émincer très finement. Ciseler l'échalote.
+    - Retirer la peau de la truite. Passer le doigt sur les filets et retirer les arêtes à la pince.
+    - Cuire le chou vert et l'échalote à couvert, jusqu'à ce que le chou vert s'écrase entre deux doigts.
+    - Cuire la truite sur le chou vert jusqu'à ce que sa chair soit opaque à cœur et s'effeuille.
+    - Cuire les galettes de sarrasin avec un filet d'huile de colza, jusqu'à ce que la pâte soit entièrement prise et les bords dorés.
+    - Émietter la truite. Vérifier une dernière fois qu'il ne reste aucune arête.
+    - Hors du feu, mélanger le chou vert, la truite, la crème fraîche et la ciboulette ciselée. Répartir la garniture sur les galettes, puis les rouler.
+    - Couper les galettes en petits morceaux souples pour les plus jeunes, et servir les galettes roulées aux grands.

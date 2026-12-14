@@ -95,7 +95,9 @@ export function detaillerTaches(
       let precedenteRetiree = false;
       const etapes = phases.preparation.filter((phrase) => {
         const cites = ingredients.filter((i) => cite(i, phrase));
-        const retiree = cites.length > 0
+        // Une consigne de sécurité n'est jamais retirée, même si le geste est déjà fait en commun.
+        const securite = /ar[êe]te|noyau|p[ée]pin|allerg/i.test(phrase);
+        const retiree = !securite && cites.length > 0
           ? cites.every((i) => communs.has(i.id))
           : precedenteRetiree && /^(le|la|les|l')\b/i.test(phrase);
         precedenteRetiree = retiree;

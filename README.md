@@ -11,7 +11,7 @@ Chaque envoi sur la branche `main` relance les tests et la validation du catalog
 | Dossier | Contenu |
 |---|---|
 | `catalogue/ingredients.yaml` | Le référentiel des ingrédients : saisons, allergènes, âge minimum, substituts, rayon |
-| `catalogue/recettes/*.yaml` | Les 319 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
+| `catalogue/recettes/*.yaml` | Les 419 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
 | `packages/site` | Le site (Vite + Preact) : une page unique, sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
 | `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le futur site et le futur serveur MCP |
 
@@ -27,6 +27,7 @@ npm test            # tests du moteur
 npm run typecheck   # vérification des types
 npm run valider     # valide le catalogue et liste les points de sécurité à relire
 npm run demo        # génère une session d'exemple (2 enfants, 3 h, décembre)
+npm run relire      # cherche les aliments cités mais non déclarés (allergies) et les doublons
 npm run couverture  # simule 3 000 familles et signale les manques du catalogue
 npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'une session
 ```
@@ -43,6 +44,10 @@ npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'un
 3. **Le planning** (`planning.ts`). Une seule personne cuisine, et chaque appareil a une capacité (le four a 2 niveaux, les plaques 4 feux, etc.). Les cuissons longues sont lancées en premier, et la poêle mobilise la personne pendant toute la cuisson. Si la session dépasse la durée demandée, le moteur réduit le nombre de recettes différentes.
 4. **La mise en place groupée** (`session.ts`). Un ingrédient frais utilisé dans plusieurs recettes est épluché et coupé une seule fois, juste avant la première recette qui en a besoin. Le temps gagné est déduit du planning.
 5. **Les quantités** (`session.ts`). Les portions sont calculées selon l'âge. La viande, le poisson et l'œuf suivent un barème à part. Pour les moins de 2 ans, de la matière grasse est ajoutée au service. La liste de courses est calculée en poids brut, et le rangement est réparti entre le frigo et le congélateur selon le jour où chaque repas sera mangé.
+
+## Illustrations
+
+Chaque plat est dessiné en SVG dans le navigateur par `packages/site/src/illustration.ts`, à partir de son nom (forme du plat) et de ses ingrédients (couleurs et morceaux). Un nouvel ingrédient visible dans l'assiette s'ajoute à `ASPECTS`. Pour tout voir d'un coup : `npm run dev`, puis http://localhost:5173/galerie.html (page non publiée).
 
 ## Règles alimentaires
 

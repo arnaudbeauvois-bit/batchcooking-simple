@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Page de développement, non publiée : toutes les illustrations d'un coup.
+     Filtres : ?format=gratin, ?type=dejeuner, ?ids=a,b, ?de=40&nb=24 -->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Galerie des plats</title>
+    <style>
+      body { font: 12px system-ui; margin: 10px; background: #faf7f2; }
+      main { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+      figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; }
+      svg { display: block; width: 100%; }
+      figcaption { padding: 4px 8px; height: 32px; overflow: hidden; }
+      small { color: #777; }
+    </style>
+  </head>
+  <body>
+    <main></main>
+    <script type="module">
+      import { catalogue } from './src/donnees.ts';
+      import { dessiner, formatDuPlat } from './src/illustration.ts';
+      const q = new URLSearchParams(location.search);
+      const de = Number(q.get('de') ?? 0);
+      const nb = Number(q.get('nb') ?? 1000);
+      const ids = q.get('ids')?.split(',');
+      const liste = catalogue.recettes
+        .filter((r) => (!q.get('format') || formatDuPlat(r) === q.get('format')) && (!ids || ids.includes(r.id)) && (!q.get('type') || r.type === q.get('type')))
+        .slice(de, de + nb);
+      document.querySelector('main').innerHTML = liste
+        .map((r) => `<figure><svg viewBox="0 0 400 300">${dessiner(r, catalogue)}</svg><figcaption>${r.nom} <small>${formatDuPlat(r)}</small></figcaption></figure>`)
+        .join('');
+    </script>
+  </body>
+</html>

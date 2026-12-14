@@ -1,0 +1,660 @@
+# Déjeuners où l'œuf est la protéine principale, sans viande ni poisson.
+# Quantités en grammes par portion de référence (12-24 mois) ; œuf : 20 à 24 g, 26 g au maximum.
+# Œuf : TOUJOURS cuit à cœur (jaune dur, omelette ferme, flan pris), jamais mollet, coulant ni baveux.
+# Jamais d'œuf en coquille au micro-ondes (il éclate) : les plats à l'œuf dur n'ont pas cette variante.
+# Œuf dur : écrasé ou haché, blanc compris, car le blanc entier devient caoutchouteux au congélateur.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# =====================================================================
+# PLATS MIXABLES (6 mois et plus)
+# =====================================================================
+
+# ---------- Printemps ----------
+
+- id: asperges-flamande-oeuf-pdt
+  nom: Asperges vertes à la flamande, œuf dur et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 20 }
+    - { id: beurre, g: 4, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 14
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Pomme de terre 22 min à l'eau frémissante, asperges ajoutées les 14 dernières minutes ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pomme de terre 22 min à la vapeur, asperges et œufs dans leur coquille ajoutés les 15 dernières minutes." }
+  ages:
+    m6-8: { note: "Passer la purée au tamis s'il reste des fibres d'asperge." }
+    m8-12: {}
+    m12-24: { note: "Pointes et tronçons d'asperge bien fondants, pomme de terre en petits dés, œuf écrasé par-dessus." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base fibreuse des asperges et éplucher les tiges sur toute leur longueur. Couper les asperges en tronçons de 2 cm.
+    - Éplucher la pomme de terre et la couper en cubes de 2 cm.
+    - Cuire les asperges et la pomme de terre jusqu'à ce qu'elles s'écrasent sans résistance à la fourchette.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Écraser finement les œufs durs à la fourchette avec le beurre et le persil ciselé.
+    - Pour les petits, mixer les asperges, la pomme de terre et les œufs avec un peu d'eau chaude. Pour les grands, garder les légumes en morceaux et les parsemer d'œuf écrasé.
+
+- id: navets-petits-pois-menthe-oeuf-mimosa
+  nom: Écrasé de navets et petits pois à la menthe, œuf mimosa
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 70 }
+    - { id: petits-pois, g: 45 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: creme-fraiche, g: 6, secondaire: true }
+    - { id: menthe, g: 0.5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Navets et pomme de terre 25 min à couvert à mi-hauteur d'eau frémissante, petits pois ajoutés les 10 dernières minutes ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Navets et pomme de terre 25 min à la vapeur, petits pois et œufs dans leur coquille ajoutés les 15 dernières minutes." }
+  ages:
+    m6-8: { note: "Passer au tamis ou au moulin à légumes s'il reste des peaux de petits pois." }
+    m8-12: {}
+    m12-24: { note: "Navets et pomme de terre en petits dés fondants, petits pois légèrement écrasés, œuf râpé par-dessus." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les navets et les couper en dés de 1 cm. Éplucher la pomme de terre et la couper en dés de 1 cm.
+    - Cuire les navets, la pomme de terre et les petits pois jusqu'à ce qu'ils s'écrasent facilement, puis les égoutter.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Râper finement les œufs durs, blanc et jaune ensemble.
+    - Mélanger les légumes avec la crème fraîche et la menthe finement ciselée.
+    - Pour les petits, mixer les légumes avec les œufs et un peu d'eau chaude. Pour les grands, écraser grossièrement les légumes et les parsemer d'œuf râpé.
+
+# ---------- Été ----------
+
+- id: papeton-aubergine-tomate-semoule
+  nom: Papeton d'aubergine, coulis de tomate et semoule
+  type: dejeuner
+  ingredients:
+    - { id: aubergine, g: 110 }
+    - { id: pulpe-tomate, g: 30 }
+    - { id: semoule, g: 22 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 15 }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Aubergine 15 min à couvert à la casserole dans un fond d'eau ; papeton 30 à 35 min à 160 °C au bain-marie, jusqu'à ce que la lame d'un couteau ressorte sèche ; pulpe de tomate 5 min à la casserole." }
+    - { methode: vapeur, cuissonMin: 38, consigne: "Aubergine 15 min à la vapeur ; moules couverts 20 min à la vapeur, jusqu'à ce que le centre soit ferme ; pulpe de tomate 5 min à la casserole." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Aubergine 8 min à couvert à 800 W ; moules remplis 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme ; pulpe de tomate 2 min à couvert." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Papeton en petits cubes fondants, mélangé à la semoule et au coulis." }
+    m24-36: { note: "Papeton en tranches, semoule et coulis à côté." }
+    m36+: {}
+  ustensiles: [[ramequins, moule-cake, moules-muffins]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher l'aubergine et la couper en cubes de 2 cm. Écraser l'ail.
+    - Cuire l'aubergine avec l'ail jusqu'à ce qu'elle soit très fondante.
+    - Presser l'aubergine dans une passoire pour retirer son eau, puis la laisser tiédir. Mixer l'aubergine avec les œufs et le lait.
+    - Huiler les moules avec l'huile d'olive et les remplir de préparation à l'aubergine.
+    - Cuire le papeton jusqu'à ce qu'il soit pris et ferme au centre, sans aucune partie liquide.
+    - Cuire la pulpe de tomate avec le basilic ciselé jusqu'à ce qu'elle épaississe.
+    - Verser sur la semoule son volume d'eau bouillante, couvrir et laisser gonfler 5 min. Démouler le papeton tiède.
+    - Pour les petits, mixer le papeton avec la semoule et le coulis. Pour les grands, couper le papeton en parts et le servir avec la semoule et le coulis.
+
+- id: nicoise-tiede-haricots-verts-oeuf
+  nom: Niçoise tiède de haricots verts, pomme de terre et œuf dur
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 90 }
+    - { id: tomate, g: 30, secondaire: true }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 20 }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 14
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Haricots verts et pomme de terre 25 min à couvert dans un fond d'eau, tomate ajoutée les 8 dernières minutes ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Haricots verts et pomme de terre 25 min à la vapeur, œufs dans leur coquille ajoutés les 15 dernières minutes et tomate les 8 dernières minutes." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Haricots verts en tronçons de 1 cm très tendres, œuf écrasé à la fourchette." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Équeuter les haricots verts et les couper en tronçons de 2 cm. Éplucher la pomme de terre et la couper en cubes de 2 cm.
+    - Peler et épépiner la tomate, puis la couper en petits dés.
+    - Cuire les haricots verts, la pomme de terre et la tomate jusqu'à ce que les haricots verts s'écrasent entre deux doigts.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Hacher finement les œufs durs.
+    - Mélanger les légumes égouttés avec l'huile d'olive et le basilic ciselé.
+    - Pour les petits, mixer les légumes avec les œufs et un peu d'eau chaude. Pour les grands, parsemer les légumes d'œuf haché et servir tiède.
+
+# ---------- Automne ----------
+
+- id: chaudree-potiron-mais-oeuf
+  nom: Chaudrée douce de potiron au maïs, œuf dur émietté
+  type: dejeuner
+  ingredients:
+    - { id: potiron, g: 100 }
+    - { id: mais, g: 30 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: oeuf, g: 20 }
+    - { id: lait, g: 25 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon, potiron et pomme de terre 20 min à couvert à mi-hauteur d'eau, puis maïs mixé 5 min à petits frémissements ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 27, consigne: "Oignon, potiron et pomme de terre 22 min à la vapeur, œufs dans leur coquille ajoutés les 15 dernières minutes ; maïs mixé chauffé 5 min à la casserole avec un peu d'eau de cuisson, puis mélangé aux légumes." }
+  ages:
+    m6-8: { note: "Passer au tamis ou au moulin à légumes s'il reste des peaux de maïs." }
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, potiron et pomme de terre en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher le potiron, retirer les graines et le couper en dés de 1 cm. Éplucher la pomme de terre et la couper en dés de 1 cm. Émincer finement l'oignon.
+    - Égoutter le maïs et le mixer avec le lait, pour qu'il ne reste aucun grain entier.
+    - Cuire le potiron, la pomme de terre et l'oignon jusqu'à ce qu'ils soient fondants.
+    - Ajouter le maïs mixé aux légumes et laisser frémir 5 min en remuant.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Écraser finement les œufs durs à la fourchette avec la ciboulette ciselée.
+    - Pour les petits, mixer la soupe avec les œufs. Pour les grands, écraser quelques dés de potiron pour épaissir la soupe, puis parsemer d'œuf émietté.
+
+# ---------- Hiver ----------
+
+- id: chou-fleur-polonaise-oeuf
+  nom: Chou-fleur à la polonaise, œuf dur et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 120 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: pain, g: 8, secondaire: true }
+    - { id: beurre, g: 4, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Pomme de terre et chou-fleur 18 à 20 min à l'eau frémissante ; œufs durs 10 min dans une petite casserole d'eau bouillante ; miettes de pain 2 min à feu doux dans une petite poêle." }
+    - { methode: vapeur, cuissonMin: 24, consigne: "Pomme de terre et chou-fleur 22 min à la vapeur, œufs dans leur coquille ajoutés les 15 dernières minutes ; miettes de pain 2 min à feu doux dans une petite poêle." }
+  ages:
+    m6-8: { note: "Sans les miettes de pain." }
+    m8-12: { note: "Miettes de pain bien mélangées à la purée, qui les ramollit." }
+    m12-24: { note: "Fleurettes fondantes en petits morceaux, œuf et miettes de pain mélangés au chou-fleur." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes. Éplucher la pomme de terre et la couper en cubes de 2 cm.
+    - Émietter finement le pain de mie entre les doigts.
+    - Cuire le chou-fleur et la pomme de terre jusqu'à ce qu'ils s'écrasent facilement.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Faire dorer les miettes de pain de mie dans le beurre, sans les laisser durcir.
+    - Refroidir les œufs sous l'eau froide et les écaler. Écraser finement les œufs durs à la fourchette avec le persil ciselé.
+    - Pour les petits, mixer le chou-fleur, la pomme de terre et les œufs avec un peu d'eau chaude. Pour les grands, parsemer les légumes d'œuf écrasé et de miettes de pain de mie.
+
+# ---------- Toute l'année ----------
+
+- id: oeufs-durs-florentine-riz
+  nom: Œufs durs à la florentine, épinards en sauce blanche et riz
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 110 }
+    - { id: riz, g: 22 }
+    - { id: oeuf, g: 20 }
+    - { id: lait, g: 40 }
+    - { id: maizena, g: 3 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Riz 20 min à l'eau ; épinards 10 min à couvert à feu doux ; œufs durs 10 min dans une petite casserole d'eau bouillante ; sauce 3 min à feu doux en remuant." }
+    - { methode: four, cuissonMin: 40, consigne: "Riz, épinards, œufs durs et sauce cuits 25 min à la casserole ; riz, épinards en sauce et œufs hachés étalés dans un plat, puis gratinés 12 à 15 min à 200 °C." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Épinards et œufs dans leur coquille 15 min à la vapeur ; riz cuit à part dans le bol à riz ; sauce 3 min à la casserole en remuant." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Riz nappé d'épinards en sauce, œuf haché par-dessus." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Rincer le riz. Délayer la fécule de maïs dans le lait froid.
+    - Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Cuire les épinards jusqu'à ce qu'ils soient fondants et bien chauds. Presser les épinards dans une passoire et jeter l'eau rendue.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Cuire le lait à la fécule en remuant, jusqu'à ce que la sauce nappe la cuillère.
+    - Mélanger la sauce avec les épinards, l'emmental et la muscade. Refroidir les œufs sous l'eau froide et les écaler. Hacher finement les œufs durs.
+    - Pour les petits, mixer le riz, les épinards en sauce et les œufs. Pour les grands, servir les épinards en sauce et les œufs hachés sur le riz.
+
+- id: bortsch-doux-betterave-oeuf
+  nom: Bortsch doux de betterave, pomme de terre et œuf dur
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 80 }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: fromage-blanc, g: 10, secondaire: true }
+    - { id: aneth, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Pomme de terre, oignon et pulpe de tomate 20 min à couvert à mi-hauteur d'eau, betterave ajoutée les 5 dernières minutes ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Pomme de terre et oignon 22 min à la vapeur, œufs dans leur coquille ajoutés les 15 dernières minutes et betterave les 5 dernières minutes ; pulpe de tomate chauffée 3 min à la casserole avec un peu d'eau, puis mélangée aux légumes." }
+  ages:
+    m6-8: { note: "La betterave peut colorer les selles et les urines en rose, c'est sans danger." }
+    m8-12: { note: "La betterave peut colorer les selles et les urines en rose, c'est sans danger." }
+    m12-24: { note: "Soupe épaisse, légumes en petits dés fondants et œuf écrasé." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en dés de 1 cm. Émincer finement l'oignon. Couper la betterave en dés de 1 cm.
+    - Cuire la pomme de terre et l'oignon avec la pulpe de tomate jusqu'à ce qu'ils soient fondants, puis ajouter la betterave.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Écraser finement les œufs durs à la fourchette avec l'aneth ciselé.
+    - Pour les petits, mixer la soupe avec les œufs. Pour les grands, garder les légumes en dés et parsemer d'œuf écrasé.
+    - Ajouter le fromage blanc au moment de servir, sans le congeler avec la soupe.
+
+- id: curry-doux-oeufs-petits-pois-coco
+  nom: Curry doux d'œufs durs aux petits pois et lait de coco, riz
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 80 }
+    - { id: pulpe-tomate, g: 30 }
+    - { id: riz, g: 22 }
+    - { id: oeuf, g: 22 }
+    - { id: lait-coco, g: 25 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon et pulpe de tomate 10 min à couvert, puis petits pois, lait de coco et épices 12 à 15 min à petits frémissements ; riz 20 min à l'eau ; œufs durs 10 min dans une petite casserole d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Petits pois, oignon et œufs dans leur coquille 15 min à la vapeur ; riz cuit à part dans le bol à riz ; pulpe de tomate, lait de coco et épices 5 min à la casserole, puis mélangés aux petits pois." }
+  ages:
+    m6-8: { note: "Passer au tamis ou au moulin à légumes s'il reste des peaux de petits pois." }
+    m8-12: {}
+    m12-24: { note: "Petits pois légèrement écrasés, œuf haché dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Émincer très finement l'oignon. Rincer le riz.
+    - Cuire l'oignon et les petits pois avec la pulpe de tomate, le lait de coco, le curcuma et le cumin jusqu'à ce que les petits pois s'écrasent facilement.
+    - Cuire le riz jusqu'à ce qu'il soit très tendre.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs.
+    - Refroidir les œufs sous l'eau froide et les écaler. Hacher finement les œufs durs et les mélanger au curry.
+    - Pour les petits, mixer le curry avec le riz. Pour les grands, servir le curry sur le riz.
+
+# =====================================================================
+# PLATS EN MORCEAUX (8 mois et plus, galettes de sarrasin dès 12 mois)
+# =====================================================================
+
+# ---------- Printemps ----------
+
+- id: riz-saute-asperges-lanieres-omelette
+  nom: Riz sauté aux asperges et petits pois, lanières d'omelette
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 70 }
+    - { id: petits-pois, g: 45 }
+    - { id: riz, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: huile-colza, g: 4, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 14
+  finitionMin: 6
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Riz 18 min à l'eau à la casserole ; légumes 12 à 15 min à couvert à feu doux avec un fond d'eau ; omelette fine 3 min par face à feu moyen-doux, dans la poêle huilée ; riz égoutté sauté 3 min avec les légumes." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Riz 14 min à couvert à 800 W dans 3 fois son volume d'eau ; légumes 8 min à couvert avec 3 c. à s. d'eau ; œufs battus 2 à 3 min à 600 W dans une assiette creuse huilée, par séries de 30 s, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Écraser le riz et les légumes, omelette hachée très finement." }
+    m12-24: { note: "Petits pois légèrement écrasés, lanières d'omelette de 1 à 2 cm de long." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base fibreuse des asperges et éplucher les tiges sur toute leur longueur. Couper les asperges en tronçons de 1 cm. Émincer finement l'échalote.
+    - Rincer le riz. Battre les œufs avec la ciboulette ciselée.
+    - Cuire le riz jusqu'à ce qu'il soit bien tendre, puis l'égoutter.
+    - Cuire les asperges, les petits pois et l'échalote jusqu'à ce qu'ils s'écrasent entre deux doigts.
+    - Huiler la poêle ou l'assiette creuse. Cuire les œufs battus en une omelette fine, jusqu'à ce qu'elle soit ferme des deux côtés, sans aucune partie baveuse.
+    - Rouler l'omelette sur une planche et la couper en fines lanières. Mélanger le riz, les légumes et les lanières d'omelette.
+    - Écraser la part des bébés à la fourchette. Pour les grands, servir le riz et les légumes en morceaux.
+
+# ---------- Été ----------
+
+- id: tortilla-patate-douce-poivron
+  nom: Tortilla de patate douce aux poivrons fondants
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 90 }
+    - { id: patate-douce, g: 70 }
+    - { id: oeuf, g: 24 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 32, consigne: "Légumes 18 à 20 min à couvert à feu doux dans l'huile et un fond d'eau ; tortilla 8 min à couvert à feu doux, puis retournée à l'aide d'une assiette et cuite encore 3 min." }
+    - { methode: four, cuissonMin: 45, consigne: "Légumes 20 min à couvert à la casserole ou à la vapeur ; tortilla 25 min à 180 °C dans un plat huilé, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Légumes 11 min à couvert à 800 W avec 3 c. à s. d'eau ; tortilla 5 à 7 min à 600 W dans un plat huilé et couvert, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "En lamelles fondantes faciles à saisir, ou écrasée à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher le poivron à l'économe, retirer les graines et le couper en dés de 1 cm. Éplucher la patate douce et la couper en fines lamelles. Émincer finement l'oignon.
+    - Cuire le poivron, la patate douce et l'oignon jusqu'à ce qu'ils soient très fondants, puis les égoutter.
+    - Écraser grossièrement un tiers de la patate douce, pour lier la tortilla. Battre les œufs avec le persil ciselé et les mélanger aux légumes tiédis.
+    - Huiler le plat ou la poêle avec l'huile d'olive. Cuire la tortilla jusqu'à ce qu'elle soit ferme au centre, sans aucune partie baveuse.
+    - Laisser tiédir la tortilla avant de la couper. Couper des lamelles pour les petits et des parts pour les grands.
+
+- id: crepes-vonnassiennes-courgette
+  nom: Petites crêpes de pomme de terre façon Vonnas, courgette fondante
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 12 }
+    - { id: farine, g: 6 }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: poele, cuissonMin: 38, consigne: "Pomme de terre 18 min à l'eau à la casserole ; courgette 12 min à couvert à feu doux ; petites crêpes épaisses de 5 mm, 3 min par face à feu moyen dans une poêle huilée, en plusieurs fournées." }
+    - { methode: four, cuissonMin: 35, consigne: "Pomme de terre 18 min à l'eau et courgette 12 min à couvert, à la casserole ; petites crêpes 12 à 15 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Crêpes moelleuses en bandes faciles à saisir, courgette écrasée." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en cubes de 2 cm. Laver la courgette et la couper en fines demi-rondelles.
+    - Cuire la pomme de terre jusqu'à ce qu'elle soit très tendre, puis l'égoutter. Cuire la courgette jusqu'à ce qu'elle soit fondante.
+    - Écraser finement la pomme de terre avec le lait et la laisser tiédir. Incorporer les œufs battus et la farine, jusqu'à obtenir une pâte lisse et épaisse.
+    - Huiler la poêle ou la plaque, y déposer des petits tas de pâte et les étaler au dos d'une cuillère. Cuire les crêpes jusqu'à ce qu'elles soient dorées des deux côtés et fermes à cœur, sans aucune partie coulante.
+    - Mélanger la courgette avec le basilic ciselé.
+    - Couper les crêpes en bandes et écraser la courgette pour les petits. Servir les crêpes entières avec la courgette en morceaux pour les grands.
+
+# ---------- Automne ----------
+
+- id: spaetzle-maison-potimarron
+  nom: Spätzle maison, sauce douce au potimarron
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 110 }
+    - { id: farine, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 25 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Potimarron 20 min à couvert dans un fond d'eau ; spätzle 3 à 4 min dans une grande casserole d'eau frémissante, par petites fournées." }
+    - { methode: vapeur, cuissonMin: 30, consigne: "Potimarron 20 min à la vapeur ; spätzle 3 à 4 min dans une grande casserole d'eau frémissante, par petites fournées." }
+    - { methode: four, cuissonMin: 40, consigne: "Potimarron 30 min à 190 °C sur plaque, couvert de papier cuisson ; spätzle 3 à 4 min dans une grande casserole d'eau frémissante, par petites fournées." }
+  ages:
+    m8-12: { note: "Spätzle hachés menu et bien enrobés de sauce." }
+    m12-24: { note: "Spätzle très tendres coupés en morceaux de 1 cm." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver le potimarron, retirer les graines et le couper en cubes de 2 cm.
+    - Mélanger la farine et la muscade avec les œufs battus. Ajouter un peu de lait, jusqu'à ce que la pâte tombe lourdement de la cuillère, et garder le reste pour la sauce. Laisser reposer la pâte 15 min.
+    - Cuire le potimarron jusqu'à ce que la chair et la peau soient très fondantes.
+    - Faire tomber la pâte dans l'eau frémissante à travers une râpe à gros trous, ou en petites gouttes à la cuillère. Cuire les spätzle encore 2 min après leur remontée à la surface, jusqu'à ce qu'ils soient fermes à cœur.
+    - Égoutter les spätzle. Mixer ou écraser très finement le potimarron avec le reste du lait et le comté.
+    - Mélanger les spätzle à la sauce au potimarron. Hacher la part des petits et laisser les spätzle entiers pour les grands.
+
+- id: souffles-fenouil-pdt-comte
+  nom: Petits soufflés de fenouil et pomme de terre au comté
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 100 }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 15 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: huile-colza, g: 2, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Légumes 22 min à l'eau ou à la vapeur ; soufflés 25 min à 180 °C sans ouvrir la porte, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: vapeur, cuissonMin: 42, consigne: "Légumes 22 min à la vapeur ; moules couverts 20 min à la vapeur, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Légumes 12 min à couvert à 800 W avec 4 c. à s. d'eau ; moules remplis 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moules-muffins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Retirer les parties fibreuses du fenouil et l'émincer finement. Éplucher la pomme de terre et la couper en cubes de 2 cm.
+    - Cuire le fenouil et la pomme de terre jusqu'à ce qu'ils soient très tendres. Égoutter longuement les légumes, puis les mixer ou les écraser finement avec le lait. Laisser tiédir la purée.
+    - Séparer les blancs d'œufs des jaunes. Mélanger les jaunes et le comté à la purée tiédie.
+    - Monter les blancs en neige ferme et les incorporer délicatement à la purée. Huiler les moules et les remplir aux trois quarts.
+    - Cuire les soufflés jusqu'à ce qu'ils soient gonflés et fermes au centre, sans aucune partie liquide ni coulante.
+    - Laisser tiédir les soufflés, qui retombent un peu en refroidissant. Écraser la part des bébés à la fourchette et couper celle des plus grands en petits morceaux.
+
+- id: farcous-blettes-persil
+  nom: Farçous aveyronnais aux blettes et au persil
+  type: dejeuner
+  ingredients:
+    - { id: blette, g: 110 }
+    - { id: farine, g: 22 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: persil, g: 2, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 28, consigne: "Blettes et oignon 10 min à l'eau bouillante à la casserole ; farçous de 1 cm d'épaisseur, 4 min par face à feu moyen-doux dans une poêle huilée, en plusieurs fournées." }
+    - { methode: four, cuissonMin: 32, consigne: "Blettes et oignon 10 min à l'eau bouillante ou à la vapeur ; farçous 18 à 20 min à 190 °C sur plaque huilée, retournés à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Blettes et oignon 10 min à l'eau bouillante ou à la vapeur ; farçous 12 à 14 min à 180 °C sur papier cuisson, retournés à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Farçous en bâtonnets moelleux, faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver les blettes, retirer les fils des côtes et les couper en petits morceaux. Émincer finement l'oignon.
+    - Fouetter les œufs avec la farine et le lait, jusqu'à obtenir une pâte épaisse et lisse.
+    - Cuire les blettes et l'oignon jusqu'à ce que les côtes s'écrasent entre deux doigts.
+    - Presser fortement les blettes dans une passoire et jeter l'eau. Hacher finement les blettes, puis les mélanger à la pâte avec le persil ciselé.
+    - Huiler la poêle ou la plaque et y former de petites galettes à la cuillère. Cuire les farçous jusqu'à ce qu'ils soient dorés des deux côtés et fermes à cœur, l'œuf entièrement pris.
+    - Laisser tiédir les farçous. Couper des bâtonnets moelleux pour les petits et servir les farçous entiers aux grands.
+
+# ---------- Hiver ----------
+
+- id: okonomiyaki-doux-chou-vert
+  nom: Okonomiyaki doux au chou vert et au maïs
+  type: dejeuner
+  ingredients:
+    - { id: chou-vert, g: 90 }
+    - { id: mais, g: 20, secondaire: true }
+    - { id: patate-douce, g: 30, secondaire: true }
+    - { id: farine, g: 22 }
+    - { id: oeuf, g: 22 }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 28, consigne: "Chou 10 min à l'eau bouillante à la casserole ; petites galettes de 1 cm d'épaisseur, 5 min par face à couvert à feu moyen-doux dans une poêle huilée, en plusieurs fournées." }
+    - { methode: four, cuissonMin: 35, consigne: "Chou 10 min à l'eau bouillante ou à la vapeur ; galettes 20 à 22 min à 190 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 27, consigne: "Chou 10 min à l'eau bouillante ou à la vapeur ; galettes 14 à 16 min à 180 °C sur papier cuisson, retournées à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galette en bâtonnets moelleux, faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer les grosses côtes du chou vert et l'émincer très finement. Éplucher la patate douce et la râper finement.
+    - Égoutter le maïs et le mixer grossièrement, pour qu'il ne reste aucun grain entier.
+    - Cuire le chou vert jusqu'à ce qu'il soit bien tendre. Presser le chou vert dans une passoire pour retirer son eau.
+    - Fouetter les œufs avec la farine et un peu d'eau, jusqu'à obtenir une pâte épaisse. Ajouter le chou vert, la patate douce, le maïs et la ciboulette ciselée.
+    - Huiler la poêle ou la plaque et y former de petites galettes à la cuillère. Cuire les galettes jusqu'à ce qu'elles soient dorées des deux côtés et fermes à cœur, l'œuf entièrement pris.
+    - Laisser tiédir les galettes. Couper des bâtonnets pour les petits et des parts pour les grands.
+
+- id: gratin-oeufs-durs-endives
+  nom: Gratin d'œufs durs aux endives fondantes et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: endive, g: 100 }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 35 }
+    - { id: maizena, g: 3 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Endives et pomme de terre 25 min à couvert à la casserole dans un fond d'eau ; œufs durs 10 min dans une petite casserole d'eau bouillante ; sauce 3 min à feu doux ; gratin 15 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 32, consigne: "Endives et pomme de terre 25 min à couvert dans un fond d'eau ; œufs durs 10 min dans une petite casserole d'eau bouillante ; sauce 3 min à feu doux ; sans four, réchauffer le tout 3 min à couvert dans la sauce." }
+  ages:
+    m8-12: { note: "Écraser sans les parties dorées du dessus." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Retirer le cône amer à la base des endives et les émincer. Éplucher la pomme de terre et la couper en dés de 1 cm.
+    - Délayer la fécule de maïs dans le lait froid.
+    - Cuire les endives et la pomme de terre jusqu'à ce qu'elles soient très fondantes, puis les égoutter.
+    - Cuire les œufs jusqu'à ce que le blanc et le jaune soient entièrement durs. Refroidir les œufs sous l'eau froide, les écaler et les hacher.
+    - Cuire le lait à la fécule avec la muscade en remuant, jusqu'à ce que la sauce nappe la cuillère.
+    - Mélanger les endives, la pomme de terre, les œufs hachés et la sauce dans un plat, puis parsemer d'emmental. Cuire l'ensemble jusqu'à ce qu'il soit bien chaud à cœur.
+    - Écraser la part des bébés à la fourchette. Laisser les autres parts en petits morceaux fondants.
+
+# ---------- Toute l'année ----------
+
+- id: galettes-sarrasin-omelette-champignons
+  nom: Galettes de sarrasin à l'omelette, champignons et épinards
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 60 }
+    - { id: epinards, g: 50 }
+    - { id: farine-sarrasin, g: 22 }
+    - { id: oeuf, g: 22 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: huile-colza, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 10
+  cuissons:
+    - { methode: poele, cuissonMin: 35, consigne: "Champignons 10 min à feu moyen, épinards ajoutés 5 min ; petites galettes 2 min par face dans une poêle huilée bien chaude ; omelette fine 3 min par face à feu moyen-doux." }
+    - { methode: four, cuissonMin: 45, consigne: "Garniture, galettes et omelette cuites 35 min à la poêle ; galettes garnies et roulées, réchauffées 10 min à 180 °C dans un plat couvert." }
+  ages:
+    m12-24: { note: "Galette bien souple, roulée puis coupée en petits morceaux de 1 cm." }
+    m24-36: { note: "Galette roulée coupée en petites rondelles." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Délayer la farine de sarrasin avec deux fois son poids d'eau, versée petit à petit, jusqu'à obtenir une pâte lisse. Laisser reposer la pâte 30 min si possible.
+    - Nettoyer les champignons et les hacher finement.
+    - Cuire les champignons jusqu'à ce qu'ils aient rendu toute leur eau, puis ajouter les épinards et les laisser fondre. Presser les champignons et les épinards, puis jeter l'eau rendue.
+    - Cuire les galettes de sarrasin dans la poêle huilée, jusqu'à ce qu'elles soient cuites des deux côtés mais encore souples.
+    - Cuire les œufs battus en une omelette fine, jusqu'à ce qu'elle soit ferme des deux côtés, sans aucune partie baveuse.
+    - Couper l'omelette en lanières. Garnir les galettes de sarrasin de champignons, d'épinards, d'omelette et de comté, puis les rouler.
+    - Couper les galettes roulées en petits morceaux pour les plus jeunes. Laisser les galettes roulées entières à partir de 3 ans.
+
+- id: muffins-repas-betterave-chevre
+  nom: Muffins-repas à la betterave et au chèvre frais, petits pois fondants
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: betterave, g: 50 }
+    - { id: petits-pois, g: 60 }
+    - { id: farine, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 10 }
+    - { id: chevre-frais, g: 8, secondaire: true }
+    - { id: huile-colza, g: 5 }
+    - { id: levure-chimique, g: 1 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Muffins 20 à 25 min à 180 °C (moule à cake 40 min), jusqu'à ce que la lame d'un couteau ressorte sèche ; petits pois 10 min à l'eau à la casserole." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Moules couverts 25 min à la vapeur, jusqu'à ce que le centre soit ferme ; petits pois ajoutés les 12 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Petits pois 5 min à couvert à 800 W avec 3 c. à s. d'eau ; muffins en moules de silicone ou en ramequins, 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme et sec." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Muffin moelleux en petits morceaux, petits pois écrasés." }
+    m12-24: { note: "Muffin en bâtonnets, petits pois légèrement écrasés." }
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Mixer la betterave avec les œufs, le lait et l'huile, jusqu'à obtenir une purée rose et lisse.
+    - Mélanger la farine et la levure, puis les incorporer à la betterave mixée. Ajouter le chèvre frais émietté et la ciboulette ciselée.
+    - Huiler les moules et les remplir aux trois quarts de pâte.
+    - Cuire les muffins jusqu'à ce qu'ils soient gonflés et secs au centre, l'œuf entièrement pris.
+    - Cuire les petits pois jusqu'à ce qu'ils s'écrasent facilement.
+    - Laisser tiédir les muffins avant de les démouler.
+    - Pour les petits, couper les muffins en morceaux et écraser les petits pois à la fourchette. Pour les grands, servir les muffins entiers et les petits pois à côté.
+
+- id: beignets-mais-patate-douce
+  nom: Beignets de maïs et patate douce sans friture
+  type: dejeuner
+  ingredients:
+    - { id: mais, g: 85 }
+    - { id: poivron, g: 25, secondaire: true }
+    - { id: patate-douce, g: 45 }
+    - { id: farine, g: 16 }
+    - { id: oeuf, g: 22 }
+    - { id: levure-chimique, g: 0.5, secondaire: true }
+    - { id: paprika, g: 0.1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 24, consigne: "Beignets de 1 cm d'épaisseur, 22 à 24 min à 190 °C sur plaque huilée, retournés à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 16, consigne: "Beignets 14 à 16 min à 180 °C sur papier cuisson huilé, retournés à mi-cuisson." }
+    - { methode: poele, cuissonMin: 24, consigne: "Beignets 5 à 6 min par face à couvert à feu moyen-doux dans une poêle à peine huilée, en plusieurs fournées." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Beignets moelleux en bâtonnets, faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce et la râper finement. Éplucher le poivron à l'économe, retirer les graines et le couper en morceaux.
+    - Égoutter le maïs et le mixer avec le poivron, pour qu'il ne reste aucun grain entier.
+    - Fouetter les œufs avec la farine, la levure et le paprika. Ajouter le maïs, le poivron et la patate douce, puis mélanger.
+    - Huiler la poêle ou la plaque, y déposer la pâte en petits tas et les aplatir au dos de la cuillère.
+    - Cuire les beignets jusqu'à ce qu'ils soient dorés, la patate douce tendre et l'œuf entièrement pris à cœur.
+    - Laisser tiédir les beignets. Couper des bâtonnets moelleux pour les petits et servir les beignets entiers aux grands.

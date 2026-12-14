@@ -5,7 +5,7 @@ import {
   FAMILLES_PROTEINE_ANIMALE, OUTILS_MIXAGE_FIN, PROTEINE_ANIMALE_G, TEXTURE_PAR_DEFAUT, TEXTURES_MIXEES, trancheDeLAge,
 } from './regles.ts';
 import type {
-  Allergene, Appareil, Catalogue, DemandeSession, Equipement, Ingredient, LigneIngredient, Recette, Texture,
+  Allergene, Appareil, Catalogue, DemandeSession, Equipement, Genre, Ingredient, LigneIngredient, Recette, Texture,
   Tranche, TypeRepas, VarianteCuisson,
 } from './types.ts';
 
@@ -75,6 +75,12 @@ export function profilsDesEnfants(demande: DemandeSession): ProfilEnfant[] {
 /** Vrai si l'ingrédient est hors saison ce mois-ci. */
 export function horsSaison(ing: Ingredient, mois: number): boolean {
   return !!ing.saisons && !ing.saisons.includes(mois);
+}
+
+/** « animal » si la recette contient de la viande, du poisson ou de l'œuf, même en petite quantité. */
+export function genreDe(recette: Recette, catalogue: Catalogue): Genre {
+  return recette.ingredients.some((l) => FAMILLES_PROTEINE_ANIMALE.has(catalogue.ingredients.get(l.id)?.famille ?? ''))
+    ? 'animal' : 'vegetal';
 }
 
 /** Vrai si l'ingrédient sera acheté surgelé ce mois-ci. */

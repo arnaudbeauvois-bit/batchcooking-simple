@@ -41,14 +41,14 @@ for (const recette of catalogue.recettes) {
 
 // Points de sécurité et de cohérence à relire par un humain (avertissements, non bloquants).
 const A_CUIRE = new Set([
-  'poulet', 'dinde', 'boeuf-hache', 'veau', 'porc', 'agneau', 'saumon', 'cabillaud', 'colin', 'merlu', 'truite',
+  'poulet', 'dinde', 'boeuf-hache', 'veau', 'porc', 'agneau', 'saumon', 'cabillaud', 'colin', 'merlu', 'truite', 'lieu-noir',
   'maquereau', 'oeuf', 'lentilles-corail', 'lentilles-vertes', 'pomme-de-terre', 'patate-douce', 'riz', 'pates',
   'petites-pates', 'semoule', 'quinoa', 'polenta', 'boulgour', 'farine', 'farine-riz', 'maizena', 'potiron',
   'butternut', 'potimarron', 'panais', 'navet', 'celeri-rave', 'topinambour', 'brocoli', 'chou-fleur', 'haricot-vert',
   'petits-pois', 'epinards', 'poireau', 'aubergine', 'champignon', 'blette',
 ]);
 const DURS_CRUS = new Set(['carotte', 'pomme', 'poire', 'concombre', 'poivron', 'fenouil', 'chou-fleur', 'navet']);
-const POISSONS = new Set(['saumon', 'cabillaud', 'colin', 'merlu', 'truite', 'maquereau', 'sardine']);
+const POISSONS = new Set(['saumon', 'cabillaud', 'colin', 'merlu', 'truite', 'maquereau', 'sardine', 'lieu-noir']);
 const BORNES: Record<string, [number, number]> = { dejeuner: [140, 270], dessert: [70, 170], gouter: [40, 170] };
 const TRANCHES_PETITS: Tranche[] = ['m4-6', 'm6-8', 'm8-12', 'm12-24', 'm24-36'];
 const aRelire: string[] = [];
