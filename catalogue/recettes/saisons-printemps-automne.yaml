@@ -1,0 +1,739 @@
+# Recettes de saison : printemps (avril à juin) et automne (septembre à novembre).
+# Quantités en grammes par portion de référence (12-24 mois).
+# preparationMin / finitionMin : temps actif pour 4 portions.
+# Viande, poisson et œuf toujours cuits à cœur, œuf bien pris. Poisson : toujours vérifier les arêtes.
+# Rhubarbe : à partir de 12 mois, toujours cuite, feuilles jamais utilisées (toxiques).
+# Fraises surgelées : toujours cuites (au moins 2 min à ébullition).
+# Châtaignes et pois chiches : toujours écrasés avant 3 ans.
+# Jamais de sel, de sucre ni de miel ajoutés.
+
+# =====================================================================
+# PRINTEMPS — déjeuners mixables (6 mois et plus)
+# =====================================================================
+
+- id: asperges-cabillaud-pdt
+  nom: Asperges vertes, cabillaud et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 90 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: cabillaud, g: 20 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pomme de terre 22 min à la vapeur, asperges ajoutées à 12 min, cabillaud posé dessus les 8 dernières minutes." }
+    - { methode: casserole, cuissonMin: 22, consigne: "Pomme de terre 22 min à l'eau frémissante, asperges ajoutées à 12 min ; cabillaud poché 6 à 8 min dans une petite casserole d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Pomme de terre et asperges 10 min à couvert à 800 W avec 3 c. à s. d'eau, puis cabillaud posé dessus 4 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Pointes d'asperges et petits tronçons bien fondants, cabillaud émietté." }
+    m24-36: { note: "Asperges en tronçons courts, pomme de terre en dés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges sur toute leur longueur et les couper en tronçons. Éplucher la pomme de terre et la couper en cubes.
+    - Cuire jusqu'à ce que les asperges s'écrasent sans résistance et que le cabillaud soit opaque à cœur et s'effeuille.
+    - Émietter le cabillaud du bout des doigts en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer très finement pour les plus petits (les tiges d'asperge sont fibreuses), écraser ou laisser en petits morceaux pour les grands ; parsemer de ciboulette ciselée.
+
+- id: risotto-asperges-saumon
+  nom: Risotto aux asperges et au saumon
+  type: dejeuner
+  ingredients:
+    - { id: riz, g: 28 }
+    - { id: asperge, g: 90 }
+    - { id: petits-pois, g: 30, secondaire: true }
+    - { id: saumon, g: 20 }
+    - { id: echalote, g: 6, secondaire: true }
+    - { id: comte, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Faire suer l'échalote, nacrer le riz, mouiller d'eau chaude peu à peu ; asperges et petits pois ajoutés à 10 min, saumon posé sur le riz, à couvert, les 10 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Riz, échalote, asperges et petits pois avec 3 fois le volume d'eau du riz, saumon posé dessus, 7 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Riz et échalote avec 3 fois leur volume d'eau, 10 min à couvert à 800 W ; ajouter asperges, petits pois et saumon, 8 min en remuant à mi-cuisson ; prolonger si le saumon reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Asperges en petits tronçons fondants, petits pois écrasés, saumon émietté." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les couper en petits tronçons. Ciseler l'échalote.
+    - Cuire jusqu'à ce que le riz soit très fondant et que le saumon soit opaque à cœur.
+    - Retirer la peau du saumon et l'émietter en vérifiant soigneusement l'absence d'arêtes, puis le mélanger au risotto avec le comté, hors du feu.
+    - Mixer pour les plus petits ; écraser les petits pois avant 3 ans.
+
+- id: boeuf-petits-pois-patate-douce
+  nom: Écrasé de petits pois et patate douce au bœuf
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 100 }
+    - { id: patate-douce, g: 70 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Patate douce 20 min à l'eau frémissante, petits pois ajoutés à 10 min ; bœuf émietté et échalote cuits 8 min à couvert avec un fond d'eau, jusqu'à disparition de toute trace rosée." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Patate douce 20 min à la vapeur, petits pois et bœuf émietté (dans un bol) ajoutés les 10 dernières minutes ; aucune trace rosée." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Patate douce en cubes 8 min à couvert à 800 W avec 3 c. à s. d'eau, puis petits pois, échalote et bœuf émietté 6 min en remuant à mi-cuisson ; aucune trace rosée." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Petits pois écrasés, bœuf bien émietté." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce et la couper en cubes. Ciseler l'échalote.
+    - Cuire jusqu'à ce que la patate douce soit tendre et que le bœuf ne présente plus aucune trace rosée.
+    - Mixer pour les plus petits ; pour les grands, écraser la patate douce et les petits pois à la fourchette avec le bœuf et la ciboulette ciselée. Toujours écraser les petits pois avant 3 ans.
+
+- id: lentilles-corail-epinards-coco
+  nom: Lentilles corail aux épinards et au lait de coco, pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 90 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: lentilles-corail, g: 30 }
+    - { id: lait-coco, g: 15, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Pomme de terre, lentilles rincées et curcuma couverts d'eau, 20 min à frémissement ; épinards en bloc ajoutés à 10 min, lait de coco en fin de cuisson." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Tout sauf le lait de coco, avec 3 fois le volume d'eau des lentilles, 6 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Pomme de terre, lentilles et épinards avec 3 fois le volume d'eau des lentilles, 16 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Écrasé grossièrement, pomme de terre en dés fondants." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en petits cubes. Rincer les lentilles corail.
+    - Cuire jusqu'à ce que les lentilles se défassent et que la pomme de terre soit tendre.
+    - Ajouter le lait de coco, puis mixer ou écraser selon l'âge.
+    - Refroidir rapidement puis réfrigérer ou congeler, car les épinards ne doivent pas rester à température ambiante.
+
+- id: lieu-noir-poireau-carotte-quinoa
+  nom: Lieu noir, fondue de poireau et carotte, quinoa
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 60 }
+    - { id: carotte, g: 50 }
+    - { id: quinoa, g: 22 }
+    - { id: lieu-noir, g: 20 }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Poireau, carotte et thym 20 min à couvert dans un fond d'eau, lieu noir posé dessus les 8 dernières minutes ; quinoa rincé cuit à part 15 min dans 3 fois son volume d'eau." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Légumes 22 min à la vapeur, lieu noir ajouté les 8 dernières minutes ; quinoa dans le bol à riz avec 2 fois son volume d'eau." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Quinoa avec 2 fois son volume d'eau, 8 min à couvert à 800 W ; puis légumes 8 min avec 3 c. à s. d'eau et lieu noir posé dessus 4 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Lieu noir émietté, carotte en petits dés fondants." }
+    m24-36: { note: "Fondue de poireau et poisson émietté servis sur le quinoa." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Fendre le poireau, le laver soigneusement et l'émincer finement (surgelé, l'utiliser tel quel). Éplucher la carotte et la couper en fines demi-rondelles. Rincer le quinoa.
+    - Cuire jusqu'à ce que les légumes soient fondants et que le lieu noir soit opaque à cœur et s'effeuille.
+    - Émietter le lieu noir en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer avec le quinoa et un peu d'eau de cuisson pour les plus petits ; pour les grands, servir la fondue et le poisson sur le quinoa.
+
+# =====================================================================
+# PRINTEMPS — déjeuners en morceaux (8 mois et plus)
+# =====================================================================
+
+- id: galettes-petits-pois-carotte-comte
+  nom: Galettes de petits pois et carotte au comté
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 70 }
+    - { id: carotte, g: 50 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: oeuf, g: 20 }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "Galettes 20 à 22 min à 190 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "Galettes 12 à 14 min à 180 °C sur papier cuisson, retournées à mi-cuisson." }
+    - { methode: poele, cuissonMin: 20, consigne: "Galettes 5 min par face à feu moyen-doux dans un filet d'huile, à couvert, par fournées." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galettes coupées en bâtonnets fondants, faciles à saisir, ou écrasées à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Décongeler les petits pois (2 min dans l'eau bouillante), les égoutter et les mixer grossièrement, sans laisser de petit pois entier. Éplucher la carotte et la râper très finement.
+    - Mixer les flocons d'avoine en poudre. Mélanger avec les légumes, les œufs battus, le comté et la ciboulette ciselée. Laisser reposer 10 min.
+    - Former des galettes fines (1 cm d'épaisseur) et les cuire jusqu'à ce qu'elles soient dorées et que l'œuf soit bien pris à cœur.
+    - Laisser tiédir sur une grille avant de portionner.
+
+- id: gratin-pates-asperges-dinde
+  nom: Gratin de pâtes aux asperges, à la dinde et au comté
+  type: dejeuner
+  ingredients:
+    - { id: pates, g: 25 }
+    - { id: asperge, g: 90 }
+    - { id: dinde, g: 20 }
+    - { id: lait, g: 40 }
+    - { id: maizena, g: 3 }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: muscade, g: 0.05, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Pâtes, asperges et dinde 12 min à l'eau frémissante ; béchamel à la maïzena ; mélanger, parsemer de comté et gratiner 15 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 18, consigne: "Pâtes, asperges et dinde 12 min à l'eau frémissante ; béchamel à la maïzena dans une autre casserole ; mélanger avec le comté, sans gratiner." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Pâtes couvertes de 3 fois leur volume d'eau, 10 min à 800 W, asperges et dinde ajoutées à mi-cuisson ; égoutter, ajouter le lait, la maïzena délayée et le comté, 2 min en remuant à mi-cuisson jusqu'à épaississement ; vérifier que la dinde est blanche à cœur." }
+  ages:
+    m8-12: { note: "Avec du lait infantile. Écraser à la fourchette, asperges bien fondantes." }
+    m12-24: { note: "Dinde en petits dés, asperges en petits tronçons fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les couper en petits tronçons. Couper la dinde en petits dés.
+    - Cuire les pâtes bien tendres avec les asperges et la dinde, jusqu'à ce que la dinde soit blanche à cœur.
+    - Délayer la maïzena dans le lait froid avec la muscade, puis chauffer en fouettant jusqu'à épaississement.
+    - Mélanger le tout, parsemer de comté et gratiner, ou servir tel quel.
+
+# =====================================================================
+# PRINTEMPS — desserts
+# =====================================================================
+
+- id: compote-rhubarbe-pomme-banane
+  nom: Compote rhubarbe, pomme et banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: rhubarbe, g: 35 }
+    - { id: pomme, g: 55 }
+    - { id: banane, g: 30 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Rhubarbe et pomme 15 min à couvert avec un fond d'eau, banane ajoutée les 5 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W en remuant à mi-cuisson, jusqu'à ce que la rhubarbe se défasse." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+  ages:
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Retirer toutes les feuilles de la rhubarbe (toxiques), effiler les tiges et les couper en petits tronçons. Éplucher et couper la pomme, peler la banane bien mûre.
+    - Cuire les fruits avec la vanille jusqu'à ce que la rhubarbe se défasse complètement ; elle ne se mange jamais crue.
+    - Écraser ou mixer. Si la compote est trop acide, augmenter la part de banane la fois suivante, sans jamais ajouter de sucre.
+
+- id: crumble-rhubarbe-fraise
+  nom: Crumble rhubarbe-fraise à l'avoine
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: rhubarbe, g: 30 }
+    - { id: fraise, g: 40 }
+    - { id: pomme, g: 35 }
+    - { id: datte, g: 6, secondaire: true }
+    - { id: flocons-avoine, g: 12 }
+    - { id: beurre, g: 5, secondaire: true }
+  preparationMin: 18
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "30 min à 180 °C, jusqu'à ce que les fruits bouillonnent sur les bords et que le dessus soit doré." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "18 min à 170 °C dans un petit plat ; les fruits doivent bouillonner." }
+    - { methode: micro-ondes, cuissonMin: 9, consigne: "Fruits 6 min à couvert à 800 W, jusqu'à franche ébullition, puis crumble parsemé 3 min sans couvrir ; le dessus reste moelleux." }
+  ages:
+    m12-24: { note: "Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Retirer les feuilles de la rhubarbe (toxiques), effiler les tiges et les couper en petits tronçons. Équeuter les fraises et les couper en quatre. Éplucher la pomme et la couper en petits dés.
+    - Mixer les dattes avec 2 c. à s. d'eau et les mélanger aux fruits dans le plat.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste et le beurre mou, sabler du bout des doigts et parsemer sur les fruits.
+    - Cuire jusqu'à ce que les fruits soient fondants et bouillonnent, ce qui est indispensable avec des fraises surgelées et pour la rhubarbe. Portionner une fois tiède.
+
+- id: creme-fraise-banane
+  nom: Crème fraise-banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 80 }
+    - { id: maizena, g: 6 }
+    - { id: fraise, g: 35 }
+    - { id: banane, g: 25 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Fraises 3 min à couvert à franche ébullition, puis lait, maïzena délayée et banane : porter à ébullition en fouettant et cuire 1 min après épaississement." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "Fraises 2 min à couvert à 800 W jusqu'à ébullition, puis ajouter le reste et cuire 4 min en fouettant toutes les minutes." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Mixer finement." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Laver et équeuter les fraises, écraser finement la banane. Délayer la maïzena dans un peu de lait froid.
+    - Cuire les fraises (des fraises surgelées doivent bouillir au moins 2 minutes), puis les mixer avec la banane.
+    - Chauffer le reste du lait avec la vanille, ajouter la maïzena délayée et la purée de fruits, cuire en fouettant jusqu'à ce que la crème nappe la cuillère.
+    - Répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+# =====================================================================
+# PRINTEMPS — goûters
+# =====================================================================
+
+- id: mini-cakes-asperges-comte
+  nom: Mini-cakes asperges et comté
+  type: gouter
+  ingredients:
+    - { id: asperge, g: 40 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: ciboulette, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 28, consigne: "Asperges précuites 6 min à l'eau frémissante ; mini-cakes 20 à 22 min à 180 °C : la lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 20, consigne: "Asperges précuites 6 min ; mini-cakes 13 à 14 min à 160 °C." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Asperges 4 min à couvert à 800 W avec 2 c. à s. d'eau ; puis mini-cakes par fournées de 4 en moules en silicone ou ramequins, 2 min 30 à 800 W et 1 min de repos : le centre doit être pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les précuire jusqu'à ce qu'elles soient tendres, puis les couper en tout petits dés.
+    - Fouetter l'œuf avec le lait et l'huile, ajouter la farine et la levure, puis les asperges, le comté et la ciboulette ciselée.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: muffins-rhubarbe-banane
+  nom: Muffins rhubarbe et banane
+  type: gouter
+  ingredients:
+    - { id: farine, g: 18 }
+    - { id: banane, g: 30 }
+    - { id: rhubarbe, g: 25 }
+    - { id: yaourt, g: 20 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "Rhubarbe précuite 3 min à couvert au micro-ondes ou à la casserole ; muffins 20 min à 180 °C : la lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 16, consigne: "Rhubarbe précuite 3 min ; muffins 13 min à 160 °C." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Rhubarbe 3 min à couvert à 800 W ; puis muffins par fournées de 4 en moules en silicone ou ramequins, 2 min 30 à 800 W et 1 min de repos : le centre doit être pris." }
+  ages:
+    m12-24: { note: "Couper en bâtonnets." }
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Retirer les feuilles de la rhubarbe (toxiques), effiler les tiges et les couper en tout petits dés. Les précuire avec 1 c. à s. d'eau jusqu'à ce qu'elles soient tendres. Écraser la banane bien mûre.
+    - Mélanger la banane, le yaourt, l'œuf, l'huile et la vanille, puis incorporer la farine et la levure, et enfin la rhubarbe égouttée.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: pancakes-fraise-yaourt
+  nom: Pancakes à la fraise et au yaourt
+  type: gouter
+  ingredients:
+    - { id: farine, g: 18 }
+    - { id: yaourt, g: 30 }
+    - { id: fraise, g: 35 }
+    - { id: banane, g: 20 }
+    - { id: oeuf, g: 10 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: huile-colza, g: 2 }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 18, consigne: "Fraises compotées 3 min à couvert dans la poêle ; puis petits pancakes 2 à 3 min par face à feu moyen, par fournées." }
+    - { methode: four, cuissonMin: 20, consigne: "Fraises compotées 3 min à la casserole ou au micro-ondes ; pâte étalée sur 1 cm dans un plat chemisé, 15 min à 190 °C, puis découpée en carrés." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver, équeuter et couper les fraises, puis les compoter à couvert (des fraises surgelées doivent bouillir au moins 2 minutes). Les écraser avec la banane.
+    - Fouetter l'œuf avec le yaourt, ajouter la farine et la levure, puis la purée fraise-banane. La pâte doit être épaisse.
+    - Cuire jusqu'à ce que les pancakes soient dorés et bien pris à cœur.
+    - Laisser refroidir sur une grille avant de congeler.
+
+# =====================================================================
+# AUTOMNE — déjeuners mixables (6 mois et plus)
+# =====================================================================
+
+- id: poulet-potimarron-chataignes
+  nom: Poulet, potimarron et châtaignes
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 110 }
+    - { id: chataigne, g: 40 }
+    - { id: poulet, g: 20 }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Potimarron et poulet 20 min à la vapeur, châtaignes ajoutées les 5 dernières minutes pour les réchauffer." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Potimarron, poulet et thym 20 min à couvert dans un fond d'eau frémissante, châtaignes ajoutées à 15 min." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Potimarron et poulet 10 min à couvert à 800 W avec 3 c. à s. d'eau, châtaignes ajoutées 2 min ; vérifier que le poulet est blanc à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Châtaignes écrasées à la fourchette, jamais en morceaux." }
+    m24-36: { note: "Potimarron en dés fondants, poulet en petits dés, châtaignes écrasées." }
+    m36+: { note: "Châtaignes en petits morceaux." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le potimarron, retirer les graines et le couper en cubes ; sa peau se mange une fois cuite, la retirer pour servir en morceaux. Couper le poulet en dés.
+    - Cuire jusqu'à ce que le potimarron soit fondant et le poulet blanc à cœur. Les châtaignes sous vide sont déjà cuites, il suffit de les réchauffer.
+    - Mixer avec un peu d'eau de cuisson pour les plus petits, car les châtaignes épaississent beaucoup. Avant 3 ans, toujours écraser les châtaignes, farineuses et parfois sèches.
+
+- id: lieu-noir-butternut-coco-riz
+  nom: Lieu noir au lait de coco, courge butternut et riz
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: lieu-noir, g: 20 }
+    - { id: lait-coco, g: 15, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Butternut et curcuma 18 min à couvert dans un fond d'eau, lieu noir posé dessus les 8 dernières minutes, lait de coco en fin de cuisson ; riz cuit à part." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Butternut 20 min à la vapeur, lieu noir ajouté les 8 dernières minutes ; riz dans le bol à riz." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Riz avec 2,5 fois son volume d'eau, 12 min à couvert à 800 W ; puis butternut 7 min avec 3 c. à s. d'eau et lieu noir posé dessus 3 à 4 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Lieu noir émietté, courge en dés fondants." }
+    m24-36: { note: "Courge écrasée et poisson émietté servis sur le riz." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la butternut, retirer les graines et la couper en cubes (surgelée, l'utiliser telle quelle).
+    - Cuire jusqu'à ce que la courge soit fondante et que le lieu noir soit opaque à cœur et s'effeuille.
+    - Émietter le lieu noir en vérifiant soigneusement l'absence d'arêtes, puis ajouter le lait de coco.
+    - Mixer avec le riz pour les plus petits ; pour les grands, servir la courge et le poisson sur le riz.
+
+- id: tajine-pois-chiches-butternut-pruneaux
+  nom: Tajine doux de pois chiches, butternut et carotte aux pruneaux, semoule
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 70 }
+    - { id: carotte, g: 40 }
+    - { id: pois-chiches, g: 40 }
+    - { id: semoule, g: 22 }
+    - { id: pruneau, g: 8, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Butternut, carotte, pois chiches rincés, pruneaux et épices à couvert avec un fond d'eau, 25 min à frémissement ; semoule gonflée hors du feu dans son volume d'eau bouillante." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Légumes, pois chiches, pruneaux et épices avec un fond d'eau, 8 min sous pression ; semoule gonflée à part dans son volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes, pois chiches et pruneaux 12 min à couvert à 800 W avec 4 c. à s. d'eau ; semoule couverte de son volume d'eau, 2 min puis 5 min de repos." }
+  ages:
+    m6-8: { note: "Pois chiches mixés très finement, sans peau visible." }
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés, jamais entiers." }
+    m24-36: { note: "Pois chiches écrasés, jamais entiers." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la butternut et la carotte et les couper en cubes. Rincer et égoutter les pois chiches ; pour les plus petits, retirer leur peau en les frottant entre les mains.
+    - Cuire jusqu'à ce que les légumes soient fondants ; les pruneaux fondent dans la sauce et l'adoucissent.
+    - Mixer avec la semoule pour les plus petits ; pour les grands, écraser les pois chiches et servir sur la semoule.
+
+- id: parmentier-saumon-potimarron
+  nom: Parmentier de saumon au potimarron et au poireau
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 70 }
+    - { id: poireau, g: 40, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: saumon, g: 20 }
+    - { id: lait, g: 15, secondaire: true }
+    - { id: comte, g: 5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 10
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Légumes 20 min à l'eau frémissante, saumon poché 8 min ; montage en plat, puis 15 min à 200 °C pour gratiner." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pomme de terre, potimarron et poireau 22 min à la vapeur, saumon ajouté les 8 dernières minutes ; servir sans gratiner." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Pomme de terre, potimarron et poireau 12 min à couvert à 800 W avec 3 c. à s. d'eau, puis saumon posé dessus 4 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Tout mixer ensemble." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre, épépiner le potimarron et les couper en cubes. Fendre le poireau, le laver soigneusement et l'émincer finement.
+    - Cuire jusqu'à ce que les légumes soient fondants et que le saumon soit opaque à cœur et s'effeuille.
+    - Retirer la peau du saumon et l'émietter en vérifiant soigneusement l'absence d'arêtes, puis le mélanger au poireau.
+    - Écraser la pomme de terre et le potimarron avec le lait. Monter en couches, poisson au poireau puis purée, parsemer de comté et gratiner si le four est utilisé. Mixer l'ensemble pour les plus petits.
+
+# =====================================================================
+# AUTOMNE — déjeuners en morceaux (8 mois et plus)
+# =====================================================================
+
+- id: gnocchis-romaine-potiron-poireaux
+  nom: Gnocchis à la romaine au potiron, fondue de poireaux
+  type: dejeuner
+  ingredients:
+    - { id: potiron, g: 50 }
+    - { id: poireau, g: 60 }
+    - { id: semoule, g: 22 }
+    - { id: lait, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: muscade, g: 0.05, secondaire: true }
+  preparationMin: 20
+  finitionMin: 10
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Potiron et poireau 15 min à couvert dans un fond d'eau ; semoule cuite 5 min dans le lait avec le potiron écrasé, œuf incorporé puis 2 min sur feu doux en remuant, jusqu'à ce que la pâte se détache des bords." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Potiron et poireau 8 min à couvert à 800 W ; semoule, lait et potiron écrasé 4 min en remuant à mi-cuisson, puis œuf incorporé et 2 min en remuant toutes les 30 s, jusqu'à ce que la pâte soit ferme." }
+    - { methode: four, cuissonMin: 40, consigne: "Même préparation à la casserole, puis carrés parsemés de comté et gratinés 15 min à 200 °C." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Avec du lait infantile. Carrés coupés en bâtonnets fondants, fondue de poireaux mixée." }
+    m12-24: { note: "Fondue de poireaux bien fondante." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher et épépiner le potiron, le couper en petits cubes. Fendre le poireau, le laver soigneusement et l'émincer finement.
+    - Cuire le potiron et le poireau jusqu'à ce qu'ils soient fondants, puis écraser le potiron en purée.
+    - Cuire la semoule dans le lait avec la purée de potiron et la muscade jusqu'à épaississement. Incorporer l'œuf battu et le comté, puis poursuivre la cuisson en remuant jusqu'à ce que l'œuf soit bien pris.
+    - Étaler sur 1,5 cm dans un plat huilé, laisser prendre en refroidissant puis découper en carrés. Servir avec la fondue de poireaux, mixée ou écrasée pour les plus petits.
+
+- id: boulettes-boeuf-champignons-panais
+  nom: Boulettes de bœuf aux champignons, écrasé de panais et châtaignes
+  type: dejeuner
+  ingredients:
+    - { id: boeuf-hache, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: champignon, g: 40 }
+    - { id: panais, g: 70 }
+    - { id: chataigne, g: 35 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Panais 20 min à l'eau frémissante, châtaignes ajoutées les 5 dernières minutes ; boulettes mijotées 15 min à couvert avec les champignons et un fond d'eau, retournées à mi-cuisson." }
+    - { methode: four, cuissonMin: 25, consigne: "Boulettes et champignons 20 min à 190 °C sur plaque ; panais et châtaignes 25 min dans un plat couvert avec un fond d'eau, au même four." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Panais 25 min à la vapeur, châtaignes ajoutées les 5 dernières minutes ; boulettes et champignons à l'étage supérieur les 15 dernières minutes." }
+  ages:
+    m8-12: { note: "Boulettes émiettées finement dans l'écrasé, champignons mixés." }
+    m12-24: { note: "Boulettes coupées en quatre, châtaignes écrasées." }
+    m24-36: { note: "Boulettes coupées en deux, châtaignes écrasées." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Nettoyer les champignons et les hacher très finement, ciseler l'échalote. Éplucher le panais, retirer son cœur s'il est fibreux et le couper en cubes.
+    - Mélanger le bœuf, l'œuf battu, la moitié des champignons, l'échalote et le thym, puis former de petites boulettes.
+    - Cuire les boulettes jusqu'à ce qu'il n'y ait plus aucune trace rosée à cœur, et le panais jusqu'à ce qu'il soit très tendre.
+    - Écraser le panais avec les châtaignes et un peu d'eau de cuisson ; servir avec les boulettes et les champignons fondus.
+
+# =====================================================================
+# AUTOMNE — desserts
+# =====================================================================
+
+- id: compote-pomme-figue-prune
+  nom: Compote pomme, figue et prune
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 50 }
+    - { id: figue, g: 45 }
+    - { id: prune, g: 30, secondaire: true }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher la pomme et la couper en cubes. Laver les figues bien mûres, retirer la queue et les couper en quatre. Dénoyauter les prunes ; hors de leur saison, les remplacer par une poire.
+    - Cuire les fruits avec la vanille jusqu'à ce qu'ils se défassent.
+    - Retirer les peaux des prunes, qui se détachent facilement, puis mixer ou écraser selon l'âge. Les figues sont un peu laxatives, commencer par de petites portions.
+
+- id: creme-chataigne-poire
+  nom: Crème de châtaigne et poire, sans sucre ajouté
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: chataigne, g: 30 }
+    - { id: poire, g: 55 }
+    - { id: lait, g: 40 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Poire et châtaignes 12 min à couvert dans le lait frémissant, en remuant pour ne pas attacher." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Poire et châtaignes 5 min à couvert à 800 W avec 2 c. à s. d'eau, puis lait 2 min." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Poire 15 min à la vapeur, châtaignes ajoutées les 5 dernières minutes ; mixer avec le lait." }
+  ages:
+    m6-8: { texture: lisse, note: "Avec du lait infantile." }
+    m8-12: { texture: lisse, note: "Avec du lait infantile." }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la poire bien mûre, retirer le cœur et la couper en cubes. Émietter les châtaignes.
+    - Cuire jusqu'à ce que la poire soit fondante.
+    - Mixer très finement avec le lait et la vanille, jusqu'à obtenir une crème lisse sans aucun morceau de châtaigne.
+    - Répartir dans des pots et réfrigérer dès refroidissement.
+
+- id: fromage-blanc-figues-roties
+  nom: Fromage blanc et figues rôties à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fromage-blanc, g: 65 }
+    - { id: figue, g: 55 }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 15, consigne: "Figues coupées en quatre, 15 min à 180 °C dans un plat avec 1 c. à s. d'eau." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Figues 3 min à couvert à 800 W." }
+    - { methode: casserole, cuissonMin: 8, consigne: "Figues 8 min à couvert sur feu doux avec 1 c. à s. d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Laver les figues bien mûres, retirer la queue et les couper en quatre. Les cuire avec la cannelle jusqu'à ce qu'elles soient fondantes.
+    - Laisser tiédir, puis mixer pour les plus petits ou écraser à la fourchette pour les grands.
+    - Répartir le fromage blanc dans des pots et napper de figues. Les figues sont un peu laxatives, commencer par de petites portions.
+
+# =====================================================================
+# AUTOMNE — goûters
+# =====================================================================
+
+- id: moelleux-chataigne-poire
+  nom: Moelleux châtaigne et poire
+  type: gouter
+  ingredients:
+    - { id: chataigne, g: 30 }
+    - { id: poire, g: 35 }
+    - { id: oeuf, g: 12 }
+    - { id: lait, g: 15 }
+    - { id: farine, g: 8 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C : la lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Par fournées de 4 en moules en silicone ou ramequins, 2 min 30 à 800 W, puis 1 min de repos : le centre doit être pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Mixer finement les châtaignes avec le lait et l'œuf, jusqu'à obtenir une pâte lisse sans morceaux.
+    - Ajouter la farine, la levure, l'huile et la vanille, puis la poire épluchée et râpée finement.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: biscuits-butternut-avoine-cannelle
+  nom: Biscuits moelleux butternut, avoine et cannelle
+  type: gouter
+  ingredients:
+    - { id: butternut, g: 30 }
+    - { id: flocons-avoine, g: 18 }
+    - { id: banane, g: 20 }
+    - { id: beurre, g: 3, secondaire: true }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 2
+  cuissons:
+    - { methode: four, cuissonMin: 16, consigne: "15 à 16 min à 180 °C sur plaque couverte de papier cuisson." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 170 °C sur papier cuisson." }
+    - { methode: poele, cuissonMin: 16, consigne: "Disques 4 min par face à feu doux, à couvert, dans une poêle anti-adhésive légèrement beurrée, par fournées." }
+  ages:
+    m8-12: { texture: morceaux-fondants }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher la butternut et la râper très finement ; surgelée, la cuire 5 min au micro-ondes et l'écraser. Écraser la banane bien mûre.
+    - Mixer la moitié des flocons d'avoine en poudre, puis mélanger avec le reste des flocons, la banane, la courge, le beurre fondu et la cannelle.
+    - Former de petits disques de 1 cm d'épaisseur.
+    - Cuire jusqu'à ce qu'ils soient dorés et fermes, puis laisser refroidir sur une grille.
+
+- id: smoothie-figue-banane-yaourt
+  nom: Smoothie figue, banane et yaourt
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: figue, g: 40 }
+    - { id: banane, g: 30 }
+    - { id: yaourt, g: 50 }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 5
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Mixer très finement, sans cuisson." }
+    - { methode: micro-ondes, cuissonMin: 2, consigne: "Figues 2 min à couvert à 800 W pour les attendrir, puis refroidir avant de mixer." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Laver les figues bien mûres et retirer la queue ; les peler pour les plus petits.
+    - Mixer très finement avec la banane, le yaourt et la cannelle.
+    - Répartir dans des pots fermés et garder au frais, à consommer dans les 24 h.

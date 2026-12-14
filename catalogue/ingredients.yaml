@@ -1,0 +1,967 @@
+# Référentiel des ingrédients.
+# saisons : mois de pleine saison en France (1 = janvier). Absent = toute l'année.
+# rendement : poids net / poids brut (épluchage, parures). Défaut 1.
+# ageMinMois : défaut 4. viande : chair animale (viande ou poisson). porc : pour le régime sans porc.
+
+# ---------- Légumes ----------
+carotte:
+  nom: Carotte
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  rendement: 0.85
+  substituts: [panais, patate-douce, potiron]
+panais:
+  nom: Panais
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  saisons: [10, 11, 12, 1, 2, 3]
+  rendement: 0.8
+  substituts: [carotte, celeri-rave]
+navet:
+  nom: Navet
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  # Navets d'hiver d'octobre à mars, navets nouveaux d'avril à juin.
+  saisons: [10, 11, 12, 1, 2, 3, 4, 5, 6]
+  rendement: 0.85
+  substituts: [panais, carotte]
+celeri-rave:
+  nom: Céleri-rave
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  saisons: [10, 11, 12, 1, 2, 3]
+  allergenes: [celeri]
+  rendement: 0.75
+  substituts: [panais, navet]
+  # Riche en nitrates : pas avant 6 mois (à valider).
+  ageMinMois: 6
+betterave:
+  nom: Betterave cuite
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  substituts: [carotte]
+  # Riche en nitrates : pas avant 6 mois (à valider).
+  ageMinMois: 6
+potiron:
+  nom: Potiron
+  categorie: legume
+  famille: courge
+  rayon: fruits-legumes
+  saisons: [9, 10, 11, 12, 1, 2]
+  rendement: 0.7
+  substituts: [butternut, carotte]
+  miseEnPlace: { consigne: "Éplucher, épépiner et couper", minParKg: 15 }
+butternut:
+  nom: Courge butternut
+  categorie: legume
+  famille: courge
+  rayon: fruits-legumes
+  saisons: [9, 10, 11, 12, 1, 2]
+  surgeleHorsSaison: true
+  rendement: 0.75
+  substituts: [potiron, carotte]
+  miseEnPlace: { consigne: "Éplucher, épépiner et couper", minParKg: 15 }
+courgette:
+  nom: Courgette
+  categorie: legume
+  famille: courge
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9, 10]
+  surgeleHorsSaison: true
+  rendement: 0.95
+  substituts: [brocoli, haricot-vert, carotte]
+  miseEnPlace: { consigne: "Laver et couper", minParKg: 8 }
+brocoli:
+  nom: Brocoli
+  categorie: legume
+  famille: legume-vert
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9, 10, 11]
+  surgeleHorsSaison: true
+  rendement: 0.6
+  substituts: [courgette, haricot-vert, petits-pois]
+  miseEnPlace: { consigne: "Détailler en fleurettes", minParKg: 10 }
+chou-fleur:
+  nom: Chou-fleur
+  categorie: legume
+  famille: chou
+  rayon: fruits-legumes
+  saisons: [9, 10, 11, 12, 1, 2, 3, 4]
+  surgeleHorsSaison: true
+  rendement: 0.6
+  substituts: [brocoli, panais]
+  miseEnPlace: { consigne: "Détailler en fleurettes", minParKg: 10 }
+poireau:
+  nom: Poireau
+  categorie: legume
+  famille: legume-vert
+  rayon: fruits-legumes
+  saisons: [9, 10, 11, 12, 1, 2, 3, 4]
+  surgeleHorsSaison: true
+  rendement: 0.6
+  substituts: [courgette, oignon]
+  miseEnPlace: { consigne: "Laver soigneusement et émincer", minParKg: 15 }
+haricot-vert:
+  nom: Haricots verts
+  categorie: legume
+  famille: legume-vert
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9]
+  surgeleHorsSaison: true
+  rendement: 0.9
+  substituts: [petits-pois, brocoli, courgette]
+  miseEnPlace: { consigne: "Équeuter", minParKg: 20 }
+petits-pois:
+  nom: Petits pois surgelés
+  categorie: legume
+  famille: legume-vert
+  rayon: surgeles
+  substituts: [haricot-vert, brocoli]
+epinards:
+  nom: Épinards hachés surgelés
+  categorie: legume
+  famille: legume-vert
+  rayon: surgeles
+  substituts: [brocoli, courgette, petits-pois]
+  # Riche en nitrates : pas avant 6 mois (à valider).
+  ageMinMois: 6
+tomate:
+  nom: Tomate
+  categorie: legume
+  famille: legume-fruit
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9]
+  rendement: 0.9
+  substituts: [poivron]
+  miseEnPlace: { consigne: "Laver et couper", minParKg: 8 }
+poivron:
+  nom: Poivron rouge
+  categorie: legume
+  famille: legume-fruit
+  rayon: fruits-legumes
+  saisons: [7, 8, 9, 10]
+  surgeleHorsSaison: true
+  rendement: 0.8
+  substituts: [tomate, carotte]
+aubergine:
+  nom: Aubergine
+  categorie: legume
+  famille: legume-fruit
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9]
+  surgeleHorsSaison: true
+  rendement: 0.9
+  substituts: [courgette]
+fenouil:
+  nom: Fenouil
+  categorie: legume
+  famille: legume-vert
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9, 10, 11]
+  rendement: 0.75
+  substituts: [courgette, poireau]
+oignon:
+  nom: Oignon
+  categorie: legume
+  famille: aromate
+  rayon: fruits-legumes
+  rendement: 0.9
+  placard: true
+  substituts: [poireau]
+pulpe-tomate:
+  nom: Pulpe de tomate (boîte, sans sel ajouté)
+  categorie: legume
+  famille: legume-fruit
+  rayon: epicerie
+  placard: true
+  substituts: [tomate]
+
+potimarron:
+  nom: Potimarron
+  categorie: legume
+  famille: courge
+  rayon: fruits-legumes
+  saisons: [9, 10, 11, 12, 1]
+  rendement: 0.85
+  substituts: [butternut, potiron, carotte]
+  miseEnPlace: { consigne: "Épépiner et couper (la peau se mange)", minParKg: 10 }
+blette:
+  nom: Blettes
+  categorie: legume
+  famille: legume-feuille
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9, 10, 11]
+  rendement: 0.7
+  substituts: [epinards, courgette]
+  # Riche en nitrates : pas avant 6 mois (à valider).
+  ageMinMois: 6
+champignon:
+  nom: Champignons de Paris
+  categorie: legume
+  famille: champignon
+  rayon: fruits-legumes
+  rendement: 0.9
+  substituts: [courgette, poireau]
+  miseEnPlace: { consigne: "Nettoyer et émincer", minParKg: 15 }
+avocat:
+  nom: Avocat
+  categorie: legume
+  famille: avocat
+  rayon: fruits-legumes
+  rendement: 0.65
+  substituts: [banane]
+  miseEnPlace: { consigne: "Ouvrir et prélever la chair", minParKg: 8 }
+concombre:
+  nom: Concombre
+  categorie: legume
+  famille: legume-fruit
+  rayon: fruits-legumes
+  saisons: [5, 6, 7, 8, 9]
+  rendement: 0.9
+  substituts: [courgette]
+topinambour:
+  nom: Topinambour
+  categorie: legume
+  famille: legume-racine
+  rayon: fruits-legumes
+  saisons: [11, 12, 1, 2, 3]
+  rendement: 0.8
+  substituts: [panais, pomme-de-terre]
+endive:
+  nom: Endive
+  categorie: legume
+  famille: legume-feuille
+  rayon: fruits-legumes
+  saisons: [10, 11, 12, 1, 2, 3, 4]
+  rendement: 0.9
+  substituts: [poireau]
+ail:
+  nom: Ail
+  categorie: legume
+  famille: aromate
+  rayon: fruits-legumes
+  rendement: 0.9
+  placard: true
+
+asperge:
+  nom: Asperges vertes
+  categorie: legume
+  famille: legume-vert
+  rayon: fruits-legumes
+  saisons: [4, 5, 6]
+  rendement: 0.6
+  miseEnPlace: { consigne: "Casser la base et éplucher", minParKg: 20 }
+  substituts: [haricot-vert, courgette]
+echalote:
+  nom: Échalote
+  categorie: legume
+  famille: aromate
+  rayon: fruits-legumes
+  rendement: 0.85
+  placard: true
+  substituts: [oignon]
+
+# ---------- Fruits ----------
+melon:
+  nom: Melon
+  categorie: fruit
+  famille: fruit-cucurbitacee
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9]
+  rendement: 0.6
+  substituts: [peche, mangue]
+  miseEnPlace: { consigne: "Éplucher, épépiner et couper", minParKg: 8 }
+ananas:
+  nom: Ananas
+  categorie: fruit
+  famille: fruit-exotique
+  rayon: fruits-legumes
+  rendement: 0.55
+  substituts: [mangue]
+  miseEnPlace: { consigne: "Éplucher et couper", minParKg: 15 }
+orange:
+  nom: Orange
+  categorie: fruit
+  famille: agrume
+  rayon: fruits-legumes
+  saisons: [11, 12, 1, 2, 3, 4]
+  rendement: 0.7
+  substituts: [clementine]
+  miseEnPlace: { consigne: "Peler et détailler", minParKg: 12 }
+citron:
+  nom: Citron
+  categorie: fruit
+  famille: agrume
+  rayon: fruits-legumes
+  placard: true
+  miseEnPlace: false
+rhubarbe:
+  nom: Rhubarbe
+  categorie: fruit
+  famille: rhubarbe
+  rayon: fruits-legumes
+  saisons: [4, 5, 6]
+  rendement: 0.8
+  # Très acide et riche en acide oxalique : réservée aux plus grands, toujours cuite (à valider).
+  ageMinMois: 12
+  miseEnPlace: { consigne: "Effiler et couper en tronçons", minParKg: 12 }
+  substituts: [pomme]
+figue:
+  nom: Figue
+  categorie: fruit
+  famille: figue
+  rayon: fruits-legumes
+  saisons: [8, 9, 10]
+  rendement: 0.95
+  substituts: [prune, poire]
+pruneau:
+  nom: Pruneaux dénoyautés
+  categorie: fruit
+  famille: fruit-sec
+  rayon: epicerie
+  placard: true
+  substituts: [abricot-sec, datte]
+abricot-sec:
+  nom: Abricots secs non soufrés
+  categorie: fruit
+  famille: fruit-sec
+  rayon: epicerie
+  placard: true
+  substituts: [pruneau, datte]
+datte:
+  nom: Dattes dénoyautées
+  categorie: fruit
+  famille: fruit-sec
+  rayon: epicerie
+  placard: true
+  substituts: [pruneau, banane]
+pomme:
+  nom: Pomme
+  categorie: fruit
+  famille: fruit-pepins
+  rayon: fruits-legumes
+  rendement: 0.8
+  substituts: [poire]
+poire:
+  nom: Poire
+  categorie: fruit
+  famille: fruit-pepins
+  rayon: fruits-legumes
+  saisons: [8, 9, 10, 11, 12, 1, 2, 3]
+  rendement: 0.8
+  substituts: [pomme]
+banane:
+  nom: Banane
+  categorie: fruit
+  famille: fruit-exotique
+  rayon: fruits-legumes
+  rendement: 0.65
+  substituts: [pomme]
+  miseEnPlace: { consigne: "Éplucher", minParKg: 3 }
+mangue:
+  nom: Mangue
+  categorie: fruit
+  famille: fruit-exotique
+  rayon: fruits-legumes
+  rendement: 0.65
+  substituts: [peche, banane]
+  miseEnPlace: { consigne: "Éplucher et couper", minParKg: 15 }
+abricot:
+  nom: Abricot
+  categorie: fruit
+  famille: fruit-noyau
+  rayon: fruits-legumes
+  saisons: [6, 7, 8]
+  surgeleHorsSaison: true
+  rendement: 0.9
+  substituts: [peche, pomme]
+peche:
+  nom: Pêche
+  categorie: fruit
+  famille: fruit-noyau
+  rayon: fruits-legumes
+  saisons: [6, 7, 8, 9]
+  rendement: 0.85
+  substituts: [abricot, poire]
+prune:
+  nom: Prune
+  categorie: fruit
+  famille: fruit-noyau
+  rayon: fruits-legumes
+  saisons: [7, 8, 9]
+  rendement: 0.9
+  substituts: [poire, pomme]
+fraise:
+  nom: Fraise
+  categorie: fruit
+  famille: fruit-rouge
+  rayon: fruits-legumes
+  saisons: [5, 6, 7]
+  surgeleHorsSaison: true
+  rendement: 0.9
+  substituts: [fruits-rouges]
+  # Fruits rouges surgelés : toujours cuits (risque hépatite A / norovirus).
+  cuireSiSurgele: true
+  miseEnPlace: { consigne: "Laver et équeuter", minParKg: 15 }
+fruits-rouges:
+  nom: Fruits rouges surgelés
+  categorie: fruit
+  famille: fruit-rouge
+  rayon: surgeles
+  substituts: [pomme]
+  # Fruits rouges surgelés : toujours cuits (risque hépatite A / norovirus).
+  cuireSiSurgele: true
+clementine:
+  nom: Clémentine
+  categorie: fruit
+  famille: agrume
+  rayon: fruits-legumes
+  saisons: [11, 12, 1, 2]
+  rendement: 0.75
+  substituts: [pomme]
+  miseEnPlace: { consigne: "Peler et détailler", minParKg: 12 }
+kiwi:
+  nom: Kiwi
+  categorie: fruit
+  famille: fruit-exotique
+  rayon: fruits-legumes
+  saisons: [11, 12, 1, 2, 3, 4]
+  rendement: 0.85
+  substituts: [poire]
+
+# ---------- Féculents ----------
+pomme-de-terre:
+  nom: Pomme de terre
+  categorie: feculent
+  famille: tubercule
+  rayon: fruits-legumes
+  rendement: 0.85
+  substituts: [patate-douce]
+patate-douce:
+  nom: Patate douce
+  categorie: feculent
+  famille: tubercule
+  rayon: fruits-legumes
+  rendement: 0.85
+  substituts: [pomme-de-terre]
+riz:
+  nom: Riz rond
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  placard: true
+  substituts: [quinoa]
+petites-pates:
+  nom: Petites pâtes
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+  substituts: [riz]
+semoule:
+  nom: Semoule fine
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+  substituts: [polenta, quinoa]
+polenta:
+  nom: Polenta
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  placard: true
+  substituts: [semoule]
+quinoa:
+  nom: Quinoa
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  substituts: [riz]
+chataigne:
+  nom: Châtaignes cuites (sous vide)
+  categorie: feculent
+  famille: chataigne
+  rayon: epicerie
+  substituts: [patate-douce]
+pates:
+  nom: Pâtes (coquillettes, macaronis)
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+  substituts: [petites-pates, riz]
+boulgour:
+  nom: Boulgour
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+  substituts: [semoule, quinoa]
+maizena:
+  nom: Fécule de maïs
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  placard: true
+flocons-avoine:
+  nom: Flocons d'avoine
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+farine:
+  nom: Farine de blé
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  placard: true
+  substituts: [farine-riz]
+farine-riz:
+  nom: Farine de riz
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+pain:
+  nom: Pain de mie sans sucre ajouté
+  categorie: feculent
+  famille: cereale
+  rayon: epicerie
+  allergenes: [gluten]
+  ageMinMois: 8
+
+# ---------- Protéines ----------
+poulet:
+  nom: Blanc de poulet
+  categorie: proteine
+  famille: volaille
+  rayon: boucherie-poisson
+  viande: true
+  substituts: [dinde]
+dinde:
+  nom: Escalope de dinde
+  categorie: proteine
+  famille: volaille
+  rayon: boucherie-poisson
+  viande: true
+  substituts: [poulet]
+boeuf-hache:
+  nom: Bœuf haché 5 %
+  categorie: proteine
+  famille: boeuf
+  rayon: boucherie-poisson
+  viande: true
+  substituts: [dinde]
+porc:
+  nom: Filet mignon de porc
+  categorie: proteine
+  famille: porc
+  rayon: boucherie-poisson
+  viande: true
+  porc: true
+  substituts: [dinde, veau]
+veau:
+  nom: Escalope de veau
+  categorie: proteine
+  famille: veau
+  rayon: boucherie-poisson
+  viande: true
+  substituts: [dinde, poulet]
+agneau:
+  nom: Épaule d'agneau désossée
+  categorie: proteine
+  famille: agneau
+  rayon: boucherie-poisson
+  viande: true
+  substituts: [boeuf-hache, veau]
+jambon:
+  nom: Jambon blanc découenné
+  categorie: proteine
+  famille: porc
+  rayon: boucherie-poisson
+  viande: true
+  porc: true
+  # Riche en sel : réservé aux plus grands.
+  ageMinMois: 12
+  substituts: [dinde, poulet]
+  miseEnPlace: { consigne: "Couper en dés", minParKg: 6 }
+saumon:
+  nom: Pavé de saumon
+  categorie: proteine
+  famille: poisson-gras
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [cabillaud]
+cabillaud:
+  nom: Filet de cabillaud
+  categorie: proteine
+  famille: poisson-blanc
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [colin]
+colin:
+  nom: Filet de colin
+  categorie: proteine
+  famille: poisson-blanc
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [cabillaud]
+lieu-noir:
+  nom: Filet de lieu noir
+  categorie: proteine
+  famille: poisson-blanc
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [colin, cabillaud]
+merlu:
+  nom: Filet de merlu
+  categorie: proteine
+  famille: poisson-blanc
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [colin, cabillaud]
+truite:
+  nom: Filet de truite
+  categorie: proteine
+  famille: poisson-gras
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [saumon]
+maquereau:
+  nom: Filet de maquereau frais
+  categorie: proteine
+  famille: poisson-gras
+  rayon: boucherie-poisson
+  allergenes: [poissons]
+  viande: true
+  substituts: [sardine, saumon]
+sardine:
+  nom: Sardines à l'huile (boîte)
+  categorie: proteine
+  famille: poisson-gras
+  rayon: epicerie
+  allergenes: [poissons]
+  viande: true
+  # Plus salées que le poisson frais.
+  ageMinMois: 12
+  substituts: [maquereau, saumon]
+oeuf:
+  nom: Œuf
+  categorie: proteine
+  famille: oeuf
+  rayon: cremerie
+  allergenes: [oeufs]
+  unite: piece
+  gParPiece: 50
+lentilles-corail:
+  nom: Lentilles corail
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  placard: true
+  substituts: [pois-chiches]
+pois-chiches:
+  nom: Pois chiches (bocal)
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  substituts: [lentilles-corail]
+lentilles-vertes:
+  nom: Lentilles vertes
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  placard: true
+  substituts: [lentilles-corail]
+haricots-blancs:
+  nom: Haricots blancs (bocal)
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  substituts: [pois-chiches]
+pois-casses:
+  nom: Pois cassés
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  placard: true
+  substituts: [lentilles-corail]
+flageolets:
+  nom: Flageolets (bocal)
+  categorie: proteine
+  famille: legumineuse
+  rayon: epicerie
+  substituts: [haricots-blancs]
+tofu:
+  nom: Tofu ferme
+  categorie: proteine
+  famille: soja
+  rayon: cremerie
+  allergenes: [soja]
+  substituts: [oeuf]
+  # Guide SPF : soja et produits à base de soja déconseillés avant 3 ans (isoflavones).
+  ageMinMois: 36
+
+# ---------- Laitages ----------
+lait:
+  nom: Lait (ou lait infantile pour les moins de 1 an)
+  categorie: laitage
+  famille: laitage
+  rayon: cremerie
+  allergenes: [lait]
+  unite: ml
+  substituts: [boisson-avoine]
+boisson-avoine:
+  nom: Boisson à l'avoine
+  categorie: laitage
+  famille: boisson-vegetale
+  rayon: epicerie
+  allergenes: [gluten]
+  unite: ml
+  ageMinMois: 12
+yaourt:
+  nom: Yaourt nature au lait entier
+  categorie: laitage
+  famille: laitage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+  substituts: [fromage-blanc]
+fromage-blanc:
+  nom: Fromage blanc entier
+  categorie: laitage
+  famille: laitage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+  substituts: [yaourt]
+emmental:
+  nom: Emmental râpé (lait pasteurisé)
+  categorie: laitage
+  famille: fromage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+
+mozzarella:
+  nom: Mozzarella (lait pasteurisé)
+  categorie: laitage
+  famille: fromage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+  substituts: [emmental]
+ricotta:
+  nom: Ricotta
+  categorie: laitage
+  famille: fromage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+  substituts: [fromage-blanc]
+chevre-frais:
+  nom: Chèvre frais (lait pasteurisé)
+  categorie: laitage
+  famille: fromage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 8
+  substituts: [ricotta, fromage-blanc]
+comte:
+  nom: Comté râpé
+  categorie: laitage
+  famille: fromage
+  rayon: cremerie
+  allergenes: [lait]
+  # Pâte pressée cuite : seul type de fromage au lait cru admis pour les jeunes enfants.
+  ageMinMois: 6
+  substituts: [emmental]
+creme-fraiche:
+  nom: Crème fraîche
+  categorie: laitage
+  famille: laitage
+  rayon: cremerie
+  allergenes: [lait]
+  ageMinMois: 6
+  substituts: [fromage-blanc]
+
+# ---------- Matières grasses ----------
+huile-colza:
+  nom: Huile de colza
+  categorie: matiere-grasse
+  famille: huile
+  rayon: epicerie
+  unite: ml
+  placard: true
+  substituts: [huile-olive]
+huile-olive:
+  nom: Huile d'olive
+  categorie: matiere-grasse
+  famille: huile
+  rayon: epicerie
+  unite: ml
+  placard: true
+  substituts: [huile-colza]
+beurre:
+  nom: Beurre doux
+  categorie: matiere-grasse
+  famille: beurre
+  rayon: cremerie
+  allergenes: [lait]
+  placard: true
+  substituts: [huile-colza]
+
+# ---------- Divers ----------
+poudre-amande:
+  nom: Poudre d'amande
+  categorie: autre
+  famille: fruit-a-coque
+  rayon: epicerie
+  allergenes: [fruits-a-coque]
+  ageMinMois: 6
+  substituts: [flocons-avoine]
+levure-chimique:
+  nom: Levure chimique
+  categorie: autre
+  famille: epicerie
+  rayon: epicerie
+  placard: true
+cannelle:
+  nom: Cannelle
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  placard: true
+vanille:
+  nom: Extrait de vanille (sans sucre)
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  unite: ml
+  placard: true
+cumin:
+  nom: Cumin
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  placard: true
+  ageMinMois: 8
+persil:
+  nom: Persil
+  categorie: autre
+  famille: herbe
+  rayon: fruits-legumes
+  substituts: [basilic]
+basilic:
+  nom: Basilic
+  categorie: autre
+  famille: herbe
+  rayon: fruits-legumes
+  substituts: [persil]
+puree-cacahuete:
+  nom: Beurre de cacahuète 100 % (sans sel ni sucre)
+  categorie: autre
+  famille: arachide
+  rayon: epicerie
+  allergenes: [arachides]
+puree-sesame:
+  nom: Purée de sésame (tahin)
+  categorie: autre
+  famille: sesame
+  rayon: epicerie
+  allergenes: [sesame]
+lait-coco:
+  nom: Lait de coco
+  categorie: autre
+  famille: coco
+  rayon: epicerie
+  unite: ml
+  placard: true
+  ageMinMois: 6
+  substituts: [creme-fraiche]
+thym:
+  nom: Thym
+  categorie: autre
+  famille: herbe
+  rayon: epicerie
+  placard: true
+  ageMinMois: 6
+laurier:
+  nom: Laurier
+  categorie: autre
+  famille: herbe
+  rayon: epicerie
+  placard: true
+  ageMinMois: 6
+muscade:
+  nom: Noix de muscade râpée
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  placard: true
+  ageMinMois: 8
+cacao:
+  nom: Cacao en poudre non sucré
+  categorie: autre
+  famille: cacao
+  rayon: epicerie
+  placard: true
+  # Guide SPF : introduire le chocolat à l'âge le plus tardif possible.
+  ageMinMois: 36
+curcuma:
+  nom: Curcuma
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  placard: true
+  ageMinMois: 6
+paprika:
+  nom: Paprika doux
+  categorie: autre
+  famille: epice
+  rayon: epicerie
+  placard: true
+  ageMinMois: 8
+herbes-provence:
+  nom: Herbes de Provence
+  categorie: autre
+  famille: herbe
+  rayon: epicerie
+  placard: true
+  ageMinMois: 6
+ciboulette:
+  nom: Ciboulette
+  categorie: autre
+  famille: herbe
+  rayon: fruits-legumes
+  substituts: [persil]
+menthe:
+  nom: Menthe
+  categorie: autre
+  famille: herbe
+  rayon: fruits-legumes
+  substituts: [basilic]
+miel:
+  nom: Miel
+  categorie: autre
+  famille: sucre
+  rayon: epicerie
+  # Risque de botulisme infantile : jamais avant 1 an.
+  ageMinMois: 12

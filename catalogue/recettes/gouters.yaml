@@ -1,0 +1,988 @@
+# Goûters. Aucun sucre ajouté : la douceur vient de la banane, de la pomme, des fruits secs mixés ou de la vanille.
+# Fruits à coque, arachide et sésame : uniquement en poudre ou en purée, jamais en morceaux.
+
+# ---------- Muffins et cakes ----------
+- id: muffins-pomme-cannelle
+  nom: Muffins pomme et cannelle
+  type: gouter
+  ingredients:
+    - { id: pomme, g: 40 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: datte, g: 6, secondaire: true }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C : la lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 13, consigne: "13 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Râper finement les pommes. Mixer les dattes avec le lait (ou les écraser après 10 min de trempage).
+    - Mélanger farine et levure, puis ajouter l'œuf, le lait aux dattes, l'huile, la cannelle et la pomme râpée.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: muffins-fruits-rouges-yaourt
+  nom: Muffins au yaourt et aux fruits rouges
+  type: gouter
+  ingredients:
+    - { id: farine, g: 18 }
+    - { id: yaourt, g: 25 }
+    - { id: banane, g: 25 }
+    - { id: fruits-rouges, g: 20 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Écraser la banane bien mûre, ajouter le yaourt, l'œuf et l'huile.
+    - Incorporer la farine et la levure, puis les fruits rouges encore surgelés, grossièrement écrasés (aucune myrtille entière).
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: muffins-poire-amande
+  nom: Muffins poire et amande
+  type: gouter
+  ingredients:
+    - { id: poire, g: 40 }
+    - { id: farine, g: 15 }
+    - { id: poudre-amande, g: 8, secondaire: true }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 10 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 13, consigne: "13 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les poires bien mûres, en écraser la moitié et couper le reste en tout petits dés.
+    - Mélanger farine, poudre d'amande et levure, puis ajouter l'œuf, le lait, l'huile, la vanille et les poires.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: muffins-potiron-pomme
+  nom: Muffins potiron et pomme
+  type: gouter
+  ingredients:
+    - { id: potiron, g: 30 }
+    - { id: pomme, g: 20, secondaire: true }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 10 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 18
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher le potiron et la pomme, les râper très finement.
+    - Mélanger farine, levure et cannelle, puis ajouter l'œuf, le lait, l'huile et les râpés.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris et le potiron fondant.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: cake-prune-amande
+  nom: Cake moelleux prune et amande
+  type: gouter
+  ingredients:
+    - { id: prune, g: 40 }
+    - { id: farine, g: 16 }
+    - { id: poudre-amande, g: 8, secondaire: true }
+    - { id: oeuf, g: 10 }
+    - { id: yaourt, g: 15 }
+    - { id: banane, g: 15 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "35 min à 170 °C en moule à cake, ou 20 min à 180 °C en moules à muffins." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "25 min à 160 °C en moule à cake, ou 13 min en moules à muffins." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Laver, dénoyauter et couper les prunes en petits dés (les peler pour les moins d'un an).
+    - Écraser la banane, ajouter le yaourt, l'œuf et l'huile, puis la farine, la poudre d'amande et la levure.
+    - Incorporer les prunes, verser dans le moule et cuire jusqu'à ce que la lame d'un couteau ressorte sèche.
+    - Laisser refroidir, couper en tranches puis en bâtonnets avant de congeler.
+
+- id: muffins-tomate-mozzarella
+  nom: Muffins tomate, mozzarella et basilic
+  type: gouter
+  ingredients:
+    - { id: farine, g: 18 }
+    - { id: tomate, g: 30 }
+    - { id: mozzarella, g: 12 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: huile-olive, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: basilic, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 13, consigne: "13 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Peler et épépiner les tomates, les couper en tout petits dés et les égoutter. Couper la mozzarella en petits dés.
+    - Mélanger farine et levure, puis ajouter l'œuf, le lait, l'huile, la tomate, la mozzarella et le basilic ciselé.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: mini-cakes-epinards-ricotta
+  nom: Mini-cakes épinards et ricotta
+  type: gouter
+  ingredients:
+    - { id: epinards, g: 35 }
+    - { id: ricotta, g: 20 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 10 }
+    - { id: huile-olive, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: emmental, g: 4, secondaire: true }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Décongeler les épinards et les presser pour retirer l'eau.
+    - Mélanger la ricotta, l'œuf, le lait et l'huile, puis la farine, la levure, les épinards et l'emmental.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: mini-cakes-courgette-chevre
+  nom: Mini-cakes courgette et chèvre frais
+  type: gouter
+  ingredients:
+    - { id: courgette, g: 40 }
+    - { id: chevre-frais, g: 12 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 10 }
+    - { id: huile-olive, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: menthe, g: 0.3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Râper finement la courgette (décongelée et égouttée hors saison) et la presser dans un torchon.
+    - Mélanger le chèvre écrasé, l'œuf, le lait et l'huile, puis la farine, la levure, la courgette et la menthe ciselée.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+# ---------- Mug cakes (micro-ondes, dans un bol) ----------
+- id: mug-cake-banane-cacao
+  nom: Mug cake banane et cacao
+  type: gouter
+  ingredients:
+    - { id: banane, g: 40 }
+    - { id: oeuf, g: 12 }
+    - { id: farine, g: 10 }
+    - { id: poudre-amande, g: 6, secondaire: true }
+    - { id: lait, g: 10 }
+    - { id: cacao, g: 2 }
+    - { id: levure-chimique, g: 0.3 }
+  preparationMin: 8
+  finitionMin: 2
+  cuissons:
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Un bol par portion, 1 min 30 à 800 W, deux bols à la fois. Prolonger de 20 s si le centre n'est pas pris." }
+  ages:
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Écraser la banane bien mûre, ajouter l'œuf battu, le lait, la farine, la poudre d'amande, le cacao et la levure.
+    - Répartir dans des bols allant au micro-ondes, remplis à moitié.
+    - Cuire jusqu'à ce que le gâteau soit gonflé et bien pris au centre (aucune partie baveuse).
+    - Démouler, laisser refroidir et couper en morceaux avant de conserver.
+
+- id: mug-cake-poire-avoine
+  nom: Mug cake poire et avoine
+  type: gouter
+  ingredients:
+    - { id: poire, g: 35 }
+    - { id: flocons-avoine, g: 12 }
+    - { id: oeuf, g: 12 }
+    - { id: lait, g: 10 }
+    - { id: levure-chimique, g: 0.3 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 8
+  finitionMin: 2
+  cuissons:
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Un bol par portion, 1 min 30 à 800 W, deux bols à la fois. Prolonger de 20 s si le centre n'est pas pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mixer les flocons d'avoine en poudre. Écraser la poire bien mûre.
+    - Mélanger avec l'œuf battu, le lait, la vanille et la levure.
+    - Répartir dans des bols allant au micro-ondes, remplis à moitié, et cuire jusqu'à ce que le centre soit bien pris.
+    - Démouler, laisser refroidir et couper en morceaux avant de conserver.
+
+# ---------- Biscuits moelleux et barres (sur la plaque) ----------
+- id: biscuits-cacahuete-banane
+  nom: Biscuits moelleux banane et cacahuète
+  type: gouter
+  ingredients:
+    - { id: banane, g: 40 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: puree-cacahuete, g: 5 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 10
+  finitionMin: 2
+  cuissons:
+    - { methode: four, cuissonMin: 15, consigne: "15 min à 180 °C sur la plaque recouverte de papier cuisson." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 170 °C sur papier cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Flocons mixés, biscuits fins en forme de bâtonnets." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Écraser les bananes bien mûres avec la purée de cacahuète jusqu'à un mélange homogène.
+    - Ajouter les flocons d'avoine (mixés pour les moins d'un an) et la cannelle.
+    - Former de petits biscuits plats ou des bâtonnets sur la plaque.
+    - Cuire jusqu'à ce qu'ils soient dorés, laisser refroidir avant de congeler.
+
+- id: biscuits-orange-sesame
+  nom: Biscuits moelleux orange et sésame
+  type: gouter
+  ingredients:
+    - { id: farine, g: 20 }
+    - { id: banane, g: 25 }
+    - { id: orange, g: 15 }
+    - { id: puree-sesame, g: 5 }
+    - { id: huile-colza, g: 2 }
+    - { id: levure-chimique, g: 0.3 }
+  preparationMin: 12
+  finitionMin: 2
+  cuissons:
+    - { methode: four, cuissonMin: 14, consigne: "14 min à 180 °C sur la plaque recouverte de papier cuisson." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 170 °C sur papier cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Biscuits fins en forme de bâtonnets." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Laver l'orange, prélever un peu de zeste fin et presser le jus.
+    - Écraser la banane avec la purée de sésame, ajouter le jus, le zeste et l'huile, puis la farine et la levure.
+    - Former de petits biscuits plats ou des bâtonnets sur la plaque.
+    - Cuire jusqu'à ce qu'ils soient légèrement dorés, laisser refroidir avant de congeler.
+
+- id: barres-avoine-abricot-sec
+  nom: Barres moelleuses avoine et abricot sec
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 22 }
+    - { id: banane, g: 30 }
+    - { id: abricot-sec, g: 12 }
+    - { id: huile-colza, g: 3 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C, pâte étalée sur 1 cm sur la plaque recouverte de papier cuisson." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 170 °C, pâte étalée sur papier cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Flocons mixés, barres coupées en bâtonnets." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Faire tremper les abricots secs 10 min dans de l'eau chaude puis les mixer finement (aucun morceau).
+    - Écraser la banane, mélanger avec la purée d'abricot, l'huile, la cannelle et les flocons (mixés pour les moins d'un an).
+    - Étaler sur 1 cm d'épaisseur et cuire.
+    - Découper en barres encore tièdes et laisser refroidir avant de congeler.
+
+- id: barres-poire-datte
+  nom: Barres moelleuses poire et datte
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 20 }
+    - { id: poire, g: 35 }
+    - { id: datte, g: 10 }
+    - { id: poudre-amande, g: 5, secondaire: true }
+    - { id: huile-colza, g: 2 }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C, pâte étalée sur 1 cm sur la plaque recouverte de papier cuisson." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C, pâte étalée sur papier cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Flocons mixés, barres coupées en bâtonnets." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Faire tremper les dattes 10 min dans de l'eau chaude puis les mixer finement (aucun morceau).
+    - Râper finement les poires, mélanger avec la purée de dattes, l'huile, la poudre d'amande et les flocons (mixés pour les moins d'un an).
+    - Étaler sur 1 cm d'épaisseur et cuire.
+    - Découper en barres encore tièdes et laisser refroidir avant de congeler.
+
+# ---------- Pancakes, crêpes épaisses, galettes, pain perdu ----------
+- id: pancakes-banane-avoine
+  nom: Pancakes banane et avoine
+  type: gouter
+  ingredients:
+    - { id: banane, g: 40 }
+    - { id: flocons-avoine, g: 15 }
+    - { id: oeuf, g: 12 }
+    - { id: lait, g: 15 }
+    - { id: levure-chimique, g: 0.3 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "Petits pancakes 2 min par face à feu moyen, jusqu'à ce qu'ils soient pris à cœur." }
+    - { methode: four, cuissonMin: 12, consigne: "Pâte étalée sur 1 cm sur la plaque recouverte de papier cuisson, 12 min à 200 °C, puis découpée en carrés." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mixer les flocons d'avoine en poudre.
+    - Écraser les bananes bien mûres, ajouter l'œuf, le lait, les flocons et la levure.
+    - Cuire de petites louches dans une poêle légèrement huilée, ou sur la plaque au four.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: pancakes-ricotta-peche
+  nom: Pancakes ricotta et pêche
+  type: gouter
+  ingredients:
+    - { id: ricotta, g: 20 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: peche, g: 35 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "Petits pancakes 2 min par face à feu moyen, jusqu'à ce qu'ils soient pris à cœur." }
+    - { methode: four, cuissonMin: 12, consigne: "Pâte étalée sur 1 cm sur la plaque recouverte de papier cuisson, 12 min à 200 °C, puis découpée en carrés." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Peler les pêches bien mûres et les couper en tout petits dés.
+    - Mélanger la ricotta, l'œuf, le lait et la vanille, puis la farine, la levure et les pêches.
+    - Cuire de petites louches dans une poêle légèrement huilée, ou sur la plaque au four.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: crepes-epaisses-banane-orange
+  nom: Crêpes épaisses banane et orange
+  type: gouter
+  ingredients:
+    - { id: farine, g: 18 }
+    - { id: lait, g: 35 }
+    - { id: oeuf, g: 10 }
+    - { id: banane, g: 25 }
+    - { id: orange, g: 15 }
+    - { id: huile-colza, g: 2 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Crêpes épaisses de 15 cm, 2 min par face à feu moyen." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver l'orange, prélever un peu de zeste fin et presser le jus.
+    - Mixer la banane avec le lait, le jus et le zeste, puis ajouter l'œuf, la farine et l'huile. Laisser reposer 10 min.
+    - Cuire des crêpes épaisses dans une poêle légèrement huilée, jusqu'à ce qu'elles soient bien prises.
+    - Laisser refroidir à plat, rouler et couper en tronçons ou en lanières avant de congeler.
+
+- id: galettes-courgette-ricotta
+  nom: Galettes courgette et ricotta
+  type: gouter
+  ingredients:
+    - { id: courgette, g: 45 }
+    - { id: ricotta, g: 15 }
+    - { id: farine, g: 12 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-olive, g: 2 }
+    - { id: basilic, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 15, consigne: "3 min par face à feu moyen." }
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 200 °C sur la plaque, en retournant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 180 °C en retournant à mi-cuisson." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Râper finement la courgette (décongelée hors saison) et la presser dans un torchon.
+    - Mélanger avec la ricotta, l'œuf, la farine et le basilic ciselé.
+    - Former de petites galettes plates.
+    - Cuire jusqu'à ce qu'elles soient dorées et bien prises à cœur.
+
+- id: galettes-panais-pomme-de-terre
+  nom: Galettes panais et pomme de terre
+  type: gouter
+  ingredients:
+    - { id: panais, g: 30 }
+    - { id: pomme-de-terre, g: 35 }
+    - { id: oeuf, g: 10 }
+    - { id: farine, g: 8 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: huile-colza, g: 2 }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "4 min par face à couvert, à feu moyen-doux, jusqu'à ce que l'intérieur soit tendre." }
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 200 °C sur la plaque, en retournant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 16, consigne: "16 min à 180 °C en retournant à mi-cuisson." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et râper finement le panais et la pomme de terre, les presser dans un torchon.
+    - Mélanger avec l'œuf, la farine et l'emmental.
+    - Former de petites galettes fines.
+    - Cuire jusqu'à ce qu'elles soient dorées et que les légumes s'écrasent facilement.
+
+- id: pain-perdu-banane
+  nom: Pain perdu à la banane
+  type: gouter
+  ingredients:
+    - { id: pain, g: 25 }
+    - { id: lait, g: 30 }
+    - { id: oeuf, g: 12 }
+    - { id: banane, g: 30 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+    - { id: beurre, g: 2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 15, consigne: "3 min par face à feu moyen, jusqu'à ce que l'œuf soit bien pris." }
+    - { methode: four, cuissonMin: 15, consigne: "15 min à 190 °C sur la plaque recouverte de papier cuisson, en retournant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 180 °C en retournant à mi-cuisson." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mixer ou écraser finement la banane avec le lait, l'œuf et la cannelle.
+    - Couper le pain de mie en mouillettes et les tremper dans le mélange.
+    - Cuire dans une poêle légèrement beurrée, ou au four, jusqu'à ce que le centre ne soit plus baveux.
+    - Laisser refroidir sur une grille avant de congeler.
+
+# ---------- Porridges et crèmes de céréales ----------
+- id: porridge-pomme-cannelle
+  nom: Porridge pomme et cannelle
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 12 }
+    - { id: lait, g: 70 }
+    - { id: pomme, g: 40 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 6
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à feu doux en remuant." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à 800 W en remuant toutes les 2 min." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Mixer finement." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la pomme et la râper finement.
+    - Cuire les flocons dans le lait avec la pomme et la cannelle jusqu'à ce que le porridge soit crémeux et la pomme fondante.
+    - Mixer ou écraser selon l'âge, répartir dans les pots et laisser refroidir.
+
+- id: porridge-banane-cacahuete
+  nom: Porridge banane et cacahuète
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 12 }
+    - { id: lait, g: 70 }
+    - { id: banane, g: 35 }
+    - { id: puree-cacahuete, g: 3 }
+  preparationMin: 5
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 8, consigne: "8 min à feu doux en remuant." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à 800 W en remuant toutes les 2 min." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Mixer finement." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Cuire les flocons dans le lait jusqu'à ce que le porridge soit crémeux.
+    - Hors du feu, ajouter la banane écrasée et la purée de cacahuète, mélanger jusqu'à ce qu'elle soit complètement délayée.
+    - Mixer ou écraser selon l'âge, répartir dans les pots et laisser refroidir.
+    - "En cas d'eczéma sévère ou d'allergie connue dans la famille, demander l'avis du médecin avant la première introduction de l'arachide."
+
+- id: porridge-poire-vanille
+  nom: Porridge poire et vanille
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 12 }
+    - { id: lait, g: 70 }
+    - { id: poire, g: 40 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 6
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à feu doux en remuant." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à 800 W en remuant toutes les 2 min." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Mixer finement." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la poire et la couper en petits dés.
+    - Cuire les flocons dans le lait avec la poire et la vanille jusqu'à ce que le porridge soit crémeux et la poire fondante.
+    - Mixer ou écraser selon l'âge, répartir dans les pots et laisser refroidir.
+
+- id: porridge-potiron-datte
+  nom: Porridge potiron et datte
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 12 }
+    - { id: lait, g: 70 }
+    - { id: potiron, g: 30 }
+    - { id: datte, g: 6 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Potiron et dattes 8 min dans le lait frémissant, puis flocons 7 min à feu doux en remuant." }
+    - { methode: micro-ondes, cuissonMin: 9, consigne: "Potiron et dattes 4 min à couvert dans le lait, puis flocons 5 min en remuant." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Mixer finement." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher le potiron et le couper en tout petits dés. Couper les dattes en morceaux.
+    - Cuire le potiron et les dattes dans le lait jusqu'à ce qu'ils soient tendres, puis ajouter les flocons et la cannelle.
+    - Mixer pour bien fondre les dattes (aucun morceau), ou écraser finement pour les grands. Répartir dans les pots.
+
+- id: creme-riz-pruneau
+  nom: Crème de riz au pruneau
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: farine-riz, g: 10 }
+    - { id: lait, g: 90 }
+    - { id: pruneau, g: 12 }
+  preparationMin: 5
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 8, consigne: "Pruneaux 3 min dans le lait, puis farine de riz délayée, 5 min à feu doux en remuant." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à 800 W en remuant chaque minute." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Délayer la farine de riz dans un peu de lait froid. Couper les pruneaux en petits morceaux.
+    - Chauffer le reste du lait avec les pruneaux, ajouter la farine délayée et cuire jusqu'à épaississement.
+    - Mixer (aucun morceau de pruneau), répartir dans les pots et laisser refroidir.
+
+- id: creme-polenta-abricot
+  nom: Crème de polenta à l'abricot
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: polenta, g: 12 }
+    - { id: lait, g: 80 }
+    - { id: abricot, g: 35 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 6
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Polenta 5 min dans le lait frémissant en remuant ; abricots compotés à part 5 min." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Lait et polenta 4 min en remuant chaque minute, abricots 3 min à couvert." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Laver, dénoyauter et couper les abricots (surgelés hors saison).
+    - Cuire la polenta fine dans le lait vanillé jusqu'à épaississement. Compoter les abricots.
+    - Mixer ou écraser les abricots, répartir la crème dans les pots et napper d'abricot.
+
+# ---------- Smoothies (mixeur indispensable) ----------
+- id: smoothie-fraise-banane-yaourt
+  nom: Smoothie fraise, banane et yaourt
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: fraise, g: 40 }
+    - { id: banane, g: 30 }
+    - { id: yaourt, g: 50 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 4, consigne: "Fraises (fraîches ou surgelées) 3-4 min à frémissement, puis refroidir." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Fraises 3 min à couvert à 800 W, puis refroidir." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Laver et équeuter les fraises, puis les compoter brièvement et les laisser refroidir (précaution sanitaire, indispensable avec des fraises surgelées).
+    - Mixer très finement les fraises, la banane et le yaourt.
+    - Répartir dans des pots fermés et garder au frais.
+
+- id: smoothie-avocat-banane
+  nom: Smoothie avocat et banane
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: avocat, g: 30 }
+    - { id: banane, g: 40 }
+    - { id: lait, g: 50 }
+    - { id: citron, g: 1, secondaire: true }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m6-8: { texture: lisse, note: "Avec du lait infantile." }
+    m8-12: { texture: lisse, note: "Avec du lait infantile." }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Couper l'avocat bien mûr en deux, retirer le noyau et prélever la chair.
+    - Mixer très finement avec la banane, le lait et quelques gouttes de citron.
+    - Répartir dans des pots bien fermés pour limiter le noircissement.
+
+- id: smoothie-melon-peche
+  nom: Smoothie melon et pêche
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: melon, g: 60 }
+    - { id: peche, g: 50 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 3 }
+  etapes:
+    - Éplucher et épépiner le melon, peler et dénoyauter les pêches bien mûres.
+    - Mixer très finement.
+    - Répartir dans les pots et congeler aussitôt les portions qui ne seront pas bues le lendemain.
+
+- id: smoothie-kiwi-pomme-yaourt
+  nom: Smoothie kiwi, pomme et yaourt
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: kiwi, g: 35 }
+    - { id: pomme, g: 40 }
+    - { id: yaourt, g: 45 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Éplucher les kiwis bien mûrs et la pomme, couper la pomme en petits morceaux.
+    - Mixer très finement avec le yaourt, jusqu'à ce qu'il ne reste aucun morceau de pomme.
+    - Répartir dans des pots fermés et garder au frais.
+
+- id: smoothie-clementine-mangue-yaourt
+  nom: Smoothie clémentine, mangue et yaourt
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: clementine, g: 35 }
+    - { id: mangue, g: 40 }
+    - { id: yaourt, g: 50 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Peler les clémentines, retirer les pépins. Éplucher la mangue et couper la chair.
+    - Mixer très finement avec le yaourt.
+    - Répartir dans des pots fermés et garder au frais.
+
+# ---------- Tartines (pain de mie dès 8 mois) ----------
+- id: tartines-cacahuete-banane
+  nom: Tartines cacahuète et banane
+  type: gouter
+  ingredients:
+    - { id: pain, g: 25 }
+    - { id: banane, g: 35 }
+    - { id: puree-cacahuete, g: 4 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Bâtonnets de pain de mie sans croûte, couche très fine." }
+    m12-24: { note: "Couche fine." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Écraser la banane avec la purée de cacahuète jusqu'à une crème lisse, sans paquet collant.
+    - Étaler en couche fine sur le pain de mie, retirer la croûte pour les plus petits.
+    - Couper en bâtonnets et garder au frais dans une boîte fermée jusqu'au goûter.
+
+- id: tartines-sesame-prune
+  nom: Tartines sésame et prune écrasée
+  type: gouter
+  ingredients:
+    - { id: pain, g: 25 }
+    - { id: prune, g: 40 }
+    - { id: puree-sesame, g: 4 }
+  preparationMin: 10
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Bâtonnets de pain de mie sans croûte, couche très fine." }
+    m12-24: { note: "Couche fine." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Peler et dénoyauter les prunes bien mûres, les écraser finement à la fourchette.
+    - Étaler la purée de sésame en couche très fine sur le pain de mie, puis la prune écrasée.
+    - Couper en bâtonnets et garder au frais dans une boîte fermée jusqu'au goûter.
+
+- id: tartines-ricotta-fraise
+  nom: Tartines ricotta et fraise
+  type: gouter
+  ingredients:
+    - { id: pain, g: 25 }
+    - { id: ricotta, g: 25 }
+    - { id: fraise, g: 35 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 4, consigne: "Fraises (fraîches ou surgelées) 3-4 min à frémissement, puis refroidir." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Fraises 3 min à couvert à 800 W, puis refroidir." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Bâtonnets de pain de mie sans croûte." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Laver et équeuter les fraises, les compoter brièvement puis les écraser et les laisser refroidir (précaution sanitaire, indispensable avec des fraises surgelées).
+    - Étaler la ricotta sur le pain de mie, puis les fraises écrasées.
+    - Couper en bâtonnets et garder au frais dans une boîte fermée jusqu'au goûter.
+
+- id: tartines-chevre-concombre
+  nom: Tartines chèvre frais et concombre
+  type: gouter
+  ingredients:
+    - { id: pain, g: 25 }
+    - { id: chevre-frais, g: 20 }
+    - { id: concombre, g: 30 }
+    - { id: ciboulette, g: 0.5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m12-24: { note: "Concombre pelé, râpé très finement et pressé. Bâtonnets de pain de mie sans croûte." }
+    m24-36: { note: "Concombre râpé finement." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Peler le concombre, le râper très finement et le presser pour retirer l'eau.
+    - Mélanger avec le chèvre frais écrasé et la ciboulette ciselée.
+    - Étaler sur le pain de mie, couper en bâtonnets et garder au frais dans une boîte fermée jusqu'au goûter.
+
+# ---------- Goûters salés à tartiner ----------
+- id: houmous-mouillettes
+  nom: Houmous et mouillettes de pain
+  type: gouter
+  ingredients:
+    - { id: pois-chiches, g: 35 }
+    - { id: puree-sesame, g: 4 }
+    - { id: huile-olive, g: 3 }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: cumin, g: 0.1, secondaire: true }
+    - { id: pain, g: 25 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m12-24: { note: "Houmous très lisse, étalé en couche fine sur des bâtonnets de pain de mie." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Égoutter et rincer soigneusement les pois chiches.
+    - Mixer très finement avec la purée de sésame, l'huile, le jus de citron, le cumin et un peu d'eau, jusqu'à une crème lisse.
+    - Répartir le houmous dans des pots. Le pain de mie se garde à part et se coupe en mouillettes au moment du goûter.
+
+- id: caviar-aubergine-mouillettes
+  nom: Caviar d'aubergine et mouillettes de pain
+  type: gouter
+  ingredients:
+    - { id: aubergine, g: 50 }
+    - { id: puree-sesame, g: 4 }
+    - { id: huile-olive, g: 3 }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: ail, g: 0.5, secondaire: true }
+    - { id: pain, g: 25 }
+  preparationMin: 6
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Aubergines coupées en deux, 35 min à 200 °C, côté chair vers le haut." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Aubergines coupées en deux, 10 min à couvert à 800 W." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Aubergines coupées en deux, 25 min à 180 °C." }
+  ages:
+    m12-24: { note: "Caviar mixé, étalé en couche fine sur des bâtonnets de pain de mie." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire les aubergines avec la gousse d'ail jusqu'à ce que la chair soit très fondante.
+    - Prélever la chair à la cuillère et la mixer avec l'ail, la purée de sésame, l'huile et le jus de citron.
+    - Répartir dans des pots. Le pain de mie se garde à part et se coupe en mouillettes au moment du goûter.
+
+# ---------- Bouchées crues (à partir de 2 ans) ----------
+- id: bouchees-dattes-avoine
+  nom: Bouchées moelleuses dattes et avoine
+  type: gouter
+  ingredients:
+    - { id: datte, g: 25 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: banane, g: 15 }
+    - { id: puree-cacahuete, g: 5, secondaire: true }
+    - { id: cacao, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m24-36: { note: "Petits palets aplatis et moelleux, à manger assis et sous surveillance." }
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Faire tremper les dattes 10 min dans de l'eau chaude, puis les égoutter.
+    - Mixer finement les flocons d'avoine, ajouter les dattes, la banane, la purée de cacahuète et le cacao, et mixer jusqu'à une pâte homogène sans morceau.
+    - Former de petits palets aplatis (pas de boules), à garder au frais dans une boîte fermée.

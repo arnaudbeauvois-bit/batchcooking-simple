@@ -1,0 +1,1009 @@
+# Déjeuners au poisson, à l'œuf et végétariens.
+# Quantités en grammes par portion de référence (12-24 mois).
+# Poisson + œuf : 26 g maximum cumulés par portion de référence (œuf de liaison compris).
+# Poisson : toujours vérifier les arêtes, cuisson à cœur (chair opaque qui s'effeuille).
+# Œuf : toujours bien pris, jamais coulant.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# =====================================================================
+# POISSON — plats mixables (6 mois et plus)
+# =====================================================================
+
+- id: cabillaud-poireau-pdt
+  nom: Fondue de poireau, cabillaud et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: cabillaud, g: 20 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Poireau et pomme de terre 20 min à couvert dans un fond d'eau, cabillaud posé dessus les 8 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Légumes 22 min à la vapeur, cabillaud ajouté les 10 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes 10 min à couvert à 800 W avec 3 c. à s. d'eau, puis cabillaud posé dessus 4 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Cabillaud émietté sur la fondue de poireau, pomme de terre en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Fendre les poireaux, les laver soigneusement et les émincer finement. Éplucher la pomme de terre et la couper en cubes.
+    - Cuire jusqu'à ce que les légumes soient fondants et que le cabillaud soit opaque à cœur et s'effeuille.
+    - Émietter le cabillaud du bout des doigts en vérifiant soigneusement l'absence d'arêtes.
+    - Ajouter la crème hors du feu, puis mixer, écraser ou laisser en petits morceaux selon l'âge.
+
+- id: colin-carotte-patate-douce
+  nom: Colin, carotte et patate douce
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 100 }
+    - { id: patate-douce, g: 70 }
+    - { id: colin, g: 20 }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Légumes 20 min à la vapeur, colin posé dessus les 8 dernières minutes." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Légumes 20 min dans l'eau frémissante ; colin poché 6 à 8 min dans une petite casserole d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes 10 min à couvert à 800 W avec 3 c. à s. d'eau, puis colin posé dessus 3 à 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Colin émietté, légumes en dés fondants." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte et la patate douce, les couper en cubes.
+    - Cuire les légumes jusqu'à ce qu'ils soient très tendres, et le colin jusqu'à ce que la chair soit opaque à cœur et s'effeuille.
+    - Émietter le colin en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer avec un peu d'eau de cuisson et le persil ciselé pour les petits ; écraser ou laisser en dés pour les grands.
+
+- id: merlu-courgette-semoule
+  nom: Merlu à la courgette et semoule fine
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 120 }
+    - { id: semoule, g: 25 }
+    - { id: merlu, g: 20 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 15, consigne: "Courgette 12 à 15 min à la vapeur, merlu posé dessus les 8 dernières minutes ; semoule gonflée 5 min dans son volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Courgette 6 min à couvert à 800 W, merlu posé dessus 3 à 4 min ; semoule gonflée 5 min à couvert dans le jus de cuisson complété d'eau chaude." }
+    - { methode: four, cuissonMin: 20, consigne: "Courgette et merlu en papillote 20 min à 180 °C ; semoule gonflée 5 min dans son volume d'eau bouillante." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Courgette en demi-rondelles fondantes, merlu émietté sur la semoule." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Laver la courgette, l'éplucher une bande sur deux et la couper en demi-rondelles.
+    - Cuire jusqu'à ce que la courgette soit fondante et que le merlu soit opaque à cœur et s'effeuille.
+    - Émietter le merlu en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer courgette, merlu et basilic pour les petits ; servir sur la semoule, écrasé ou en morceaux, pour les grands.
+
+- id: saumon-epinards-petites-pates
+  nom: Saumon, épinards et petites pâtes
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 110 }
+    - { id: petites-pates, g: 25 }
+    - { id: saumon, g: 20 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Épinards 10 min à couvert avec un fond d'eau, saumon posé dessus les 8 dernières minutes ; petites pâtes 8 min dans une autre casserole." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Épinards et saumon 12 à 15 min à la vapeur ; petites pâtes cuites à part à l'eau." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Petites pâtes 8 min à 800 W dans un grand volume d'eau, égouttées ; puis épinards 4 min à couvert, saumon posé dessus 3 à 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Saumon émietté dans les pâtes aux épinards." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer la peau du saumon et vérifier soigneusement l'absence d'arêtes, à la pince si besoin.
+    - Cuire les épinards et le saumon jusqu'à ce que la chair soit opaque à cœur et s'effeuille. Cuire les petites pâtes.
+    - Émietter le saumon en vérifiant une seconde fois les arêtes, ajouter la crème hors du feu.
+    - Mixer pour les petits ; mélanger pâtes, épinards et saumon émietté pour les grands.
+
+- id: truite-butternut-quinoa
+  nom: Truite, courge butternut et quinoa
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 110 }
+    - { id: quinoa, g: 25 }
+    - { id: truite, g: 20 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Butternut 20 min à la vapeur, truite posée dessus les 8 dernières minutes ; quinoa cuit à part." }
+    - { methode: casserole, cuissonMin: 18, consigne: "Quinoa rincé et butternut 15 min dans 3 fois leur volume d'eau ; truite pochée 6 à 8 min à part dans l'eau frémissante." }
+    - { methode: four, cuissonMin: 25, consigne: "Butternut en papillote 25 min à 180 °C, truite dans une seconde papillote les 15 dernières minutes ; quinoa cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Butternut en dés fondants, truite émiettée sur le quinoa." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la butternut, retirer les graines et la couper en cubes. Rincer le quinoa.
+    - Retirer la peau de la truite et vérifier soigneusement l'absence d'arêtes, à la pince si besoin.
+    - Cuire jusqu'à ce que la courge soit fondante et que la truite soit opaque à cœur et s'effeuille.
+    - Mixer pour les petits ; écraser la courge et émietter la truite sur le quinoa pour les grands.
+
+- id: cabillaud-endive-pdt
+  nom: Fondue d'endive, cabillaud et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: endive, g: 100 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: cabillaud, g: 20 }
+    - { id: pomme, g: 20, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Endives et pomme fondues 20 min à couvert à feu doux avec un fond d'eau ; pomme de terre à l'eau ; cabillaud posé sur les endives les 8 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pomme de terre, endives et pomme 22 min à la vapeur, cabillaud ajouté les 10 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes et pomme 10 min à couvert à 800 W avec 3 c. à s. d'eau, puis cabillaud posé dessus 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Pomme de terre écrasée, fondue d'endive et cabillaud émietté." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer le cône amer à la base des endives et les émincer. Éplucher la pomme de terre et la pomme, les couper en cubes.
+    - Cuire jusqu'à ce que les endives soient fondantes et que le cabillaud soit opaque à cœur et s'effeuille.
+    - Émietter le cabillaud en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer pour les petits ; écraser la pomme de terre et servir avec la fondue et le poisson émietté pour les grands.
+
+- id: colin-haricots-verts-pdt
+  nom: Haricots verts, colin et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: colin, g: 20 }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Haricots verts et pomme de terre 22 min à la vapeur, colin posé dessus les 8 dernières minutes." }
+    - { methode: casserole, cuissonMin: 22, consigne: "Légumes 20 min dans l'eau bouillante ; colin poché 6 à 8 min à part dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Légumes 11 min à couvert à 800 W avec 4 c. à s. d'eau, puis colin posé dessus 3 à 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Haricots verts en petits tronçons très tendres, colin émietté." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Équeuter les haricots verts. Éplucher la pomme de terre et la couper en cubes.
+    - Cuire jusqu'à ce que les haricots s'écrasent facilement et que le colin soit opaque à cœur et s'effeuille.
+    - Émietter le colin en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer avec le persil pour les petits ; couper les haricots en petits tronçons pour les grands.
+
+- id: maquereau-betterave-pdt
+  nom: Maquereau, betterave et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 100 }
+    - { id: pomme-de-terre, g: 80 }
+    - { id: maquereau, g: 20 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 10
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre 20 min à la vapeur, maquereau posé dessus les 8 dernières minutes, betterave réchauffée les 5 dernières minutes." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Pomme de terre 20 min à l'eau ; maquereau poché 8 min à part dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Pomme de terre 8 min à couvert à 800 W avec 3 c. à s. d'eau, puis maquereau et betterave posés dessus 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Pomme de terre et betterave en dés, maquereau émietté." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en cubes. Couper la betterave cuite en dés.
+    - Cuire la pomme de terre, puis le maquereau jusqu'à ce que la chair soit opaque à cœur et s'effeuille.
+    - Retirer la peau du maquereau et l'émietter en vérifiant minutieusement l'absence d'arêtes, nombreuses et fines dans ce poisson.
+    - Mixer ou écraser avec la betterave et la ciboulette ciselée ; servir en dés et en miettes pour les grands.
+
+- id: merlu-fenouil-riz
+  nom: Merlu, fenouil fondant et riz
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 100 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: merlu, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Riz, fenouil et carotte 20 min dans 3 fois le volume d'eau du riz, merlu posé dessus à couvert les 8 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Fenouil et carotte 25 min à la vapeur, merlu ajouté les 10 dernières minutes ; riz cuit à part dans le bol à riz." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Riz 14 min à couvert à 800 W dans 3 fois son volume d'eau ; puis fenouil et carotte 8 min, merlu posé dessus 3 à 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Fenouil fondant en petits morceaux, merlu émietté sur le riz." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer les parties fibreuses du fenouil et l'émincer finement. Éplucher la carotte et la couper en rondelles. Rincer le riz.
+    - Cuire jusqu'à ce que le fenouil soit fondant et que le merlu soit opaque à cœur et s'effeuille.
+    - Émietter le merlu en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer pour les petits ; servir le riz avec le fenouil fondant et le poisson émietté pour les grands.
+
+# =====================================================================
+# POISSON — plats en morceaux (8 mois et plus, sardine dès 12 mois)
+# =====================================================================
+
+- id: croquettes-colin-petits-pois
+  nom: Croquettes de colin et pomme de terre, petits pois fondants
+  type: dejeuner
+  ingredients:
+    - { id: colin, g: 20 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 5 }
+    - { id: petits-pois, g: 100 }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Pomme de terre et colin précuits 15 min à la vapeur ou à l'eau ; croquettes 20 min à 200 °C sur plaque huilée, retournées à mi-cuisson. Petits pois 10 min à l'eau à part." }
+    - { methode: airfryer, cuissonMin: 27, consigne: "Pomme de terre et colin précuits 15 min ; croquettes 10 à 12 min à 190 °C. Petits pois 10 min à l'eau à part." }
+    - { methode: poele, cuissonMin: 30, consigne: "Pomme de terre et colin précuits 15 min à l'eau ; croquettes 5 à 6 min par face à feu moyen dans un filet d'huile. Petits pois 10 min à l'eau à part." }
+  ages:
+    m8-12: { note: "Écraser la croquette avec les petits pois à la fourchette." }
+    m12-24: { note: "Croquettes en bâtonnets fondants, petits pois légèrement écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre, la couper en cubes et la cuire avec le colin jusqu'à ce qu'elle soit tendre et que le poisson soit opaque à cœur.
+    - Émietter le colin en vérifiant soigneusement l'absence d'arêtes. Écraser la pomme de terre et mélanger avec le colin, l'œuf battu et le persil ciselé.
+    - Former de petites croquettes allongées et les cuire jusqu'à ce qu'elles soient dorées et brûlantes à cœur, l'œuf bien pris.
+    - Cuire les petits pois jusqu'à ce qu'ils s'écrasent facilement.
+
+- id: merlu-pane-puree-celeri
+  nom: Merlu pané aux flocons d'avoine, purée de céleri et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: merlu, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: celeri-rave, g: 100 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "Céleri et pomme de terre 25 min à l'eau ou à la vapeur ; bâtonnets 12 à 15 min à 200 °C sur plaque huilée, retournés à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Céleri et pomme de terre 25 min à l'eau ; bâtonnets 8 à 10 min à 190 °C." }
+    - { methode: poele, cuissonMin: 25, consigne: "Céleri et pomme de terre 25 min à l'eau ; bâtonnets 3 à 4 min par face à feu moyen dans un filet d'huile." }
+  ages:
+    m8-12: { note: "Émietter le poisson pané dans la purée." }
+    m12-24: { note: "Bâtonnets tendres à saisir avec les doigts, purée à la cuillère." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher le céleri-rave et la pomme de terre, les couper en cubes et les cuire jusqu'à ce qu'ils soient très tendres. Écraser en purée avec un peu d'eau de cuisson.
+    - Mixer grossièrement les flocons d'avoine. Couper le merlu en bâtonnets en vérifiant soigneusement l'absence d'arêtes.
+    - Passer les bâtonnets dans l'œuf battu puis dans les flocons, et les cuire jusqu'à ce que le poisson soit opaque à cœur et s'effeuille, la panure dorée et l'œuf bien pris.
+
+- id: galettes-sardine-semoule-carottes
+  nom: Galettes de sardine à la semoule, carottes fondantes
+  type: dejeuner
+  ingredients:
+    - { id: sardine, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: semoule, g: 20 }
+    - { id: carotte, g: 120 }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Carottes 20 min à l'eau dans une casserole ; galettes 4 min par face à feu moyen-doux dans une poêle antiadhésive." }
+    - { methode: four, cuissonMin: 25, consigne: "Galettes 18 à 20 min à 190 °C sur plaque, retournées à mi-cuisson ; carottes cuites à part à la vapeur ou à l'eau." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "Galettes 10 à 12 min à 180 °C ; carottes cuites à part." }
+  ages:
+    m12-24: { note: "Galettes coupées en bâtonnets fondants, carottes en rondelles très tendres." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Égoutter soigneusement les sardines, retirer la peau et l'arête centrale, puis les écraser à la fourchette en vérifiant qu'il ne reste aucune arête. Ne pas saler, les sardines le sont déjà.
+    - Faire gonfler la semoule 5 min dans son volume d'eau bouillante. Mélanger avec les sardines, l'œuf battu et le persil ciselé, former de petites galettes.
+    - Cuire les galettes jusqu'à ce qu'elles soient fermes et brûlantes à cœur, l'œuf bien pris.
+    - Cuire les carottes en rondelles avec le cumin jusqu'à ce qu'elles soient fondantes.
+
+- id: boulettes-cabillaud-tomate-riz
+  nom: Boulettes de cabillaud, sauce tomate et riz
+  type: dejeuner
+  ingredients:
+    - { id: cabillaud, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: flocons-avoine, g: 6 }
+    - { id: pulpe-tomate, g: 90 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Sauce tomate-carotte 10 min, puis boulettes 12 à 15 min à couvert dans la sauce frémissante ; riz cuit à part." }
+    - { methode: four, cuissonMin: 25, consigne: "Boulettes 15 min à 180 °C, puis 5 min dans la sauce ; sauce et riz cuits à part à la casserole." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Boulettes 12 min à la vapeur puis enrobées de sauce ; riz cuit dans le bol à riz." }
+  ages:
+    m8-12: { note: "Écraser les boulettes dans la sauce et le riz." }
+    m12-24: { note: "Boulettes coupées en deux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Couper le cabillaud en morceaux en vérifiant soigneusement l'absence d'arêtes, puis le hacher au mixeur avec l'œuf et les flocons d'avoine.
+    - Former de petites boulettes avec les mains mouillées. Râper finement la carotte dans la pulpe de tomate.
+    - Cuire les boulettes jusqu'à ce qu'elles soient fermes et opaques à cœur, l'œuf bien pris, et la sauce jusqu'à ce que la carotte soit fondante.
+    - Cuire le riz et servir avec les boulettes nappées de sauce et le basilic ciselé.
+
+- id: papillote-truite-courgette-polenta
+  nom: Papillote de truite à la courgette et à la tomate, polenta crémeuse
+  type: dejeuner
+  ingredients:
+    - { id: truite, g: 20 }
+    - { id: courgette, g: 90 }
+    - { id: tomate, g: 30, secondaire: true }
+    - { id: polenta, g: 25 }
+    - { id: huile-olive, g: 2, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "Papillotes 18 à 20 min à 180 °C ; polenta 5 min à la casserole dans 4 fois son volume d'eau, en remuant." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Papillote en papier cuisson (jamais d'aluminium) 6 à 7 min à 800 W ; puis polenta 4 min à couvert dans 4 fois son volume d'eau, en remuant à mi-cuisson." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Légumes 12 à 15 min à la vapeur, truite posée dessus les 8 dernières minutes ; polenta à la casserole." }
+  ages:
+    m8-12: { note: "Écraser courgette et truite dans la polenta." }
+    m12-24: { note: "Courgette en demi-rondelles fondantes, truite émiettée." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Couper la courgette en fines demi-rondelles. Peler et épépiner la tomate, la couper en dés.
+    - Retirer la peau de la truite et vérifier soigneusement l'absence d'arêtes, à la pince si besoin.
+    - Déposer légumes, truite, basilic et un filet d'huile sur du papier cuisson, fermer hermétiquement et cuire jusqu'à ce que la truite soit opaque à cœur et s'effeuille.
+    - Cuire la polenta et la servir avec le contenu de la papillote.
+
+- id: galettes-maquereau-quinoa-brocoli
+  nom: Galettes de maquereau au quinoa, brocoli fondant
+  type: dejeuner
+  ingredients:
+    - { id: maquereau, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: quinoa, g: 25 }
+    - { id: brocoli, g: 110 }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Quinoa 12 min à l'eau, maquereau poché 8 min à part ; galettes 4 min par face à feu moyen-doux. Brocoli 12 min à l'eau." }
+    - { methode: four, cuissonMin: 35, consigne: "Quinoa et maquereau précuits à la casserole ; galettes 18 min à 190 °C sur plaque huilée, retournées à mi-cuisson. Brocoli cuit à part." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Quinoa et maquereau précuits à la casserole ; galettes 10 à 12 min à 180 °C. Brocoli cuit à part." }
+  ages:
+    m8-12: { note: "Écraser la galette avec le brocoli à la fourchette." }
+    m12-24: { note: "Galettes en bâtonnets, brocoli en petites fleurettes très tendres." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Rincer et cuire le quinoa. Pocher le maquereau jusqu'à ce que la chair soit opaque à cœur.
+    - Retirer la peau du maquereau et l'émietter en vérifiant minutieusement l'absence d'arêtes, nombreuses et fines dans ce poisson.
+    - Mélanger quinoa, maquereau, œuf battu et ciboulette ciselée. Former de petites galettes et les cuire jusqu'à ce qu'elles soient fermes à cœur, l'œuf bien pris.
+    - Cuire le brocoli en fleurettes jusqu'à ce qu'il s'écrase facilement.
+
+- id: saumon-roti-frites-panais
+  nom: Saumon rôti, frites de panais et patate douce
+  type: dejeuner
+  ingredients:
+    - { id: saumon, g: 20 }
+    - { id: panais, g: 110 }
+    - { id: patate-douce, g: 60 }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Frites 30 min à 200 °C sur plaque, saumon ajouté sur la plaque les 12 à 15 dernières minutes." }
+    - { methode: airfryer, cuissonMin: 27, consigne: "Frites 15 à 18 min à 180 °C en secouant le panier, puis saumon 8 à 10 min." }
+    - { methode: poele, cuissonMin: 25, consigne: "Bâtonnets de légumes 15 à 18 min à couvert à feu doux en remuant, puis saumon 4 à 5 min par face à feu moyen." }
+  ages:
+    m8-12: { note: "Frites très tendres à saisir ou à écraser, saumon émietté." }
+    m12-24: { note: "Frites fondantes qui s'écrasent entre deux doigts, saumon émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher le panais et la patate douce, les couper en bâtonnets de l'épaisseur d'un doigt et les enrober d'huile et d'herbes.
+    - Retirer la peau du saumon et vérifier soigneusement l'absence d'arêtes, à la pince si besoin.
+    - Cuire les frites jusqu'à ce qu'elles soient fondantes à cœur, sans les laisser durcir, et le saumon jusqu'à ce qu'il soit opaque à cœur et s'effeuille.
+    - Émietter le saumon pour les plus jeunes.
+
+# =====================================================================
+# ŒUF — plats mixables (6 mois et plus)
+# =====================================================================
+
+- id: flans-carotte-patate-douce
+  nom: Petits flans de carotte et patate douce
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 100 }
+    - { id: patate-douce, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: lait, g: 30 }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Légumes 20 min à la vapeur ou à l'eau ; flans 25 min à 160 °C au bain-marie, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: vapeur, cuissonMin: 40, consigne: "Légumes 20 min à la vapeur ; ramequins couverts 18 à 20 min à la vapeur, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Légumes 10 min à couvert à 800 W ; flans 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m6-8: { note: "Écraser finement ou mixer le flan avec un peu de lait." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moules-muffins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la carotte et la patate douce, les couper en cubes et les cuire jusqu'à ce qu'elles soient très tendres.
+    - Mixer les légumes avec le lait, les œufs et le cumin.
+    - Verser dans les moules et cuire jusqu'à ce que le flan soit bien pris, sans aucune partie liquide au centre.
+
+- id: clafoutis-courgette-semoule
+  nom: Clafoutis de courgette à la semoule et au basilic
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 120 }
+    - { id: semoule, g: 20 }
+    - { id: oeuf, g: 20 }
+    - { id: lait, g: 40 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Courgette précuite 5 min à la poêle ; clafoutis 30 min à 180 °C dans un plat à gratin, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Courgette 5 min à couvert à 800 W ; clafoutis 8 à 10 min à 600 W dans un plat couvert, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m6-8: { note: "Mixer le clafoutis avec un peu de lait ou d'eau." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Servir en petits carrés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Râper la courgette et la précuire jusqu'à ce qu'elle ait rendu son eau, puis bien l'égoutter.
+    - Battre les œufs avec le lait, la semoule crue, l'emmental et le basilic ciselé, puis ajouter la courgette. Laisser gonfler 10 min.
+    - Cuire jusqu'à ce que le clafoutis soit bien pris à cœur, sans aucune partie liquide.
+    - Mixer, écraser ou couper en carrés selon l'âge.
+
+- id: oeufs-brouilles-epinards-pdt
+  nom: Œufs brouillés aux épinards, purée de pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 100 }
+    - { id: pomme-de-terre, g: 80 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 10, secondaire: true }
+  preparationMin: 10
+  finitionMin: 10
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Pomme de terre 20 min à l'eau, épinards ajoutés à 12 min ; œufs brouillés 4 à 5 min à feu doux en remuant sans cesse, jusqu'à ce qu'ils soient entièrement pris." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Pomme de terre et épinards 10 min à couvert à 800 W ; œufs battus 2 à 3 min à 600 W par séries de 30 s en remuant, jusqu'à ce qu'ils soient entièrement pris." }
+  ages:
+    m6-8: { note: "Mixer les œufs bien pris avec la purée d'épinards." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Œufs brouillés servis à côté de la purée." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en cubes. La cuire avec les épinards jusqu'à ce qu'elle soit très tendre, puis écraser en purée.
+    - Battre les œufs avec le lait. Les cuire en remuant jusqu'à ce qu'ils soient complètement pris, fermes et sans aucune partie baveuse.
+    - Mixer les œufs avec la purée pour les petits ; servir les œufs brouillés à côté de la purée pour les grands.
+
+- id: flan-potiron-puree
+  nom: Flan de potiron, purée de pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: potiron, g: 100 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: lait, g: 30 }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Potiron et pomme de terre 20 min à la vapeur ou à l'eau ; flan 30 min à 160 °C au bain-marie, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: vapeur, cuissonMin: 40, consigne: "Légumes 20 min à la vapeur ; ramequins couverts 18 à 20 min à la vapeur, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Légumes 10 min à couvert à 800 W ; ramequins 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m6-8: { note: "Mixer le flan avec la purée." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moule-cake, moules-muffins]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher le potiron et la pomme de terre, les couper en cubes et les cuire jusqu'à ce qu'ils soient très tendres.
+    - Mixer le potiron avec les œufs, le lait et l'emmental. Écraser la pomme de terre en purée à part.
+    - Verser l'appareil dans les moules et cuire jusqu'à ce que le flan soit bien pris, sans aucune partie liquide au centre.
+    - Servir le flan avec la purée, mixés ensemble pour les plus petits.
+
+- id: petites-pates-brocoli-oeuf-mimosa
+  nom: Petites pâtes au brocoli et œuf mimosa
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 110 }
+    - { id: petites-pates, g: 25 }
+    - { id: oeuf, g: 20 }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Œufs durs 10 min dans l'eau bouillante ; brocoli et petites pâtes 10 à 12 min ensemble dans une autre casserole." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Brocoli 12 à 15 min à la vapeur, œufs durs 13 min sur le même étage ; petites pâtes cuites à part à l'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Brocoli écrasé dans les pâtes, œuf dur râpé par-dessus." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Détailler le brocoli en petites fleurettes.
+    - Cuire les œufs jusqu'à ce que le jaune et le blanc soient entièrement durs, les refroidir et les écaler.
+    - Cuire le brocoli et les pâtes jusqu'à ce que le brocoli s'écrase facilement.
+    - Mixer brocoli, pâtes et œuf pour les petits ; pour les grands, écraser le brocoli et râper l'œuf dur par-dessus avec l'emmental.
+
+# =====================================================================
+# ŒUF — plats en morceaux (8 mois et plus)
+# =====================================================================
+
+- id: frittata-pdt-petits-pois
+  nom: Frittata pomme de terre et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: oeuf, g: 22 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: petits-pois, g: 100 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: menthe, g: 0.5, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Pomme de terre en fines rondelles 10 min à couvert à feu doux, petits pois ajoutés 5 min, puis œufs battus 8 à 10 min à couvert ; retourner à l'aide d'une assiette et cuire encore 2 min." }
+    - { methode: four, cuissonMin: 40, consigne: "Pomme de terre et petits pois précuits 15 min à l'eau ; frittata 25 min à 180 °C dans un plat huilé." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Pomme de terre et petits pois 9 min à couvert à 800 W ; frittata 5 à 7 min à 600 W dans un plat couvert, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Couper en lamelles faciles à saisir, ou écraser à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en fines rondelles.
+    - Cuire pomme de terre et petits pois jusqu'à ce qu'ils soient tendres, puis écraser légèrement les petits pois.
+    - Battre les œufs avec l'emmental et la menthe ciselée, ajouter les légumes et cuire jusqu'à ce que la frittata soit bien prise à cœur, sans aucune partie baveuse.
+    - Couper en parts, en lamelles ou en petits carrés selon l'âge.
+
+- id: frittata-coquillettes-courgette
+  nom: Frittata de coquillettes à la courgette
+  type: dejeuner
+  ingredients:
+    - { id: pates, g: 25 }
+    - { id: courgette, g: 110 }
+    - { id: oeuf, g: 22 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Coquillettes 8 min à l'eau ; courgette 8 min à la poêle à feu doux ; ajouter pâtes et œufs battus, 8 à 10 min à couvert, retourner et cuire encore 2 min." }
+    - { methode: four, cuissonMin: 35, consigne: "Coquillettes et courgette précuites ; frittata 25 min à 180 °C dans un plat huilé." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Coquillettes et courgette précuites ; frittata 15 min à 160 °C dans un petit plat adapté." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Couper en lamelles faciles à saisir, ou écraser à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire les coquillettes. Couper la courgette en fines demi-rondelles et la faire fondre.
+    - Battre les œufs avec l'emmental et le basilic ciselé, ajouter pâtes et courgette.
+    - Cuire jusqu'à ce que la frittata soit bien prise à cœur, sans aucune partie baveuse.
+    - Couper en parts ou en bâtonnets selon l'âge.
+
+- id: rostis-panais-pdt
+  nom: Röstis de panais et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 90 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oeuf, g: 20 }
+    - { id: farine, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Galettes fines 6 à 7 min par face à couvert à feu moyen-doux, en plusieurs fournées." }
+    - { methode: four, cuissonMin: 25, consigne: "Galettes 20 à 25 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "Galettes 12 à 15 min à 180 °C, retournées à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galettes en bâtonnets fondants, faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et râper finement le panais, la carotte et la pomme de terre, puis les presser dans un torchon propre pour retirer l'eau.
+    - Mélanger avec les œufs battus, la farine et la ciboulette ciselée.
+    - Former des galettes fines et les cuire jusqu'à ce que les légumes soient tendres à cœur et l'œuf bien pris, sans laisser les bords durcir.
+
+- id: omelette-poireau-pdt
+  nom: Omelette au poireau et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 100 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: oeuf, g: 22 }
+    - { id: chevre-frais, g: 6, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Poireau émincé et pomme de terre en petits dés 15 min à couvert à feu doux, puis œufs battus 8 min à couvert ; retourner et cuire encore 2 min." }
+    - { methode: four, cuissonMin: 40, consigne: "Légumes fondus 15 min à la poêle ou à la vapeur ; omelette 25 min à 180 °C dans un plat huilé." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Légumes 9 min à couvert à 800 W ; omelette 5 à 7 min à 600 W dans un plat couvert, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Couper en lamelles faciles à saisir, ou écraser à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver soigneusement le poireau et l'émincer finement. Éplucher la pomme de terre et la couper en petits dés.
+    - Faire fondre les légumes jusqu'à ce qu'ils soient très tendres.
+    - Battre les œufs avec le chèvre frais émietté, ajouter les légumes et cuire jusqu'à ce que l'omelette soit bien prise à cœur, sans aucune partie baveuse.
+    - Couper en parts ou en lamelles selon l'âge.
+
+- id: galettes-chou-fleur-semoule
+  nom: Galettes de chou-fleur à la semoule
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 120 }
+    - { id: semoule, g: 20 }
+    - { id: oeuf, g: 20 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Chou-fleur 15 min à l'eau ; galettes 4 à 5 min par face à feu moyen-doux dans un filet d'huile." }
+    - { methode: four, cuissonMin: 35, consigne: "Chou-fleur précuit 15 min à la vapeur ou à l'eau ; galettes 20 min à 190 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 27, consigne: "Chou-fleur précuit 15 min ; galettes 10 à 12 min à 180 °C." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galettes en bâtonnets fondants, faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le chou-fleur en fleurettes et le cuire jusqu'à ce qu'il soit très tendre. Bien l'égoutter, puis l'écraser.
+    - Mélanger avec la semoule crue, les œufs battus, l'emmental et le persil ciselé. Laisser gonfler 10 min.
+    - Former de petites galettes et les cuire jusqu'à ce qu'elles soient dorées et que l'œuf soit bien pris à cœur.
+
+# =====================================================================
+# VÉGÉTARIEN — plats mixables (6 mois et plus)
+# =====================================================================
+
+- id: potimarron-lentilles-corail-quinoa
+  nom: Purée de potimarron aux lentilles corail et quinoa
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 100 }
+    - { id: lentilles-corail, g: 30 }
+    - { id: quinoa, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Potimarron, lentilles et quinoa rincés, oignon et curcuma couverts d'eau, 20 min à frémissement." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "6 min sous pression avec 3 fois le volume d'eau." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "16 min à couvert à 800 W avec 3 fois le volume d'eau, en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Écrasé grossièrement, potimarron en dés fondants." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le potimarron, retirer les graines et le couper en cubes. Sa peau se mange une fois cuite, la retirer pour servir en morceaux.
+    - Rincer les lentilles et le quinoa, émincer l'oignon.
+    - Cuire jusqu'à ce que les lentilles se défassent et que le potimarron soit fondant.
+    - Mixer pour les plus petits, écraser grossièrement pour les grands.
+
+- id: lentilles-vertes-carotte-pdt
+  nom: Lentilles vertes mijotées, carotte et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: lentilles-vertes, g: 30 }
+    - { id: carotte, g: 100 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Lentilles rincées, carotte et oignon dans 3 fois leur volume d'eau froide, 30 min à frémissement ; pomme de terre ajoutée après 10 min." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Tout 10 min sous pression avec 3 fois le volume d'eau." }
+  ages:
+    m6-8: { note: "Mixer finement pour que la peau des lentilles ne se sente plus." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Lentilles bien fondantes, carotte et pomme de terre en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les lentilles. Éplucher la carotte, la pomme de terre et l'oignon, les couper en petits dés.
+    - Cuire jusqu'à ce que les lentilles soient très tendres et s'écrasent facilement.
+    - Ajouter le persil ciselé, puis mixer ou écraser selon l'âge.
+
+- id: couscous-pois-chiches-courgette
+  nom: Couscous doux aux pois chiches et à la courgette
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 90 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: pois-chiches, g: 45 }
+    - { id: semoule, g: 25 }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Légumes, pois chiches et cumin 18 min à couvert dans un fond d'eau ; semoule gonflée 5 min hors du feu dans le bouillon." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes 9 min à couvert à 800 W, pois chiches ajoutés 2 min ; semoule gonflée 5 min à couvert dans le bouillon chaud." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Légumes 15 min à la vapeur, pois chiches réchauffés dessus les 5 dernières minutes ; semoule gonflée dans l'eau bouillante." }
+  ages:
+    m6-8: { note: "Retirer si possible la peau des pois chiches avant de mixer." }
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés à la fourchette, légumes en dés fondants." }
+    m24-36: { note: "Pois chiches écrasés jusqu'à 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer et égoutter les pois chiches. Couper la courgette et la carotte en petits dés.
+    - Cuire les légumes jusqu'à ce qu'ils soient fondants, puis faire gonfler la semoule dans le bouillon de cuisson.
+    - Mixer pour les petits ; écraser les pois chiches à la fourchette avant de les mélanger à la semoule pour les moins de 3 ans.
+
+- id: puree-panais-haricots-blancs
+  nom: Purée de panais et pomme de terre aux haricots blancs
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 100 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: haricots-blancs, g: 45 }
+    - { id: lait, g: 20, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Panais et pomme de terre 20 min à l'eau, haricots blancs ajoutés les 5 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Légumes 20 min à la vapeur, haricots blancs réchauffés dessus les 5 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Légumes 10 min à couvert à 800 W avec 3 c. à s. d'eau, haricots blancs ajoutés 2 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Écrasé grossier à la fourchette." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher le panais et la pomme de terre, les couper en cubes. Rincer et égoutter les haricots blancs.
+    - Cuire jusqu'à ce que les légumes soient très tendres.
+    - Mixer ou écraser avec le lait chaud et le persil ciselé selon l'âge.
+
+- id: navets-carottes-tofu-semoule
+  nom: Navets et carottes fondants, tofu et semoule
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 70 }
+    - { id: carotte, g: 50 }
+    - { id: tofu, g: 35 }
+    - { id: semoule, g: 25 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Navets, carottes et tofu en dés 20 min à couvert dans un fond d'eau ; semoule gonflée 5 min hors du feu dans le bouillon." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Légumes 20 min à la vapeur, tofu ajouté les 8 dernières minutes ; semoule gonflée dans l'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Légumes 10 min à couvert à 800 W avec 3 c. à s. d'eau, tofu ajouté 2 min ; semoule gonflée 5 min à couvert dans le bouillon chaud." }
+  ages:
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les navets et les carottes, les couper en cubes. Égoutter le tofu et le couper en dés.
+    - Cuire jusqu'à ce que les légumes soient fondants.
+    - Faire gonfler la semoule. Mixer légumes et tofu avec un peu de bouillon pour les petits, écraser ou servir en dés pour les grands.
+
+# =====================================================================
+# VÉGÉTARIEN — plats en morceaux (8 mois et plus)
+# =====================================================================
+
+- id: boulettes-lentilles-corail-tomate
+  nom: Boulettes de lentilles corail, sauce tomate et pâtes
+  type: dejeuner
+  ingredients:
+    - { id: lentilles-corail, g: 30 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: pulpe-tomate, g: 90 }
+    - { id: pates, g: 20 }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Lentilles 12 min à la casserole ; boulettes 20 min à 190 °C sur plaque huilée. Sauce et pâtes à la casserole." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Lentilles 12 min à la casserole ; boulettes 10 à 12 min à 180 °C. Sauce et pâtes à la casserole." }
+    - { methode: poele, cuissonMin: 25, consigne: "Lentilles 12 min à la casserole ; boulettes 8 min à feu moyen dans un filet d'huile, retournées délicatement. Sauce et pâtes à la casserole." }
+  ages:
+    m8-12: { note: "Écraser les boulettes dans la sauce et les pâtes." }
+    m12-24: { note: "Boulettes coupées en deux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire les lentilles rincées dans 2 fois leur volume d'eau jusqu'à ce qu'elles aient absorbé toute l'eau. Laisser tiédir.
+    - Mélanger avec les flocons d'avoine, la carotte râpée finement et le cumin. Former de petites boulettes.
+    - Cuire les boulettes jusqu'à ce qu'elles soient fermes et dorées. Mijoter la pulpe de tomate 10 min et cuire les pâtes.
+    - Servir les boulettes nappées de sauce avec les pâtes.
+
+- id: houmous-betterave-mouillettes
+  nom: Houmous de betterave, carottes fondantes et mouillettes
+  type: dejeuner
+  ingredients:
+    - { id: pois-chiches, g: 45 }
+    - { id: betterave, g: 60 }
+    - { id: carotte, g: 60 }
+    - { id: pain, g: 25 }
+    - { id: puree-sesame, g: 3, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 15, consigne: "Bâtonnets de carotte 15 min à la vapeur ; houmous mixé sans cuisson." }
+    - { methode: casserole, cuissonMin: 15, consigne: "Bâtonnets de carotte 15 min à l'eau frémissante ; houmous mixé sans cuisson." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Bâtonnets de carotte 8 min à couvert à 800 W avec 3 c. à s. d'eau ; houmous mixé sans cuisson." }
+  ages:
+    m8-12: { note: "Houmous à la cuillère, carottes écrasées, pain en mouillettes souples à tremper." }
+    m12-24: { note: "Bâtonnets de carotte très tendres et mouillettes à tremper dans le houmous." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Couper les carottes en bâtonnets et les cuire jusqu'à ce qu'ils s'écrasent entre deux doigts.
+    - Rincer les pois chiches, puis les mixer très finement avec la betterave, la purée de sésame, le jus de citron, l'huile et un peu d'eau jusqu'à obtenir une crème lisse.
+    - Couper le pain de mie en mouillettes au moment de servir.
+
+- id: tofu-dore-riz-petits-pois
+  nom: Dés de tofu dorés, riz et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: tofu, g: 35 }
+    - { id: riz, g: 25 }
+    - { id: petits-pois, g: 90 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Riz 15 min à l'eau avec la carotte, petits pois ajoutés à 5 min ; tofu doré 6 à 8 min à la poêle à feu moyen, puis mélangé au riz." }
+    - { methode: four, cuissonMin: 25, consigne: "Dés de tofu 20 min à 200 °C sur plaque huilée ; riz et légumes à la casserole." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "Dés de tofu 12 min à 180 °C ; riz et légumes à la casserole." }
+  ages:
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Égoutter et presser le tofu, le couper en petits dés et l'enrober d'un filet d'huile. Couper la carotte en petits dés.
+    - Cuire le riz avec la carotte et les petits pois jusqu'à ce que tout soit très tendre.
+    - Dorer légèrement le tofu sans le laisser durcir, puis le mélanger au riz avec la ciboulette ciselée.
+
+- id: curry-pois-chiches-chou-fleur-riz
+  nom: Curry doux de pois chiches et chou-fleur, riz
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 90 }
+    - { id: pulpe-tomate, g: 30, secondaire: true }
+    - { id: pois-chiches, g: 45 }
+    - { id: riz, g: 25 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon fondu, puis chou-fleur, tomate, épices et pois chiches 20 min à couvert avec un fond d'eau ; riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Curry 5 min sous pression ; riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Riz 14 min à couvert à 800 W dans 3 fois son volume d'eau ; puis curry 10 min à couvert, en remuant à mi-cuisson." }
+  ages:
+    m8-12: { note: "Écraser le curry dans le riz." }
+    m12-24: { note: "Fleurettes fondantes, pois chiches écrasés à la fourchette." }
+    m24-36: { note: "Pois chiches écrasés jusqu'à 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes, émincer l'oignon, rincer les pois chiches.
+    - Faire fondre l'oignon, ajouter le reste avec les épices et un fond d'eau, et cuire jusqu'à ce que le chou-fleur soit très tendre.
+    - Écraser les pois chiches pour les moins de 3 ans et servir avec le riz.
+
+- id: haricots-blancs-courgette-boulgour
+  nom: Haricots blancs à la courgette et à la tomate, boulgour
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 90 }
+    - { id: tomate, g: 40, secondaire: true }
+    - { id: haricots-blancs, g: 45 }
+    - { id: boulgour, g: 25 }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Courgette, tomate et ail 15 min à couvert à feu doux, haricots ajoutés 5 min ; boulgour 12 min à l'eau dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Boulgour 8 min à couvert à 800 W dans 2 fois son volume d'eau ; légumes 8 min à couvert, haricots ajoutés 2 min." }
+    - { methode: four, cuissonMin: 35, consigne: "Légumes et haricots en tian 35 min à 180 °C avec un filet d'huile ; boulgour à la casserole." }
+  ages:
+    m8-12: { note: "Écraser légumes et haricots dans le boulgour." }
+    m12-24: { note: "Courgette en dés fondants, haricots légèrement écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Couper la courgette en petits dés. Peler et épépiner la tomate, écraser l'ail. Rincer les haricots.
+    - Faire fondre les légumes jusqu'à ce qu'ils soient très tendres, ajouter les haricots et le basilic ciselé.
+    - Cuire le boulgour et le servir avec les légumes.

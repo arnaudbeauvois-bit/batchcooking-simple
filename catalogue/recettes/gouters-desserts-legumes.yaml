@@ -1,0 +1,708 @@
+# Goûters et desserts aux légumes « pivots » des déjeuners : carotte, courgette, courges, patate douce,
+# épinards, petits pois, panais, betterave, avocat, brocoli. Le légume acheté et épluché pour le déjeuner
+# sert aussi au goûter ou au dessert, dans la même mise en place.
+# Aucun sucre ajouté : la douceur vient des fruits, y compris des fruits secs mixés.
+# Légumes durs (carotte, panais…) : toujours cuits ou râpés très finement avant 3 ans.
+# Légumes surgelés (épinards, petits pois…) : toujours cuits. Fraises : toujours compotées avant d'être mixées.
+# Petits pois : écrasés ou mixés avant 3 ans, jamais entiers.
+
+# ---------- Cakes, muffins et moelleux ----------
+- id: carrot-cake-dattes-cannelle
+  nom: Carrot cake moelleux aux dattes et à la cannelle
+  type: gouter
+  ingredients:
+    - { id: carotte, g: 35 }
+    - { id: farine, g: 15 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: yaourt, g: 20 }
+    - { id: oeuf, g: 10 }
+    - { id: datte, g: 8 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: cannelle, g: 0.3, secondaire: true }
+  preparationMin: 18
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "35 min à 170 °C en moule à cake, ou 20 min à 180 °C en moules à muffins. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "25 min à 160 °C en moule à cake, ou 14 min en moules à muffins." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Ramequins remplis à moitié, 2 min à 800 W par paire de ramequins. Prolonger de 20 s si le centre n'est pas pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Faire tremper les dattes 10 min dans un peu d'eau chaude, les égoutter et les mixer finement avec le yaourt (aucun morceau). Mixer les flocons d'avoine en poudre.
+    - Éplucher et râper très finement les carottes.
+    - Mélanger l'œuf, la crème de dattes, l'huile et la cannelle, puis la farine, la poudre d'avoine, la levure et les carottes.
+    - Verser dans le moule et cuire jusqu'à ce que le centre soit bien pris et la carotte fondante.
+    - Laisser refroidir sur une grille, couper en tranches puis en bâtonnets avant de congeler.
+
+- id: muffins-courgette-cacao
+  nom: Muffins courgette et cacao
+  type: gouter
+  ingredients:
+    - { id: courgette, g: 40 }
+    - { id: banane, g: 25 }
+    - { id: farine, g: 15 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 8 }
+    - { id: cacao, g: 2 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 180 °C. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Râper finement la courgette (décongelée et égouttée hors saison) et la presser dans un torchon pour retirer l'eau.
+    - Écraser la banane bien mûre, ajouter l'œuf, le lait et l'huile.
+    - Incorporer la farine, le cacao et la levure, puis la courgette.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: cake-potimarron-poire
+  nom: Cake moelleux potimarron et poire
+  type: gouter
+  ingredients:
+    - { id: potimarron, g: 40 }
+    - { id: poire, g: 25 }
+    - { id: farine, g: 16 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 8 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 18
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 47, consigne: "Potimarron 12 min à couvert à la casserole avec un fond d'eau, puis 35 min à 170 °C en moule à cake (20 min à 180 °C en moules à muffins). La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 37, consigne: "Potimarron 12 min à couvert à la casserole avec un fond d'eau, puis 25 min à 160 °C en moule à cake (14 min en moules à muffins)." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Potimarron 6 min à couvert à 800 W, puis ramequins remplis à moitié, 2 min à 800 W par paire. Prolonger de 20 s si le centre n'est pas pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Épépiner et peler le potimarron, le couper en dés et le cuire jusqu'à ce qu'il s'écrase facilement. L'égoutter et l'écraser en purée.
+    - Éplucher la poire et la râper finement.
+    - Mélanger la purée de potimarron, l'œuf, le lait, l'huile et la vanille, puis la farine, la levure et la poire râpée.
+    - Verser dans le moule et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille, couper en tranches puis en bâtonnets avant de congeler.
+
+- id: cake-sale-carotte-comte
+  nom: Cake salé carotte et comté
+  type: gouter
+  ingredients:
+    - { id: carotte, g: 35 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: comte, g: 8 }
+    - { id: huile-olive, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: cumin, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "35 min à 180 °C en moule à cake, ou 20 min en moules à muffins. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "25 min à 160 °C en moule à cake, ou 14 min en moules à muffins." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher et râper très finement les carottes.
+    - Mélanger l'œuf, le lait et l'huile, puis la farine, la levure, le cumin, le comté et les carottes.
+    - Verser dans le moule et cuire jusqu'à ce que le centre soit bien pris et la carotte fondante.
+    - Laisser refroidir sur une grille, couper en tranches puis en bâtonnets avant de congeler.
+
+- id: muffins-petits-pois-chevre-menthe
+  nom: Muffins petits pois, chèvre frais et menthe
+  type: gouter
+  ingredients:
+    - { id: petits-pois, g: 35 }
+    - { id: chevre-frais, g: 12 }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: huile-olive, g: 3 }
+    - { id: levure-chimique, g: 0.5 }
+    - { id: menthe, g: 0.3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 27, consigne: "Petits pois 5 min à l'eau bouillante, puis muffins 22 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 19, consigne: "Petits pois 5 min à l'eau bouillante, puis muffins 14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Cuire les petits pois surgelés, les égoutter et les écraser à la fourchette (aucun petit pois entier avant 3 ans).
+    - Mélanger le chèvre écrasé, l'œuf, le lait et l'huile, puis la farine, la levure, les petits pois et la menthe ciselée.
+    - Remplir les moules aux deux tiers et cuire jusqu'à ce que le centre soit bien pris.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: petits-flans-courgette-petits-pois
+  nom: Petits flans courgette, petits pois et comté
+  type: gouter
+  ingredients:
+    - { id: courgette, g: 35 }
+    - { id: petits-pois, g: 25 }
+    - { id: lait, g: 40 }
+    - { id: oeuf, g: 15 }
+    - { id: maizena, g: 3 }
+    - { id: comte, g: 6, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 33, consigne: "Légumes 8 min à l'eau bouillante, puis 25 min à 160 °C au bain-marie en ramequins (20 min en moules à muffins). La lame d'un couteau doit ressortir sèche." }
+    - { methode: vapeur, cuissonMin: 26, consigne: "Légumes 8 min à la vapeur, puis ramequins couverts 18 min à la vapeur, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 11, consigne: "Légumes 5 min à couvert à 800 W, puis ramequins 6 min à 500 W par séquences de 1 min, jusqu'à ce que le centre soit pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moules-muffins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Couper la courgette en petits dés (décongelée et égouttée hors saison). La cuire avec les petits pois jusqu'à ce qu'ils soient très tendres, puis égoutter.
+    - Mixer les légumes avec l'œuf, le lait, la maïzena et le comté. Pour garder de la texture, écraser seulement les petits pois à la fourchette (aucun petit pois entier avant 3 ans).
+    - Verser dans les ramequins et cuire jusqu'à ce que les flans soient bien pris à cœur.
+    - Laisser tiédir puis réfrigérer rapidement.
+
+# ---------- Pancakes, crêpes épaisses, galettes et palets ----------
+- id: pancakes-patate-douce-orange
+  nom: Pancakes patate douce et orange
+  type: gouter
+  ingredients:
+    - { id: patate-douce, g: 40 }
+    - { id: farine, g: 15 }
+    - { id: lait, g: 25 }
+    - { id: oeuf, g: 10 }
+    - { id: orange, g: 15 }
+    - { id: levure-chimique, g: 0.3 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 35, consigne: "Patate douce 15 min à l'eau frémissante, puis petits pancakes 2 min par face à feu moyen, jusqu'à ce qu'ils soient pris à cœur." }
+    - { methode: four, cuissonMin: 27, consigne: "Patate douce 15 min à l'eau frémissante, puis pâte étalée sur 1 cm sur la plaque recouverte de papier cuisson, 12 min à 200 °C, puis découpée en carrés." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce, la couper en dés et la cuire jusqu'à ce qu'elle s'écrase facilement. L'égoutter et l'écraser finement.
+    - Laver l'orange, prélever un peu de zeste fin et presser le jus.
+    - Mélanger la purée de patate douce, l'œuf, le lait, le jus et le zeste, puis la farine, la levure et la cannelle.
+    - Cuire de petites louches dans une poêle légèrement huilée, ou sur la plaque au four.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: crepes-epaisses-epinards-emmental
+  nom: Crêpes épaisses aux épinards et à l'emmental
+  type: gouter
+  ingredients:
+    - { id: epinards, g: 30 }
+    - { id: farine, g: 16 }
+    - { id: lait, g: 40 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 2 }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Épinards 5 min à la casserole, puis crêpes épaisses de 15 cm, 2 min par face à feu moyen." }
+    - { methode: four, cuissonMin: 23, consigne: "Épinards 5 min à la casserole, puis pâte versée sur 1 cm dans un plat huilé, 18 min à 200 °C jusqu'à ce qu'elle soit bien prise, puis découpée en carrés." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire les épinards surgelés jusqu'à ce qu'ils soient bien chauds, les égoutter et les presser pour retirer l'eau.
+    - Mixer les épinards avec le lait, puis ajouter l'œuf, la farine, l'huile et l'emmental. Laisser reposer 10 min.
+    - Cuire des crêpes épaisses dans une poêle légèrement huilée jusqu'à ce qu'elles soient bien prises, ou cuire la pâte au four dans un plat.
+    - Laisser refroidir à plat, rouler et couper en tronçons ou en lanières avant de congeler.
+
+- id: galettes-brocoli-emmental
+  nom: Galettes de brocoli à l'emmental
+  type: gouter
+  ingredients:
+    - { id: brocoli, g: 45 }
+    - { id: farine, g: 10 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 2 }
+    - { id: emmental, g: 6, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 23, consigne: "Brocoli 8 min à l'eau bouillante, puis galettes 3 min par face à feu moyen." }
+    - { methode: four, cuissonMin: 28, consigne: "Brocoli 8 min à l'eau bouillante, puis galettes 20 min à 200 °C sur la plaque, en retournant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 22, consigne: "Brocoli 8 min à l'eau bouillante, puis galettes 14 min à 180 °C en retournant à mi-cuisson." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le brocoli en petites fleurettes (surgelé hors saison) et le cuire jusqu'à ce qu'il soit très tendre. L'égoutter, le presser et le hacher finement.
+    - Mélanger avec l'œuf, la farine et l'emmental.
+    - Former de petites galettes plates.
+    - Cuire jusqu'à ce qu'elles soient dorées et bien prises à cœur. Laisser refroidir sur une grille avant de congeler.
+
+- id: palets-panais-pomme
+  nom: Palets moelleux panais et pomme
+  type: gouter
+  ingredients:
+    - { id: panais, g: 35 }
+    - { id: pomme, g: 25 }
+    - { id: flocons-avoine, g: 15 }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 2 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "Palets 4 min par face à couvert, à feu moyen-doux, jusqu'à ce qu'ils soient pris à cœur et le panais tendre." }
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 190 °C sur la plaque recouverte de papier cuisson, en retournant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 170 °C en retournant à mi-cuisson." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher le panais et la pomme, les râper très finement. Mixer les flocons d'avoine en poudre pour les moins d'un an.
+    - Mélanger les râpés avec les flocons, l'œuf et la cannelle, puis laisser reposer 5 min.
+    - Former de petits palets plats et fins (pas de boules).
+    - Cuire jusqu'à ce qu'ils soient dorés, pris à cœur et que le panais s'écrase facilement. Laisser refroidir avant de congeler.
+
+- id: batonnets-polenta-courgette
+  nom: Bâtonnets de polenta à la courgette et à l'emmental
+  type: gouter
+  ingredients:
+    - { id: courgette, g: 45 }
+    - { id: polenta, g: 15 }
+    - { id: lait, g: 45 }
+    - { id: huile-olive, g: 2 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: basilic, g: 0.5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Courgette râpée 5 min dans le lait frémissant, puis polenta 5 à 7 min en remuant, jusqu'à ce qu'elle se détache des parois." }
+    - { methode: micro-ondes, cuissonMin: 9, consigne: "Courgette râpée et lait 4 min à couvert à 800 W, puis polenta 5 min en remuant chaque minute." }
+    - { methode: four, cuissonMin: 27, consigne: "Polenta cuite 12 min à la casserole, puis bâtonnets 15 min à 200 °C sur la plaque huilée pour les dorer." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Avec du lait infantile. Bâtonnets moelleux de la taille d'un doigt." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Râper finement la courgette (décongelée et égouttée hors saison).
+    - Cuire la courgette dans le lait, verser la polenta en pluie et cuire en remuant jusqu'à ce qu'elle soit très épaisse. Ajouter l'emmental et le basilic ciselé.
+    - Étaler sur 1,5 cm d'épaisseur dans un plat huilé et laisser prendre 1 h au frais.
+    - Couper en bâtonnets, à servir tels quels ou dorés au four. Congeler les bâtonnets à plat avant de les mettre en sachet.
+
+- id: batonnets-butternut-patate-douce
+  nom: Bâtonnets rôtis de butternut et patate douce, trempette au yaourt
+  type: gouter
+  ingredients:
+    - { id: butternut, g: 45 }
+    - { id: patate-douce, g: 35 }
+    - { id: huile-olive, g: 3 }
+    - { id: paprika, g: 0.1, secondaire: true }
+    - { id: yaourt, g: 30, secondaire: true }
+    - { id: ciboulette, g: 0.5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 200 °C sur la plaque recouverte de papier cuisson, en retournant à mi-cuisson, jusqu'à ce que les bâtonnets s'écrasent facilement." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "18 min à 180 °C en secouant à mi-cuisson." }
+    - { methode: poele, cuissonMin: 20, consigne: "20 min à couvert à feu moyen-doux, en retournant régulièrement, jusqu'à ce que les bâtonnets soient tendres." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Bâtonnets de la taille d'un doigt, très tendres à cœur." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la butternut et la patate douce, les couper en bâtonnets de la taille d'un doigt (hors saison, cubes de butternut surgelés).
+    - Les enrober d'huile et de paprika, puis les cuire jusqu'à ce qu'ils soient dorés et très tendres à cœur.
+    - Laisser refroidir les bâtonnets avant de les congeler à plat.
+    - Le jour du goûter, mélanger le yaourt avec la ciboulette ciselée pour la trempette.
+
+# ---------- Riz au lait ----------
+- id: riz-au-lait-carotte-cannelle
+  nom: Riz au lait à la carotte et à la cannelle
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: riz, g: 12 }
+    - { id: lait, g: 85 }
+    - { id: carotte, g: 30 }
+    - { id: datte, g: 6 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "35 min à feu très doux en remuant régulièrement, jusqu'à ce que le riz et la carotte soient fondants." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Programme dessert ou 8 min sous pression, puis 5 min à feu doux en remuant pour épaissir." }
+  ages:
+    m8-12: { note: "Avec du lait infantile. Mixer ou écraser finement." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Rincer le riz. Éplucher la carotte et la râper très finement. Mixer les dattes avec un peu de lait jusqu'à ce qu'il ne reste aucun morceau.
+    - Cuire le riz et la carotte dans le reste du lait avec la cannelle, jusqu'à ce que le riz soit fondant et crémeux.
+    - Hors du feu, incorporer le lait aux dattes.
+    - Mixer ou écraser selon l'âge, répartir dans les pots et laisser refroidir.
+
+# ---------- Tartinades et mouillettes ----------
+- id: houmous-carotte-mouillettes
+  nom: Houmous de carotte et mouillettes de pain
+  type: gouter
+  ingredients:
+    - { id: carotte, g: 50 }
+    - { id: pois-chiches, g: 20 }
+    - { id: puree-sesame, g: 3 }
+    - { id: huile-olive, g: 3 }
+    - { id: citron, g: 1, secondaire: true }
+    - { id: cumin, g: 0.1, secondaire: true }
+    - { id: pain, g: 25 }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Carottes en rondelles 20 min à l'eau frémissante, jusqu'à ce qu'elles s'écrasent facilement." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carottes en rondelles 20 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Carottes en rondelles 10 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Houmous lisse en couche fine sur des bâtonnets de pain de mie sans croûte." }
+    m12-24: { note: "Couche fine sur des bâtonnets de pain de mie." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes, les couper en rondelles et les cuire jusqu'à ce qu'elles s'écrasent facilement. Les égoutter et les laisser tiédir.
+    - Égoutter et rincer soigneusement les pois chiches.
+    - Mixer très finement les carottes, les pois chiches, la purée de sésame, l'huile, le jus de citron et le cumin, jusqu'à une crème lisse.
+    - Répartir le houmous dans des pots. Le pain de mie se garde à part et se coupe en mouillettes au moment du goûter.
+
+- id: creme-avocat-concombre-mouillettes
+  nom: Crème d'avocat au concombre et mouillettes de pain
+  type: gouter
+  ingredients:
+    - { id: avocat, g: 35 }
+    - { id: concombre, g: 25 }
+    - { id: yaourt, g: 20 }
+    - { id: citron, g: 1, secondaire: true }
+    - { id: menthe, g: 0.3, secondaire: true }
+    - { id: pain, g: 25 }
+  preparationMin: 10
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Crème mixée, en couche fine sur des bâtonnets de pain de mie sans croûte." }
+    m12-24: { note: "Couche fine sur des bâtonnets de pain de mie." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Peler et épépiner le concombre, le râper très finement et le presser dans un torchon pour retirer l'eau.
+    - Prélever la chair de l'avocat bien mûr et la mixer ou l'écraser finement avec le yaourt, le jus de citron et la menthe ciselée, puis ajouter le concombre.
+    - Répartir dans des pots bien fermés et filmer au contact pour limiter le noircissement. Le pain de mie se garde à part et se coupe en mouillettes au moment du goûter.
+
+# ---------- Smoothies (mixeur indispensable) ----------
+- id: smoothie-vert-epinards-pomme-banane
+  nom: Smoothie vert épinards, pomme et banane
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: epinards, g: 20 }
+    - { id: pomme, g: 40 }
+    - { id: banane, g: 40 }
+    - { id: yaourt, g: 40 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 6, consigne: "Pomme en dés et épinards 6 min à couvert avec un fond d'eau, puis refroidir." }
+    - { methode: micro-ondes, cuissonMin: 4, consigne: "Pomme en dés et épinards 4 min à couvert à 800 W, puis refroidir." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Éplucher et couper la pomme en dés. La cuire avec les épinards surgelés jusqu'à ce qu'elle soit tendre et les épinards bien chauds (les épinards surgelés se consomment toujours cuits). Laisser refroidir.
+    - Mixer très finement avec la banane bien mûre et le yaourt, en ajoutant un peu d'eau si besoin.
+    - Répartir dans des pots fermés et garder au frais. Les épinards cuits se consomment dans les 24 h.
+
+- id: smoothie-betterave-fraise-banane
+  nom: Smoothie betterave, fraise et banane
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: betterave, g: 25 }
+    - { id: fraise, g: 35 }
+    - { id: banane, g: 35 }
+    - { id: yaourt, g: 45 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 5, consigne: "Fraises (fraîches ou surgelées) 5 min à couvert, dont 2 min à franche ébullition, puis refroidir." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Fraises 3 min à couvert à 800 W, jusqu'à ébullition, puis refroidir." }
+  ages:
+    m6-8: { texture: lisse }
+    m8-12: { texture: lisse }
+    m12-24: { texture: lisse }
+    m24-36: { texture: lisse }
+    m36+: { texture: lisse }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Laver et équeuter les fraises, puis les compoter brièvement et les laisser refroidir (précaution sanitaire, indispensable avec des fraises surgelées).
+    - Peler la betterave cuite et la couper en dés.
+    - Mixer très finement la betterave, les fraises, la banane bien mûre et le yaourt.
+    - Répartir dans des pots fermés et garder au frais.
+
+# ---------- Desserts : compotes, crèmes et flans ----------
+- id: compote-pomme-carotte
+  nom: Compote pomme-carotte
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 65 }
+    - { id: carotte, g: 45 }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Carottes en fines rondelles 5 min à couvert avec un fond d'eau, puis pommes 15 min." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "20 min à la vapeur, carottes en fines rondelles et pommes en dés." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "10 min à couvert à 800 W avec un fond d'eau, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher les carottes et les couper en fines rondelles. Éplucher, épépiner et couper les pommes en dés.
+    - Cuire jusqu'à ce que les carottes s'écrasent très facilement entre deux doigts.
+    - Mixer ou écraser selon l'âge (très finement pour les 4-6 mois), puis répartir dans les pots.
+
+- id: compote-poire-butternut
+  nom: Compote poire-butternut à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 60 }
+    - { id: butternut, g: 45 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 14
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 18, consigne: "18 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 9, consigne: "9 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper la poire et la butternut en dés (hors saison, cubes de butternut surgelés).
+    - Cuire avec la cannelle jusqu'à ce que la courge s'écrase facilement.
+    - Mixer ou écraser selon l'âge, puis répartir dans les pots.
+
+- id: fromage-blanc-abricot-carotte
+  nom: Fromage blanc et compotée abricot-carotte
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fromage-blanc, g: 60 }
+    - { id: abricot, g: 35 }
+    - { id: carotte, g: 25 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 18, consigne: "Carottes 10 min à couvert avec un fond d'eau, puis abricots 8 min." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Carottes 10 min à la vapeur, puis abricots 8 min." }
+    - { methode: micro-ondes, cuissonMin: 9, consigne: "Carottes 5 min à couvert à 800 W avec un fond d'eau, puis abricots 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la carotte et la couper en fines rondelles. Laver, dénoyauter et couper les abricots (surgelés hors saison).
+    - Cuire la carotte, puis ajouter les abricots et la vanille et cuire jusqu'à ce que tout soit fondant.
+    - Mixer ou écraser la compotée selon l'âge et la laisser refroidir.
+    - Répartir le fromage blanc dans des pots et le napper de compotée.
+
+- id: creme-potimarron-vanille
+  nom: Crème de potimarron vanillée
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: potimarron, g: 50 }
+    - { id: lait, g: 60 }
+    - { id: maizena, g: 4 }
+    - { id: datte, g: 6 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 16, consigne: "Potimarron et dattes 12 min à couvert dans le lait frémissant, puis maïzena délayée, 3 min en fouettant jusqu'à épaississement." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Potimarron et dattes 6 min à couvert dans le lait à 800 W, puis maïzena délayée, 3 min en fouettant chaque minute." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Délayer la maïzena dans un peu de lait froid. Couper les dattes en petits morceaux.
+    - Épépiner et peler le potimarron, le couper en petits dés.
+    - Cuire le potimarron et les dattes dans le reste du lait avec la vanille jusqu'à ce qu'ils soient très tendres, puis ajouter la maïzena et cuire en fouettant jusqu'à épaississement.
+    - Mixer très finement (aucun morceau de datte), répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+- id: creme-patate-douce-clementine
+  nom: Crème de patate douce à la clémentine
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: patate-douce, g: 45 }
+    - { id: lait, g: 60 }
+    - { id: clementine, g: 25 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Patate douce en petits dés 15 min à couvert dans le lait frémissant, en remuant de temps en temps." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Patate douce 18 min à la vapeur, puis mixée avec le lait chaud." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Patate douce en petits dés 8 min à couvert dans le lait à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la patate douce et la couper en petits dés.
+    - La cuire dans le lait avec la vanille jusqu'à ce qu'elle s'écrase facilement.
+    - Peler les clémentines, retirer les pépins et presser le jus.
+    - Mixer très finement la patate douce, son lait de cuisson et le jus de clémentine. Répartir dans des pots et réfrigérer dès refroidissement.
+
+- id: creme-avocat-kiwi-banane
+  nom: Crème verte avocat, kiwi et banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: avocat, g: 30 }
+    - { id: kiwi, g: 35 }
+    - { id: banane, g: 45 }
+    - { id: citron, g: 1, secondaire: true }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Couper l'avocat bien mûr en deux, retirer le noyau et prélever la chair. Éplucher les kiwis bien mûrs et la banane.
+    - Mixer finement ou écraser à la fourchette avec quelques gouttes de citron.
+    - Répartir dans des pots bien fermés, filmer au contact pour limiter le noircissement et garder au frais.
+
+- id: flan-carotte-orange
+  nom: Flan carotte-orange
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: carotte, g: 40 }
+    - { id: orange, g: 20 }
+    - { id: lait, g: 50 }
+    - { id: oeuf, g: 15 }
+    - { id: maizena, g: 3 }
+    - { id: datte, g: 6 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Carottes 15 min à l'eau frémissante, puis 35 min à 160 °C au bain-marie en ramequins (45 min en moule à cake). La lame d'un couteau doit ressortir sèche." }
+    - { methode: vapeur, cuissonMin: 35, consigne: "Carottes 15 min à la vapeur, puis ramequins couverts 20 min à la vapeur, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Carottes 8 min à couvert à 800 W avec un fond d'eau, puis ramequins 6 min à 500 W par séquences de 1 min, jusqu'à ce que le centre soit pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moule-cake, moules-muffins]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher les carottes, les couper en rondelles et les cuire jusqu'à ce qu'elles s'écrasent facilement.
+    - Faire tremper les dattes 10 min dans un peu d'eau chaude. Laver l'orange, prélever un peu de zeste fin et presser le jus.
+    - Mixer finement les carottes, les dattes égouttées, le jus et le zeste avec le lait, puis ajouter l'œuf, la maïzena et la vanille et mixer encore.
+    - Verser dans les ramequins ou le moule et cuire jusqu'à ce que le flan soit bien pris à cœur.
+    - Laisser tiédir puis réfrigérer rapidement.
+
+- id: fondant-betterave-cacao
+  nom: Fondant betterave et cacao
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: betterave, g: 40 }
+    - { id: banane, g: 30 }
+    - { id: oeuf, g: 12 }
+    - { id: farine, g: 8 }
+    - { id: poudre-amande, g: 10, secondaire: true }
+    - { id: cacao, g: 3 }
+    - { id: huile-colza, g: 3 }
+    - { id: levure-chimique, g: 0.3 }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 170 °C en moule à cake, ou 15 min en moules à muffins, jusqu'à ce que le centre soit bien pris." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "18 min à 160 °C en moule à cake, ou 12 min en moules à muffins." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Ramequins remplis à moitié, 1 min 30 à 800 W par paire. Prolonger de 20 s si le centre n'est pas pris." }
+  ages:
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Peler la betterave cuite et la couper en morceaux.
+    - Mixer la betterave avec la banane bien mûre, l'œuf et l'huile jusqu'à une crème lisse.
+    - Ajouter la farine, la poudre d'amande, le cacao et la levure, et mélanger sans excès.
+    - Verser dans le moule ou les ramequins et cuire jusqu'à ce que le centre soit bien pris (aucune partie baveuse).
+    - Laisser refroidir, couper en carrés ou en bâtonnets avant de congeler.

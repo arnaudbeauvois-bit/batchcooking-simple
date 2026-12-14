@@ -1,0 +1,893 @@
+# Bases de la diversification : purées d'un ou deux légumes (4-6 mois, sans protéine ni laitage)
+# et purées de fruits. Quantités en grammes par portion de référence (12-24 mois) ;
+# le moteur applique le facteur de portion de chaque tranche (0,5 pour les 4-6 mois).
+# Jamais de sel, de sucre ni de miel. La matière grasse est ajoutée au service par le moteur.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# ---------- Purées de légumes, ingrédients disponibles toute l'année ----------
+- id: puree-carotte-pdt
+  nom: Purée carotte et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: carotte, g: 90 }
+    - { id: pomme-de-terre, g: 60, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carottes et pomme de terre 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Cuire 20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Cuire 10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes et la pomme de terre, les couper en rondelles et en petits cubes de même taille.
+    - Cuire jusqu'à ce que la pointe du couteau s'enfonce sans résistance.
+    - Mixer finement avec un peu d'eau de cuisson jusqu'à obtenir une purée lisse. Ne pas saler.
+
+- id: puree-patate-douce-carotte
+  nom: Purée patate douce et carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: carotte, g: 80 }
+    - { id: patate-douce, g: 70, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carottes et patate douce 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Cuire 20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Cuire 10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes et la patate douce, couper en rondelles et en cubes de même taille.
+    - Cuire jusqu'à ce que tout soit très tendre.
+    - Mixer finement avec un peu d'eau de cuisson. Ne pas saler.
+
+- id: puree-petits-pois
+  nom: Purée de petits pois
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: petits-pois, g: 140 }
+  preparationMin: 2
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 15, consigne: "Petits pois encore surgelés, 15 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min dans un fond d'eau frémissante, à couvert." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire les petits pois sans les décongeler, jusqu'à ce qu'ils s'écrasent facilement.
+    - Mixer très finement avec un peu d'eau de cuisson.
+    - Passer au tamis ou au moulin à légumes pour retirer les peaux. Ne pas saler.
+
+- id: puree-petits-pois-carotte
+  nom: Purée petits pois et carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: petits-pois, g: 80 }
+    - { id: carotte, g: 70, secondaire: true }
+  preparationMin: 6
+  finitionMin: 7
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carottes 20 min à la vapeur, petits pois ajoutés après 5 min." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Carottes 20 min dans un fond d'eau, petits pois ajoutés après 8 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Carottes 4 min puis petits pois 6 min, à couvert avec 3 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes et les couper en fines rondelles.
+    - Cuire carottes et petits pois jusqu'à ce qu'ils soient très tendres.
+    - Mixer très finement, puis passer au tamis ou au moulin à légumes pour retirer les peaux des petits pois. Ne pas saler.
+
+- id: puree-avocat
+  nom: Purée d'avocat
+  type: dejeuner
+  base: true
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: avocat, g: 140 }
+  preparationMin: 4
+  finitionMin: 4
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson ; avocat bien mûr, qui cède sous le doigt." }
+  ages:
+    m4-6: { note: "L'avocat est déjà riche en bonnes graisses, inutile d'ajouter de l'huile." }
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Laver la peau de l'avocat avant de l'ouvrir. Retirer le noyau et prélever la chair.
+    - Mixer avec un peu d'eau jusqu'à obtenir une purée bien lisse.
+    - Filmer au contact (la purée noircit à l'air) et congeler aussitôt les portions qui ne seront pas mangées le lendemain.
+
+- id: puree-patate-douce-petits-pois
+  nom: Purée patate douce et petits pois
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: petits-pois, g: 80 }
+    - { id: patate-douce, g: 70, secondaire: true }
+  preparationMin: 6
+  finitionMin: 7
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Patate douce 20 min à la vapeur, petits pois ajoutés après 5 min." }
+    - { methode: casserole, cuissonMin: 18, consigne: "Patate douce 18 min dans un fond d'eau, petits pois ajoutés après 6 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Patate douce 4 min puis petits pois 6 min, à couvert avec 3 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce et la couper en petits cubes.
+    - Cuire jusqu'à ce que tout soit très tendre.
+    - Mixer très finement, puis passer au tamis ou au moulin à légumes pour retirer les peaux des petits pois. Ne pas saler.
+
+# ---------- Purées de légumes de saison ----------
+- id: puree-potimarron
+  nom: Purée de potimarron
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: potimarron, g: 150 }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 18, consigne: "Cubes 18 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 18, consigne: "Cubes 18 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Cubes 10 min à couvert avec 3 c. à s. d'eau, à 800 W." }
+    - { methode: four, cuissonMin: 35, consigne: "Cubes 35 min à 180 °C dans un plat couvert avec un fond d'eau." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le potimarron, le couper en deux et retirer les graines. Retirer la peau pour une purée bien lisse.
+    - Couper en cubes et cuire jusqu'à ce que la pointe du couteau s'enfonce sans résistance.
+    - Mixer finement avec un peu d'eau de cuisson si besoin. Ne pas saler.
+
+- id: puree-panais
+  nom: Purée de panais
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: panais, g: 150 }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Rondelles 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Rondelles 20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Rondelles 10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les panais. Sur les gros panais, retirer le cœur dur et fibreux.
+    - Couper en rondelles et cuire jusqu'à ce qu'elles soient très tendres.
+    - Mixer finement avec un peu d'eau de cuisson. Ne pas saler.
+
+- id: puree-haricots-verts
+  nom: Purée de haricots verts
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: haricot-vert, g: 150 }
+  preparationMin: 8
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "20 min à la vapeur, jusqu'à ce qu'ils soient très tendres." }
+    - { methode: casserole, cuissonMin: 18, consigne: "18 min dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Équeuter les haricots frais et retirer les fils, ou utiliser des haricots surgelés extra-fins.
+    - Cuire plus longtemps que pour les adultes, jusqu'à ce qu'ils s'écrasent facilement.
+    - Mixer très finement avec un peu d'eau de cuisson, puis passer au tamis ou au moulin à légumes pour retirer les fibres. Ne pas saler.
+
+- id: puree-chou-fleur-pdt
+  nom: Purée chou-fleur et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: chou-fleur, g: 90 }
+    - { id: pomme-de-terre, g: 60, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre 20 min à la vapeur, fleurettes ajoutées après 5 min." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Pomme de terre 20 min à l'eau, fleurettes ajoutées après 5 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes, sans le trognon. Éplucher la pomme de terre et la couper en cubes.
+    - Cuire jusqu'à ce que tout soit très tendre.
+    - Mixer finement avec un peu d'eau de cuisson. Ne pas saler.
+
+- id: puree-poireau-pdt
+  nom: Purée poireau et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: poireau, g: 80 }
+    - { id: pomme-de-terre, g: 70, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Poireau et pomme de terre 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "12 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Garder le blanc et le vert tendre du poireau, le fendre et le laver soigneusement pour retirer la terre. Émincer finement.
+    - Éplucher la pomme de terre, la couper en cubes et cuire avec le poireau jusqu'à ce qu'il soit fondant.
+    - Mixer longuement pour qu'il ne reste aucun filament. Ne pas saler.
+
+- id: puree-fenouil-pdt
+  nom: Purée fenouil et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: fenouil, g: 90 }
+    - { id: pomme-de-terre, g: 60, secondaire: true }
+  preparationMin: 10
+  finitionMin: 7
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Fenouil émincé et pomme de terre 22 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 22, consigne: "22 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "12 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer les tiges, la base dure et la première couche fibreuse du fenouil, puis l'émincer finement. Éplucher la pomme de terre et la couper en cubes.
+    - Cuire jusqu'à ce que le fenouil soit fondant.
+    - Mixer longuement, puis passer au tamis s'il reste des fibres. Ne pas saler.
+
+- id: puree-navet-carotte
+  nom: Purée navet et carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: navet, g: 70 }
+    - { id: carotte, g: 80, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Navets et carottes 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "10 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Choisir de jeunes navets, plus doux. Éplucher navets et carottes, les couper en petits cubes et en rondelles.
+    - Cuire jusqu'à ce que tout soit très tendre.
+    - Mixer finement avec un peu d'eau de cuisson. Ne pas saler.
+
+- id: puree-courgette-carotte
+  nom: Purée courgette et carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: courgette, g: 80 }
+    - { id: carotte, g: 70, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carottes 20 min à la vapeur, courgette ajoutée après 8 min." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Carottes 20 min dans un fond d'eau, courgette ajoutée après 8 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Carottes 4 min puis courgette 6 min, à couvert avec 2 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes. Laver la courgette et l'éplucher une bande sur deux. Couper en rondelles.
+    - Cuire, puis égoutter soigneusement (la courgette rend beaucoup d'eau).
+    - Mixer finement. Ne pas saler.
+
+- id: puree-potiron-pdt
+  nom: Purée potiron et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: potiron, g: 90 }
+    - { id: pomme-de-terre, g: 60, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Potiron et pomme de terre 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "12 min à couvert avec 2 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher le potiron, retirer les graines et les filaments. Éplucher la pomme de terre. Couper en cubes.
+    - Cuire jusqu'à ce que tout soit très tendre, puis égoutter.
+    - Mixer finement. Ne pas saler.
+
+- id: puree-brocoli-courgette
+  nom: Purée brocoli et courgette
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: brocoli, g: 80 }
+    - { id: courgette, g: 70, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 14, consigne: "Fleurettes de brocoli et rondelles de courgette 14 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min dans un fond d'eau frémissante, à couvert." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert avec 2 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le brocoli en petites fleurettes, sans les grosses tiges. Laver la courgette, l'éplucher une bande sur deux et la couper en rondelles.
+    - Cuire jusqu'à ce que tout soit très tendre, puis égoutter.
+    - Mixer finement. Ne pas saler.
+
+- id: puree-haricots-verts-courgette
+  nom: Purée haricots verts et courgette
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: haricot-vert, g: 80 }
+    - { id: courgette, g: 70, secondaire: true }
+  preparationMin: 8
+  finitionMin: 7
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Haricots verts 20 min à la vapeur, courgette ajoutée après 8 min." }
+    - { methode: casserole, cuissonMin: 18, consigne: "Haricots verts 18 min dans l'eau frémissante, courgette ajoutée après 6 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Haricots 4 min puis courgette 6 min, à couvert avec 3 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Équeuter les haricots et retirer les fils (ou utiliser des haricots surgelés extra-fins). Laver la courgette, l'éplucher une bande sur deux, couper en rondelles.
+    - Cuire jusqu'à ce que les haricots s'écrasent facilement, puis égoutter.
+    - Mixer très finement, puis passer au tamis ou au moulin à légumes pour retirer les fibres. Ne pas saler.
+
+- id: puree-butternut-patate-douce
+  nom: Purée butternut et patate douce
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: butternut, g: 90 }
+    - { id: patate-douce, g: 60, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Cubes de courge et de patate douce 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "12 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+    - { methode: four, cuissonMin: 35, consigne: "Cubes 35 min à 180 °C dans un plat couvert avec un fond d'eau." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la courge et la patate douce, retirer les graines de la courge. Couper en cubes de même taille.
+    - Cuire jusqu'à ce que la pointe du couteau s'enfonce sans résistance.
+    - Mixer finement avec un peu d'eau de cuisson. Ne pas saler.
+
+- id: puree-courgette-pdt
+  nom: Purée courgette et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: courgette, g: 90 }
+    - { id: pomme-de-terre, g: 60, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre 20 min à la vapeur, courgette ajoutée après 8 min." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Pomme de terre 20 min dans un fond d'eau, courgette ajoutée après 8 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Pomme de terre 4 min puis courgette 6 min, à couvert avec 2 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en petits cubes. Laver la courgette, l'éplucher une bande sur deux, couper en rondelles.
+    - Cuire, puis égoutter soigneusement.
+    - Mixer finement. Ne pas saler.
+
+- id: puree-poireau-carotte
+  nom: Purée poireau et carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: poireau, g: 70 }
+    - { id: carotte, g: 80, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Poireau et carottes 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "20 min à couvert dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "12 min à couvert avec 3 c. à s. d'eau, à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Garder le blanc et le vert tendre du poireau, le fendre et le laver soigneusement. Émincer finement. Éplucher les carottes et les couper en rondelles.
+    - Cuire jusqu'à ce que tout soit fondant.
+    - Mixer longuement pour qu'il ne reste aucun filament. Ne pas saler.
+
+# ---------- Purées de fruits ----------
+- id: compote-poire
+  nom: Compote de poire
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: poire, g: 100 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Choisir des poires bien mûres. Les éplucher, les épépiner et les couper en morceaux.
+    - Cuire jusqu'à ce qu'elles soient fondantes.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-peche
+  nom: Compote de pêche
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: peche, g: 100 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Laver et peler les pêches (la peau se retire facilement après 30 s dans l'eau bouillante), les dénoyauter et les couper en morceaux.
+    - Cuire jusqu'à ce qu'elles soient fondantes.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-abricot
+  nom: Compote d'abricot
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: abricot, g: 100 }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à couvert à 800 W." }
+  ages:
+    m4-6: { note: "Passer au tamis s'il reste des morceaux de peau." }
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Laver les abricots bien mûrs, les ouvrir et les dénoyauter (surgelés, les utiliser sans décongeler).
+    - Cuire jusqu'à ce qu'ils se défassent.
+    - Mixer finement, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-prune
+  nom: Compote de prune
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: prune, g: 100 }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Laver les prunes bien mûres (reines-claudes, mirabelles ou quetsches), les ouvrir et retirer tous les noyaux.
+    - Cuire jusqu'à ce qu'elles se défassent, puis retirer les peaux qui se détachent.
+    - Mixer ou passer au moulin à légumes pour une compote bien lisse ; écraser pour les plus grands. La prune est légèrement laxative, commencer par de petites quantités.
+
+- id: puree-banane
+  nom: Purée de banane
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: banane, g: 100 }
+  preparationMin: 3
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Banane très mûre, mixée ou écrasée crue." }
+    - { methode: vapeur, cuissonMin: 5, consigne: "5 min à la vapeur, plus digeste pour les premières cuillères." }
+    - { methode: micro-ondes, cuissonMin: 2, consigne: "2 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 1, congelMois: 3 }
+  etapes:
+    - Choisir des bananes bien mûres, à la peau tigrée. Les éplucher et les couper en rondelles.
+    - Cuire si on le souhaite, puis mixer finement, ou écraser à la fourchette pour les plus grands.
+    - La purée noircit à l'air. Filmer au contact et congeler aussitôt les portions qui ne seront pas mangées le lendemain.
+
+- id: compote-pomme-banane
+  nom: Compote pomme-banane
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 60 }
+    - { id: banane, g: 40 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Pommes 15 min à couvert avec un fond d'eau, banane ajoutée les 3 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Pommes 15 min à la vapeur, banane ajoutée les 3 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Pommes 5 min puis banane 2 min, à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Éplucher la banane et la couper en rondelles.
+    - Cuire jusqu'à ce que les pommes se défassent.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: puree-mangue
+  nom: Purée de mangue
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: mangue, g: 100 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Mangue très mûre et tendre, mixée crue." }
+    - { methode: vapeur, cuissonMin: 5, consigne: "Si la mangue est un peu ferme, 5 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Si la mangue est un peu ferme, 3 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 1, congelMois: 3 }
+  etapes:
+    - Laver la mangue, l'éplucher et prélever la chair en laissant les parties fibreuses autour du noyau.
+    - Mixer finement, ou écraser à la fourchette pour les plus grands.
+    - Congeler aussitôt les portions qui ne seront pas mangées le lendemain.
+
+- id: puree-melon
+  nom: Purée de melon
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: melon, g: 100 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson ; melon bien mûr et parfumé." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Laver et sécher l'écorce du melon avant de l'ouvrir, pour que le couteau n'entraîne pas de bactéries dans la chair.
+    - Retirer les graines et l'écorce, couper la chair en dés.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Garder au frigo et congeler aussitôt ce qui ne sera pas mangé le lendemain.
+
+- id: compote-pomme-fraise
+  nom: Compote pomme-fraise
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 60 }
+    - { id: fraise, g: 40, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau, fraises ajoutées après 5 min." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur, fraises ajoutées après 5 min." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m6-8: { note: "Passer au tamis pour retirer les petites graines." }
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Laver et équeuter les fraises, les couper en deux (surgelées, les ajouter sans décongeler).
+    - Cuire jusqu'à ce que les pommes se défassent. Les fraises surgelées sont toujours cuites.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-pomme-pruneau
+  nom: Compote pomme-pruneau
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 85 }
+    - { id: pruneau, g: 15, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Pommes et pruneaux 15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Pommes et pruneaux 15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert avec 2 c. à s. d'eau, à 800 W." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Ouvrir chaque pruneau pour vérifier qu'il ne reste aucun noyau, puis le couper en petits morceaux.
+    - Cuire ensemble jusqu'à ce que tout soit fondant.
+    - Mixer très finement, sans morceau de peau de pruneau ; écraser pour les plus grands. Le pruneau est laxatif, en donner peu au début.
+
+- id: compote-pomme-mangue
+  nom: Compote pomme-mangue
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 60 }
+    - { id: mangue, g: 40, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Pommes 15 min à couvert avec un fond d'eau, mangue ajoutée après 10 min." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Pommes 15 min à la vapeur, mangue ajoutée après 10 min." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Pommes 4 min puis mangue 3 min, à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Éplucher la mangue et couper la chair en dés, sans les fibres autour du noyau.
+    - Cuire jusqu'à ce que les pommes se défassent.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-pomme-clementine
+  nom: Compote pomme-clémentine
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 75 }
+    - { id: clementine, g: 25 }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert à 800 W, en remuant à mi-cuisson." }
+  ages:
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Éplucher les clémentines, retirer la peau blanche et tous les pépins.
+    - Cuire ensemble jusqu'à ce que les pommes se défassent.
+    - Mixer très finement pour qu'il ne reste aucune membrane, ou écraser pour les plus grands. Aucun sucre ajouté.
+
+- id: puree-kiwi-banane
+  nom: Purée kiwi-banane
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: kiwi, g: 50 }
+    - { id: banane, g: 50 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson ; kiwis et banane bien mûrs." }
+  ages:
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 1, congelMois: 3 }
+  etapes:
+    - Éplucher les kiwis bien mûrs et retirer le cœur blanc s'il est dur. Éplucher la banane.
+    - Mixer, ou écraser à la fourchette pour les plus grands.
+    - Le kiwi est acide et peut rougir le tour de la bouche, en proposer peu au début. Congeler aussitôt ce qui ne sera pas mangé le lendemain.
+
+- id: compote-poire-banane
+  nom: Compote poire-banane
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: poire, g: 60 }
+    - { id: banane, g: 40 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher les poires et les bananes, épépiner les poires et couper en morceaux.
+    - Cuire jusqu'à ce que les fruits soient fondants.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-pomme-abricot
+  nom: Compote pomme-abricot
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 60 }
+    - { id: abricot, g: 40 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher et épépiner les pommes, dénoyauter les abricots, couper en morceaux.
+    - Cuire jusqu'à ce que les fruits soient fondants.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-pomme-peche
+  nom: Compote pomme-pêche
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 50 }
+    - { id: peche, g: 50 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher les fruits, retirer pépins et noyaux, couper en morceaux.
+    - Cuire jusqu'à ce que les fruits soient fondants.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-poire-mangue
+  nom: Compote poire-mangue
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: poire, g: 60 }
+    - { id: mangue, g: 40 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher les fruits, épépiner les poires, retirer le noyau de la mangue, couper en morceaux.
+    - Cuire jusqu'à ce que les fruits soient fondants.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.
+
+- id: compote-pomme-poire-banane
+  nom: Compote pomme, poire et banane
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 40 }
+    - { id: poire, g: 30 }
+    - { id: banane, g: 30 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher les fruits, épépiner pommes et poires, couper en morceaux.
+    - Cuire jusqu'à ce que les fruits soient fondants.
+    - Mixer, ou écraser à la fourchette pour les plus grands. Aucun sucre ajouté.

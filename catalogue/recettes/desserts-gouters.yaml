@@ -1,0 +1,338 @@
+# Desserts et goûters. Aucun sucre ajouté : la douceur vient des fruits.
+
+# ---------- Desserts ----------
+- id: compote-pomme
+  nom: Compote de pomme
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 100 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes.
+    - Cuire jusqu'à ce qu'elles se défassent.
+    - Mixer ou écraser. Pas de cannelle avant 6 mois si l'on préfère rester sur le goût nature.
+
+- id: compote-pomme-poire
+  nom: Compote pomme-poire
+  type: dessert
+  aussi: [gouter]
+  base: true
+  ingredients:
+    - { id: pomme, g: 50 }
+    - { id: poire, g: 50 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les fruits.
+    - Cuire puis mixer ou écraser.
+
+- id: compote-pomme-fruits-rouges
+  nom: Compote pomme et fruits rouges
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 70 }
+    - { id: fruits-rouges, g: 30 }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W." }
+  ages:
+    m6-8: { note: "Passer au tamis pour retirer les petites graines." }
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher et couper les pommes, ajouter les fruits rouges encore surgelés.
+    - Cuire puis mixer.
+
+- id: puree-mangue-banane
+  nom: Purée mangue-banane crue
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: mangue, g: 60 }
+    - { id: banane, g: 40 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m4-6: {}
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: morceaux }
+  conservation: { frigoJours: 1, congelMois: 3 }
+  etapes:
+    - Éplucher les fruits, mixer ou écraser.
+    - Congeler aussitôt les portions qui ne seront pas mangées le lendemain.
+
+- id: compote-abricot-peche
+  nom: Compote abricot-pêche
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: abricot, g: 50 }
+    - { id: peche, g: 50 }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à couvert." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Laver, dénoyauter et peler les fruits.
+    - Cuire puis mixer.
+
+- id: riz-au-lait-vanille
+  nom: Riz au lait à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: riz, g: 15 }
+    - { id: lait, g: 100 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 3
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "35 min à feu très doux en remuant régulièrement." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Programme dessert ou 8 min sous pression." }
+  ages:
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Rincer le riz. Porter le lait à frémissement avec la vanille.
+    - Cuire jusqu'à ce que le riz soit fondant et crémeux.
+    - Répartir dans les ramequins et laisser refroidir.
+
+- id: poire-pochee-fromage-blanc
+  nom: Poire pochée et fromage blanc
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 70 }
+    - { id: fromage-blanc, g: 50 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Pocher 12 min dans de l'eau frémissante." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à couvert." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher les poires et les couper en quartiers.
+    - Cuire, laisser tiédir.
+    - Servir sur le fromage blanc au moment du repas.
+
+# ---------- Goûters ----------
+- id: muffins-banane-avoine
+  nom: Muffins banane et avoine
+  type: gouter
+  ingredients:
+    - { id: banane, g: 40 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: oeuf, g: 10 }
+    - { id: lait, g: 15 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "12 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Écraser les bananes bien mûres.
+    - Mélanger avec les flocons mixés, l'œuf, le lait et la levure.
+    - Remplir les moules aux deux tiers et cuire.
+
+- id: pancakes-pomme
+  nom: Pancakes à la pomme râpée
+  type: gouter
+  ingredients:
+    - { id: farine, g: 20 }
+    - { id: lait, g: 30 }
+    - { id: oeuf, g: 10 }
+    - { id: pomme, g: 30 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 10
+  finitionMin: 3
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "Petits pancakes 2 min par face à feu moyen." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mélanger farine, levure, œuf et lait. Ajouter la pomme râpée.
+    - Cuire de petites louches dans une poêle légèrement huilée.
+    - Laisser refroidir sur une grille avant de congeler.
+
+- id: biscuits-avoine-pomme
+  nom: Biscuits moelleux avoine et compote
+  type: gouter
+  ingredients:
+    - { id: flocons-avoine, g: 20 }
+    - { id: pomme, g: 25 }
+    - { id: beurre, g: 3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 2
+  cuissons:
+    - { methode: four, cuissonMin: 15, consigne: "15 min à 180 °C sur plaque." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 170 °C sur papier cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 4, congelMois: 3 }
+  etapes:
+    - Râper finement la pomme, mélanger avec les flocons et le beurre fondu.
+    - Former de petits disques.
+    - Cuire jusqu'à ce qu'ils soient dorés.
+
+- id: cake-carotte-amande
+  nom: Mini-cakes carotte et amande
+  type: gouter
+  ingredients:
+    - { id: carotte, g: 30 }
+    - { id: farine, g: 15 }
+    - { id: poudre-amande, g: 8, secondaire: true }
+    - { id: oeuf, g: 10 }
+    - { id: huile-colza, g: 4 }
+    - { id: banane, g: 20 }
+    - { id: levure-chimique, g: 0.5 }
+  preparationMin: 15
+  finitionMin: 3
+  cuissons:
+    - { methode: four, cuissonMin: 22, consigne: "22 min à 170 °C." }
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 160 °C." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, moule-cake]]
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Râper finement les carottes, écraser la banane.
+    - Mélanger tous les ingrédients.
+    - Remplir les moules et cuire.
+
+- id: galettes-patate-douce
+  nom: Galettes de patate douce
+  type: gouter
+  ingredients:
+    - { id: patate-douce, g: 50 }
+    - { id: farine, g: 10 }
+    - { id: oeuf, g: 8 }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: airfryer, cuissonMin: 14, consigne: "14 min à 180 °C en retournant à mi-cuisson." }
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 200 °C sur plaque." }
+    - { methode: poele, cuissonMin: 15, consigne: "3 min par face à feu moyen." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Râper la patate douce, mélanger avec la farine et l'œuf.
+    - Former de petites galettes plates.
+    - Cuire jusqu'à ce qu'elles soient dorées et tendres à cœur.
+
+- id: yaourt-fruits-rouges
+  nom: Yaourt aux fruits rouges
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: yaourt, g: 100 }
+    - { id: fruits-rouges, g: 30 }
+  preparationMin: 4
+  finitionMin: 3
+  cuissons:
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Fruits rouges 3 min à couvert pour les compoter." }
+    - { methode: casserole, cuissonMin: 5, consigne: "Fruits rouges 5 min à feu doux." }
+  ages:
+    m8-12: { note: "Passer les fruits au tamis." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 0 }
+  etapes:
+    - Compoter les fruits rouges et les écraser.
+    - Répartir au fond des pots, couvrir de yaourt.
+
+- id: semoule-lait-poire
+  nom: Semoule au lait et poire
+  type: gouter
+  aussi: [dessert]
+  ingredients:
+    - { id: semoule, g: 15 }
+    - { id: lait, g: 100 }
+    - { id: poire, g: 40 }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Semoule 5 min dans le lait frémissant, poire compotée à part 5 min." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "Lait et semoule 4 min en remuant, poire 2 min." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Cuire la semoule dans le lait jusqu'à épaississement.
+    - Compoter la poire et la mixer.
+    - Répartir la semoule dans les pots et napper de poire.

@@ -1,0 +1,764 @@
+# Déjeuners « pivots » au poisson, à l'œuf et végétariens : formats variés (soupes-repas, gratin,
+# brandade, curry, bouillabaisse, crumble, bowl, quiche, cake, croquettes, pain perdu, lasagnes…)
+# construits sur des ingrédients pivots communs (carotte, petits pois, épinards, pomme de terre,
+# riz, semoule, lait…).
+# Quantités en grammes par portion de référence (12-24 mois).
+# Poisson + œuf : 26 g maximum cumulés par portion de référence (œuf de liaison compris).
+# Poisson : toujours vérifier les arêtes, cuisson à cœur (chair opaque qui s'effeuille).
+# Œuf : toujours bien pris, jamais coulant.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+# =====================================================================
+# POISSON — plats mixables (6 mois et plus)
+# =====================================================================
+
+- id: chaudree-lieu-noir-petits-pois
+  nom: Chaudrée douce de lieu noir, carotte et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 60 }
+    - { id: petits-pois, g: 50, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: lieu-noir, g: 20 }
+    - { id: lait, g: 40 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon fondu 3 min dans un fond d'eau, carotte et pomme de terre 15 min à couvert à hauteur d'eau, puis petits pois et lait ; lieu noir posé dessus les 8 dernières minutes, à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Carotte, pomme de terre et oignon 6 min sous pression à hauteur d'eau ; ouvrir, ajouter petits pois, lait et lieu noir, 6 à 8 min à petits frémissements." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Légumes 12 min à couvert à 800 W avec un fond d'eau, puis lait et lieu noir 4 à 6 min ; prolonger si le centre du poisson reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: { note: "Mixer moins finement, en gardant de petits grains de légumes." }
+    m12-24: { note: "Soupe épaisse, légumes en petits dés fondants et poisson émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte, la pomme de terre et l'oignon, les couper en petits dés.
+    - Cuire les légumes jusqu'à ce qu'ils soient très tendres, puis ajouter le lait sans faire bouillir fort, et le lieu noir.
+    - Le poisson est cuit quand sa chair est opaque à cœur et s'effeuille. L'émietter en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer en velouté épais pour les petits ; servir en soupe à petits morceaux pour les grands.
+
+- id: bouillabaisse-douce-lieu-noir
+  nom: Bouillabaisse douce de lieu noir au fenouil et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 60 }
+    - { id: pulpe-tomate, g: 50 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: lieu-noir, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: laurier, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Oignon, ail et fenouil fondus 5 min dans l'huile ; pulpe de tomate, pommes de terre, curcuma et laurier à hauteur d'eau 20 min à couvert ; lieu noir en morceaux ajouté les 8 dernières minutes, à petits frémissements." }
+    - { methode: autocuiseur, cuissonMin: 16, consigne: "Légumes, pulpe et eau 7 min sous pression ; ouvrir, ajouter le lieu noir et cuire 6 à 8 min à petits frémissements." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Légumes, pulpe et un fond d'eau 14 min à couvert à 800 W en remuant à mi-cuisson, puis lieu noir 4 à 5 min ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, pommes de terre et fenouil en petits dés fondants, poisson émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer les tiges et la première couche du fenouil, puis l'émincer très finement. Éplucher les pommes de terre et les couper en dés. Émincer l'oignon et l'ail.
+    - Couper le lieu noir en morceaux en vérifiant soigneusement l'absence d'arêtes.
+    - Cuire jusqu'à ce que le fenouil soit fondant et que le lieu noir soit opaque à cœur et s'effeuille, puis retirer le laurier.
+    - Émietter le poisson en revérifiant les arêtes. Mixer pour les petits ; servir en soupe épaisse pour les grands.
+
+- id: brandade-cabillaud-courgette
+  nom: Brandade douce de cabillaud frais, courgettes fondantes
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: cabillaud, g: 20 }
+    - { id: lait, g: 25 }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Pommes de terre 20 min à l'eau ; cabillaud poché 8 min dans le lait frémissant avec l'ail ; courgettes 10 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pommes de terre et courgettes 20 min à la vapeur, cabillaud posé dessus les 8 dernières minutes ; lait tiédi à part avec l'ail." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Pommes de terre 8 min à couvert à 800 W, courgettes 5 min, puis cabillaud 3 à 4 min dans le lait ; prolonger si le centre reste translucide." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Brandade écrasée à la fourchette, courgettes en demi-rondelles fondantes à côté." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en cubes. Laver les courgettes, les éplucher une bande sur deux et les couper en demi-rondelles.
+    - Cuire jusqu'à ce que tout soit tendre et que le cabillaud soit opaque à cœur et s'effeuille.
+    - Émietter le cabillaud en vérifiant soigneusement l'absence d'arêtes. Retirer l'ail ou l'écraser finement.
+    - Écraser les pommes de terre avec le cabillaud, le lait chaud, l'huile d'olive et le persil ciselé. Servir avec les courgettes fondantes, ou tout mixer ensemble pour les petits.
+
+- id: curry-saumon-brocoli-coco
+  nom: Curry doux de saumon au brocoli et au lait de coco, riz
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: saumon, g: 20 }
+    - { id: lait-coco, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Oignon fondu 3 min, brocoli, curcuma et lait de coco allongé d'eau 12 min à couvert, saumon en dés ajouté les 7 dernières minutes ; riz 15 à 18 min à part." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau, puis laisser gonfler ; brocoli 5 min à couvert, puis lait de coco et saumon en dés 3 à 4 min." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Brocoli 15 min à la vapeur, saumon posé dessus les 8 dernières minutes, puis nappés du lait de coco chauffé au curcuma ; riz cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Saumon en petits morceaux dans la sauce, brocoli en fleurettes fondantes, sur le riz." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Retirer la peau du saumon et vérifier soigneusement l'absence d'arêtes, à la pince si besoin ; le couper en dés.
+    - Détailler le brocoli en petites fleurettes et émincer l'oignon.
+    - Cuire jusqu'à ce que le brocoli soit très tendre et le saumon opaque à cœur ; cuire le riz bien tendre.
+    - Revérifier les arêtes en écrasant le saumon. Mixer avec le riz pour les petits ; servir le curry sur le riz pour les grands.
+
+- id: colin-betterave-carotte-quinoa
+  nom: Colin, purée rose de betterave et carotte, quinoa
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 60 }
+    - { id: carotte, g: 60 }
+    - { id: quinoa, g: 25 }
+    - { id: colin, g: 20 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Carotte 20 min à la vapeur, betterave et colin posés dessus les 8 dernières minutes ; quinoa rincé 15 min dans 3 fois son volume d'eau." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Quinoa rincé et carotte 15 min dans 3 fois leur volume d'eau, betterave ajoutée 3 min ; colin poché 6 à 8 min à part dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Quinoa 12 min à 800 W dans 3 fois son volume d'eau ; carotte 8 min à couvert avec 3 c. à s. d'eau, puis betterave et colin posés dessus 3 à 4 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Colin émietté sur le quinoa, betterave et carotte en petits dés fondants." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte et la couper en rondelles ; couper la betterave cuite en dés. Rincer le quinoa.
+    - Cuire jusqu'à ce que la carotte soit très tendre, le quinoa bien gonflé et le colin opaque à cœur.
+    - Émietter le colin en vérifiant soigneusement l'absence d'arêtes.
+    - Mixer betterave, carotte et crème en purée rose, ajouter la ciboulette ciselée. Servir avec le colin et le quinoa, ou tout mixer pour les petits. La betterave peut colorer les selles, sans gravité.
+
+- id: petites-pates-poireaux-truite
+  nom: Petites pâtes crémeuses aux poireaux et à la truite
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 120 }
+    - { id: petites-pates, g: 25 }
+    - { id: truite, g: 20 }
+    - { id: creme-fraiche, g: 6, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Poireaux fondus 15 min à couvert avec un fond d'eau, truite posée dessus les 8 dernières minutes ; petites pâtes 8 min dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Petites pâtes 8 min à 800 W dans un grand volume d'eau, égouttées ; poireaux 8 min à couvert avec 3 c. à s. d'eau, truite posée dessus 3 à 4 min." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Poireaux 18 min à la vapeur, truite posée dessus les 8 dernières minutes ; petites pâtes cuites à part à l'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Truite émiettée dans les pâtes à la fondue de poireaux." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Fendre les poireaux, les laver soigneusement et les émincer très finement.
+    - Retirer la peau de la truite et vérifier soigneusement l'absence d'arêtes, à la pince si besoin.
+    - Cuire jusqu'à ce que les poireaux soient fondants et que la truite soit opaque à cœur et s'effeuille. Cuire les petites pâtes bien tendres.
+    - Émietter la truite en revérifiant les arêtes, mélanger avec les poireaux, la crème hors du feu, la ciboulette et les pâtes. Mixer pour les petits.
+
+# =====================================================================
+# POISSON — plats en morceaux (8 ou 12 mois et plus)
+# =====================================================================
+
+- id: gratin-cabillaud-epinards-pdt
+  nom: Gratin de cabillaud aux épinards et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 100 }
+    - { id: pomme-de-terre, g: 75 }
+    - { id: cabillaud, g: 20 }
+    - { id: lait, g: 35 }
+    - { id: maizena, g: 3, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Pommes de terre en fines rondelles précuites 10 min à l'eau ; gratin 30 min à 180 °C, jusqu'à ce que le cabillaud soit opaque à cœur." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Pommes de terre 8 min à couvert à 800 W ; gratin assemblé 10 à 12 min à couvert à 800 W, en vérifiant que le poisson est opaque au centre." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Version sans gratin. Pommes de terre 15 min à l'eau ; épinards à la crème 5 min, cabillaud poché dedans 6 à 8 min à couvert." }
+  ages:
+    m8-12: { note: "Écraser à la fourchette en revérifiant les arêtes." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher les pommes de terre et les couper en fines rondelles. Décongeler les épinards et les presser.
+    - Délayer la fécule dans le lait froid, chauffer en remuant jusqu'à épaississement, puis ajouter les épinards et la muscade.
+    - Couper le cabillaud en petits cubes en vérifiant soigneusement l'absence d'arêtes, du bout des doigts.
+    - Alterner pommes de terre, cabillaud et épinards à la crème dans le plat, parsemer d'emmental et cuire jusqu'à ce que le poisson soit opaque et s'effeuille.
+
+- id: paella-douce-lieu-noir
+  nom: Riz façon paëlla douce au lieu noir, tomate, courgette et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: tomate, g: 50 }
+    - { id: courgette, g: 50 }
+    - { id: petits-pois, g: 30, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: lieu-noir, g: 20 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: ail, g: 1, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Oignon et ail fondus 3 min dans l'huile, tomate et courgette 5 min, riz mouillé de 3 fois son volume d'eau au curcuma, 18 min à couvert ; petits pois et lieu noir posés dessus les 8 dernières minutes." }
+    - { methode: four, cuissonMin: 40, consigne: "Même base dans un plat couvert 35 à 40 min à 180 °C ; petits pois et lieu noir ajoutés les 12 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Riz, tomate, courgette, aromates et eau 15 min à couvert à 800 W en remuant à mi-cuisson, puis petits pois et lieu noir 5 min." }
+  ages:
+    m8-12: { note: "Riz bien cuit écrasé avec les légumes et le poisson émietté." }
+    m12-24: { note: "Courgette en petits dés fondants, poisson émietté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Ébouillanter et peler la tomate, la couper en dés. Laver la courgette et la couper en petits dés. Émincer l'oignon et l'ail.
+    - Couper le lieu noir en morceaux en vérifiant soigneusement l'absence d'arêtes.
+    - Cuire jusqu'à ce que le riz soit très tendre et que le lieu noir soit opaque à cœur.
+    - Effeuiller le poisson dans le riz en revérifiant les arêtes. Refroidir rapidement avant de mettre au frais.
+
+- id: crumble-merlu-chou-fleur
+  nom: Crumble salé de merlu au chou-fleur
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: merlu, g: 20 }
+    - { id: lait, g: 30 }
+    - { id: flocons-avoine, g: 20 }
+    - { id: maizena, g: 3, secondaire: true }
+    - { id: beurre, g: 4, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Chou-fleur précuit 12 min à la vapeur ou à l'eau ; plat garni de chou-fleur, merlu en dés et sauce, couvert du crumble, 20 à 25 min à 190 °C." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Chou-fleur précuit 12 min ; plat adapté 15 à 18 min à 180 °C, couvert d'une feuille les 5 premières minutes si le crumble dore trop vite." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Chou-fleur 7 min à couvert à 800 W, puis merlu et sauce 4 à 5 min à couvert ; crumble doré 4 min à la poêle à part et parsemé dessus." }
+  ages:
+    m8-12: { note: "Crumble humecté de sauce, le tout écrasé à la fourchette." }
+    m12-24: { note: "Crumble bien imbibé de sauce, sans morceaux croquants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Détailler le chou-fleur en petites fleurettes et le précuire jusqu'à ce qu'il soit tendre.
+    - Couper le merlu en dés en vérifiant soigneusement l'absence d'arêtes.
+    - Délayer la fécule dans le lait froid et chauffer en remuant jusqu'à épaississement. Mélanger avec le chou-fleur et le merlu dans le plat.
+    - Sabler du bout des doigts flocons d'avoine, beurre et emmental, répartir sur le plat et cuire jusqu'à ce que le merlu soit opaque à cœur.
+
+- id: bowl-saumon-riz-avocat
+  nom: Bowl tiède de riz au saumon, carotte, avocat et concombre râpé
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: carotte, g: 50 }
+    - { id: concombre, g: 40 }
+    - { id: avocat, g: 30 }
+    - { id: riz, g: 25 }
+    - { id: saumon, g: 20 }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Carotte en dés 15 min à la vapeur, saumon posé dessus les 8 dernières minutes ; riz 15 à 18 min à l'eau." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Riz 15 à 18 min à l'eau, carotte en dés ajoutée les 12 dernières minutes ; saumon poché 7 à 8 min à part dans l'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Riz 12 min à 800 W dans 3 fois son volume d'eau ; carotte 6 min à couvert avec 3 c. à s. d'eau, saumon posé dessus 3 à 4 min." }
+  ages:
+    m12-24: { note: "Concombre épluché et râpé très finement, avocat écrasé, saumon émietté, carotte en dés fondants." }
+    m24-36: { note: "Concombre râpé finement, jamais en dés avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte et la couper en petits dés. Retirer la peau du saumon et vérifier soigneusement l'absence d'arêtes.
+    - Cuire jusqu'à ce que le riz et la carotte soient tendres et le saumon opaque à cœur. Émietter le saumon en revérifiant les arêtes. Refroidir rapidement le riz avant de le mettre au frais.
+    - Le jour du service, écraser l'avocat avec le citron et la ciboulette ciselée ; éplucher, épépiner et râper finement le concombre.
+    - Disposer riz, carotte et saumon réchauffés dans le bol, puis l'avocat écrasé et le concombre râpé.
+
+# =====================================================================
+# ŒUF — toujours bien pris, jamais coulant
+# =====================================================================
+
+- id: chakchouka-douce-semoule
+  nom: Chakchouka douce aux œufs bien pris, semoule
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 60 }
+    - { id: tomate, g: 60 }
+    - { id: semoule, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Oignon et poivron fondus 15 min à couvert dans l'huile, tomate ajoutée 10 min ; œufs battus versés dans la sauce, remués 4 à 5 min à feu doux jusqu'à ce qu'ils soient entièrement pris. Semoule gonflée 5 min dans son volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Poivron, oignon et tomate 12 min à couvert à 800 W en remuant à mi-cuisson ; œufs battus incorporés, 2 à 3 min en remuant toutes les 30 s jusqu'à ce qu'ils soient entièrement pris. Semoule gonflée à couvert dans l'eau chaude." }
+    - { methode: four, cuissonMin: 40, consigne: "Sauce 25 min à 180 °C dans un plat couvert ; œufs battus incorporés, 10 à 12 min à découvert jusqu'à ce qu'ils soient fermes. Semoule gonflée à part." }
+  ages:
+    m6-8: { note: "Mixer la sauce aux œufs bien pris avec la semoule." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Œufs en petits morceaux dans la sauce, sur la semoule." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Ébouillanter et peler les tomates, les épépiner. Éplucher le poivron à l'économe, retirer graines et filaments, le couper en petits dés. Émincer l'oignon.
+    - Cuire la sauce jusqu'à ce que le poivron soit très fondant.
+    - Ajouter les œufs battus et cuire en remuant jusqu'à ce qu'ils soient entièrement pris, sans aucune partie baveuse.
+    - Servir sur la semoule ; mixer l'ensemble pour les petits.
+
+- id: oeufs-durs-creme-champignons-pdt
+  nom: Œufs durs à la crème de champignons, carottes et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 60 }
+    - { id: carotte, g: 50 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 35 }
+    - { id: maizena, g: 3, secondaire: true }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Œufs 10 min dans l'eau bouillante ; carottes et pommes de terre 20 min à l'eau ; échalote et champignons 8 min à couvert, puis lait épaissi à la fécule 2 min en remuant." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Œufs 12 à 13 min à la vapeur ; carottes, pommes de terre, champignons et échalote 20 à 25 min à la vapeur ; sauce au lait épaissie 3 min à la casserole." }
+  ages:
+    m6-8: { note: "Mixer la sauce, les légumes et l'œuf bien dur ensemble." }
+    m8-12: {}
+    m12-24: { note: "Œuf dur écrasé à la fourchette dans la sauce, légumes en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire les œufs 10 min dans l'eau bouillante, jusqu'à ce que le jaune soit entièrement dur, puis les refroidir et les écaler.
+    - Éplucher carottes et pommes de terre et les couper en dés. Nettoyer et émincer finement les champignons, ciseler l'échalote.
+    - Cuire les légumes jusqu'à ce qu'ils soient fondants, puis napper les champignons du lait épaissi à la fécule et ajouter le persil ciselé.
+    - Écraser ou hacher les œufs durs dans la sauce aux champignons et servir avec carottes et pommes de terre ; mixer le tout pour les petits. Hacher finement l'œuf avant de congeler, car le blanc entier devient caoutchouteux.
+
+- id: quiche-sans-pate-asperges-pdt
+  nom: Quiche sans pâte aux asperges vertes et pommes de terre, à la ciboulette
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 110 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 40 }
+    - { id: fromage-blanc, g: 20 }
+    - { id: farine, g: 10, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Asperges et pommes de terre précuites 12 min à la vapeur ou à l'eau ; quiche 35 à 40 min à 180 °C, jusqu'à ce que la lame d'un couteau ressorte sèche au centre." }
+    - { methode: airfryer, cuissonMin: 40, consigne: "Légumes précuits 12 min ; quiche dans un plat adapté 25 à 30 min à 160 °C, couverte à mi-cuisson si elle dore trop vite." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Légumes 8 min à couvert à 800 W ; quiche 8 à 10 min à 600 W par paliers de 2 min, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Écraser la quiche à la fourchette ou la servir en bâtonnets fondants." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les couper en petits tronçons. Éplucher les pommes de terre et les couper en petits dés.
+    - Précuire asperges et pommes de terre jusqu'à ce qu'elles soient tendres, puis bien les égoutter.
+    - Fouetter les œufs avec la farine, le lait, le fromage blanc et la ciboulette ciselée. Ajouter les légumes, verser dans le plat et parsemer d'emmental.
+    - Cuire jusqu'à ce que la quiche soit bien prise et ferme au centre, sans aucune partie liquide.
+
+- id: cake-repas-carotte-epinards
+  nom: Cake salé repas à la carotte, aux épinards et à l'emmental
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: carotte, g: 50 }
+    - { id: epinards, g: 50 }
+    - { id: farine, g: 25, secondaire: true }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 25 }
+    - { id: huile-colza, g: 5 }
+    - { id: levure-chimique, g: 1 }
+    - { id: emmental, g: 8, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Moule à cake 40 à 45 min à 180 °C (moules à muffins 20 à 25 min), jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: vapeur, cuissonMin: 30, consigne: "Ramequins ou moules à muffins couverts 25 à 30 min à la vapeur, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Ramequins ou moules à muffins en silicone, 2 min 30 à 3 min à 800 W pour 2 portions, puis 1 min de repos ; prolonger par 30 s si le centre reste humide." }
+  ages:
+    m8-12: { note: "En bâtonnets moelleux ou émietté, avec un peu de lait si besoin." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 2 }
+  etapes:
+    - Éplucher la carotte et la râper très finement. Décongeler les épinards et les presser fortement.
+    - Fouetter les œufs avec le lait et l'huile, puis ajouter la farine, la levure et la muscade.
+    - Incorporer la carotte, les épinards et l'emmental, puis verser dans le moule huilé.
+    - Cuire jusqu'à ce que le cake soit bien pris à cœur. Démouler tiède et couper en tranches ou en bâtonnets.
+
+- id: croquettes-quinoa-panais
+  nom: Croquettes de quinoa au panais et au comté, carottes fondantes
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 60 }
+    - { id: carotte, g: 50, secondaire: true }
+    - { id: quinoa, g: 25 }
+    - { id: oeuf, g: 20 }
+    - { id: flocons-avoine, g: 10 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Quinoa 15 min à l'eau, panais et carottes 15 min à la vapeur ou à l'eau ; croquettes 20 à 25 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Quinoa et légumes précuits 15 min ; croquettes 12 à 14 min à 190 °C." }
+    - { methode: poele, cuissonMin: 30, consigne: "Quinoa et légumes précuits 15 min ; croquettes 5 à 6 min par face à feu moyen dans un filet d'huile." }
+  ages:
+    m8-12: { note: "Croquette écrasée avec les carottes fondantes." }
+    m12-24: { note: "Croquettes en bâtonnets moelleux, carottes en dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Rincer le quinoa et le cuire jusqu'à ce qu'il soit très tendre, puis bien l'égoutter. Éplucher panais et carottes et les couper en cubes.
+    - Cuire les légumes jusqu'à ce qu'ils soient fondants, puis écraser le panais.
+    - Mélanger quinoa, panais écrasé, œufs battus, flocons d'avoine, comté et persil ciselé. Former de petites croquettes aplaties.
+    - Cuire jusqu'à ce que les croquettes soient dorées et fermes à cœur, l'œuf bien pris. Servir avec les carottes fondantes.
+
+- id: gratin-coquillettes-butternut-oeuf
+  nom: Gratin de coquillettes à la crème de butternut
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 110 }
+    - { id: pates, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 40 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Butternut 15 min à la vapeur ou à l'eau, coquillettes 8 min à l'eau ; gratin 25 min à 180 °C, jusqu'à ce que l'appareil soit pris à cœur." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Butternut 8 min à couvert à 800 W, coquillettes 8 min dans un grand volume d'eau ; gratin 6 à 8 min à 600 W par paliers de 2 min, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Écraser à la fourchette, coquillettes bien cuites." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher, épépiner et couper la butternut, la cuire jusqu'à ce qu'elle soit fondante. Cuire les coquillettes bien tendres.
+    - Mixer la butternut avec le lait, les œufs et le thym effeuillé.
+    - Mélanger avec les coquillettes dans le plat et parsemer d'emmental.
+    - Cuire jusqu'à ce que l'appareil soit bien pris au centre, sans partie liquide.
+
+- id: pain-perdu-sale-tomate-courgette
+  nom: Pain perdu salé, fondue de tomates et courgettes
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 70 }
+    - { id: tomate, g: 50 }
+    - { id: pain, g: 25 }
+    - { id: oeuf, g: 22 }
+    - { id: lait, g: 30 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+    - { id: huile-olive, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Fondue de courgette et tomate 15 min à couvert dans l'huile ; tranches imbibées cuites 3 à 4 min par face à feu moyen, jusqu'à ce que l'œuf soit entièrement pris à cœur." }
+    - { methode: four, cuissonMin: 30, consigne: "Fondue 15 min à la casserole ; tranches imbibées 15 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 25, consigne: "Fondue 15 min à la casserole ; tranches imbibées 8 à 10 min à 180 °C, retournées à mi-cuisson." }
+  ages:
+    m8-12: { note: "Pain perdu bien cuit coupé en petits morceaux et écrasé avec la fondue." }
+    m12-24: { note: "En bâtonnets moelleux, fondue de légumes à côté." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver la courgette et la couper en petits dés ; ébouillanter, peler et épépiner la tomate, la couper en dés. Cuire en fondue avec le basilic ciselé.
+    - Battre les œufs avec le lait et l'emmental, y tremper les tranches de pain des deux côtés.
+    - Cuire jusqu'à ce que le pain perdu soit doré et ferme à cœur, sans œuf liquide.
+    - Couper en bâtonnets et servir avec la fondue de légumes.
+
+# =====================================================================
+# VÉGÉTARIEN — plats mixables (6 mois et plus)
+# =====================================================================
+
+- id: veloute-pois-casses-carotte
+  nom: Velouté-repas de pois cassés, carotte et patate douce
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 100 }
+    - { id: patate-douce, g: 50 }
+    - { id: pois-casses, g: 30 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: laurier, g: 0.1, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Pois cassés rincés, carotte, patate douce, oignon, cumin et laurier couverts de 4 fois leur volume d'eau, 45 à 50 min à petits frémissements, en remuant de temps en temps." }
+    - { methode: autocuiseur, cuissonMin: 22, consigne: "Tous les ingrédients et 3 fois leur volume d'eau, 15 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Velouté épais, avec quelques petits dés de carotte fondants si l'enfant les accepte." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les pois cassés. Éplucher la carotte, la patate douce et l'oignon, les couper en dés.
+    - Cuire jusqu'à ce que les pois cassés se défassent complètement, puis retirer le laurier.
+    - Mixer très finement avec la crème, et passer au moulin à légumes si des peaux subsistent. Le velouté épaissit en refroidissant, l'allonger d'eau chaude au réchauffage.
+
+- id: parmentier-vegetal-tofu-carotte
+  nom: Parmentier végétal au tofu émietté et aux carottes
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 90 }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: tofu, g: 35 }
+    - { id: lait, g: 25 }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: emmental, g: 4, secondaire: true }
+  preparationMin: 18
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Pommes de terre et carottes 20 min à la vapeur ou à l'eau ; garniture tofu-carottes 5 min à la poêle ; parmentier gratiné 15 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Pommes de terre et carottes 20 min à l'eau ; tofu émietté, oignon et pulpe 8 min à couvert avec les carottes ; monter en couches dans les pots, sans gratiner." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Pommes de terre et carottes 12 min à couvert à 800 W avec un fond d'eau ; tofu, oignon et pulpe 4 min ; parmentier assemblé réchauffé 3 min." }
+  ages:
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les pommes de terre, les carottes et l'oignon. Couper les pommes de terre en cubes, râper ou couper finement les carottes.
+    - Égoutter le tofu, le presser dans un torchon propre puis l'émietter finement à la fourchette.
+    - Cuire les pommes de terre jusqu'à ce qu'elles s'écrasent. Cuire carottes, oignon, tofu, pulpe de tomate et thym jusqu'à ce que les carottes soient fondantes.
+    - Écraser les pommes de terre avec le lait chaud. Étaler la garniture dans le plat, couvrir de purée et parsemer d'emmental.
+
+- id: minestrone-automne-haricots-blancs
+  nom: Minestrone d'automne aux haricots blancs, potiron, poireau et petites pâtes
+  type: dejeuner
+  ingredients:
+    - { id: potiron, g: 70 }
+    - { id: poireau, g: 40, secondaire: true }
+    - { id: haricots-blancs, g: 40 }
+    - { id: petites-pates, g: 20 }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: emmental, g: 3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Poireau fondu 5 min à couvert, potiron, pulpe de tomate, thym et 3 fois leur volume d'eau 12 min ; haricots blancs et petites pâtes ajoutés les 8 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Poireau, potiron, pulpe et eau 5 min sous pression ; ouvrir, ajouter haricots et pâtes, 8 min à frémissements." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Poireau, potiron, pulpe et eau 11 min à couvert à 800 W ; ajouter haricots et pâtes, 8 min en remuant à mi-cuisson." }
+  ages:
+    m6-8: { note: "Mixer finement, jusqu'à ce que les peaux des haricots disparaissent." }
+    m8-12: {}
+    m12-24: { note: "Soupe épaisse, haricots blancs légèrement écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer soigneusement les haricots blancs à l'eau froide. Éplucher, épépiner et couper le potiron en petits dés. Fendre le poireau, le laver soigneusement et l'émincer finement.
+    - Cuire jusqu'à ce que les légumes soient fondants et les pâtes bien tendres.
+    - Mixer pour les petits ; servir en soupe épaisse pour les grands, parsemée d'emmental.
+
+- id: polenta-ragout-lentilles-celeri
+  nom: Polenta crémeuse et ragoût de lentilles corail au céleri et à la carotte
+  type: dejeuner
+  ingredients:
+    - { id: celeri-rave, g: 60 }
+    - { id: carotte, g: 50 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: polenta, g: 20 }
+    - { id: lait, g: 30, secondaire: true }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: thym, g: 0.2, secondaire: true }
+    - { id: comte, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon fondu 3 min, céleri et carotte en petits dés, lentilles rincées, pulpe et 3 fois leur volume d'eau 18 à 20 min ; polenta versée en pluie dans le lait et l'eau frémissants, 5 à 8 min en remuant." }
+    - { methode: micro-ondes, cuissonMin: 22, consigne: "Ragoût 16 min à couvert à 800 W en remuant à mi-cuisson ; polenta et liquide 3 à 4 min en remuant chaque minute." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Ragoût 7 min sous pression ; polenta cuite à la casserole pendant ce temps." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Ragoût en petits morceaux fondants sur la polenta crémeuse." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les lentilles. Éplucher le céleri-rave, la carotte et l'oignon, les couper en petits dés.
+    - Cuire le ragoût jusqu'à ce que les lentilles se défassent et que les légumes soient fondants.
+    - Cuire la polenta jusqu'à ce qu'elle soit lisse et crémeuse, puis ajouter le comté. Elle se raffermit en refroidissant, la détendre avec un peu de lait chaud au réchauffage.
+    - Mixer ragoût et polenta pour les petits ; servir le ragoût sur la polenta pour les grands.
+
+- id: flageolets-printaniers-asperges
+  nom: Ragoût printanier de flageolets, asperges, carottes et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 60 }
+    - { id: carotte, g: 50, secondaire: true }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: flageolets, g: 45 }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Échalote fondue 2 min, carotte et pomme de terre en dés 15 min à couvert à mi-hauteur d'eau ; asperges ajoutées 10 min, flageolets les 5 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Carotte et pomme de terre 25 min à la vapeur, asperges les 12 dernières minutes ; flageolets réchauffés 5 min à la casserole avec l'échalote." }
+    - { methode: micro-ondes, cuissonMin: 16, consigne: "Carotte, pomme de terre et échalote 9 min à couvert à 800 W avec 4 c. à s. d'eau, asperges 5 min, puis flageolets 2 min." }
+  ages:
+    m6-8: { note: "Mixer très finement, avec surtout les pointes et le haut des tiges d'asperges." }
+    m8-12: {}
+    m12-24: { note: "Flageolets légèrement écrasés, légumes en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer soigneusement les flageolets à l'eau froide. Casser la base dure des asperges, éplucher les tiges et les couper en tronçons. Éplucher la carotte et la pomme de terre et les couper en dés.
+    - Cuire jusqu'à ce que tous les légumes soient très tendres.
+    - Ajouter les flageolets et le persil ciselé. Mixer pour les petits ; écraser légèrement les flageolets pour ceux qui mangent en morceaux.
+
+# =====================================================================
+# VÉGÉTARIEN — plats en morceaux (8 mois et plus)
+# =====================================================================
+
+- id: galettes-pois-chiches-concombre-yaourt
+  nom: Galettes de pois chiches à la patate douce, carottes fondantes et sauce concombre-yaourt
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 70 }
+    - { id: concombre, g: 30 }
+    - { id: patate-douce, g: 40 }
+    - { id: pois-chiches, g: 45 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: yaourt, g: 20 }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: huile-colza, g: 3, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Patate douce et carottes 15 min à la vapeur ou à l'eau ; galettes 20 min à 200 °C sur plaque huilée, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Patate douce et carottes précuites 15 min ; galettes 10 à 12 min à 190 °C." }
+    - { methode: poele, cuissonMin: 30, consigne: "Patate douce et carottes précuites 15 min à l'eau ; galettes 4 à 5 min par face à feu moyen dans un filet d'huile." }
+  ages:
+    m8-12: { note: "Galette écrasée avec les carottes, concombre râpé très finement dans le yaourt." }
+    m12-24: { note: "Galettes en bâtonnets moelleux, concombre râpé très finement." }
+    m24-36: { note: "Concombre râpé finement, jamais en dés avant 3 ans." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer et égoutter les pois chiches. Éplucher la patate douce et les carottes, les couper en cubes et les cuire jusqu'à ce qu'elles s'écrasent.
+    - Mixer ou écraser finement pois chiches, patate douce, flocons d'avoine, cumin et persil, jusqu'à ce qu'il ne reste aucun pois chiche entier.
+    - Former de petites galettes aplaties et les cuire jusqu'à ce qu'elles soient dorées et chaudes à cœur.
+    - Éplucher, épépiner et râper finement le concombre, puis le mélanger au yaourt. Garder cette sauce à part au frais (les portions congelées reçoivent une sauce préparée le jour même).
+
+- id: semoule-tofu-asperges-courgette
+  nom: Semoule tiède au tofu, asperges vertes et courgette
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 80 }
+    - { id: courgette, g: 40, secondaire: true }
+    - { id: semoule, g: 25 }
+    - { id: tofu, g: 35 }
+    - { id: huile-olive, g: 3, secondaire: true }
+    - { id: citron, g: 2, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Asperges et courgette 10 min à l'eau ou à la vapeur ; tofu émietté doré 5 min dans l'huile, légumes ajoutés 2 min ; semoule gonflée 5 min dans son volume d'eau bouillante." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Asperges, courgette et tofu en petits dés 12 min à la vapeur ; semoule gonflée dans l'eau bouillante, puis le tout mélangé avec l'huile et le citron." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Asperges et courgette 6 min à couvert à 800 W avec 3 c. à s. d'eau, tofu émietté 2 min ; semoule gonflée à couvert dans l'eau chaude." }
+  ages:
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Casser la base dure des asperges, éplucher les tiges et les couper en petits tronçons. Laver la courgette et la couper en petits dés.
+    - Égoutter le tofu, le presser dans un torchon propre puis l'émietter à la fourchette.
+    - Cuire les légumes jusqu'à ce qu'ils soient très tendres et faire gonfler la semoule.
+    - Mélanger semoule, légumes et tofu avec l'huile, quelques gouttes de citron et la ciboulette ciselée.
+
+- id: lasagnes-patate-douce-epinards-lentilles
+  nom: Lasagnes de patate douce aux épinards, ricotta et sauce tomate aux lentilles corail
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 70 }
+    - { id: pulpe-tomate, g: 40 }
+    - { id: patate-douce, g: 60 }
+    - { id: lentilles-corail, g: 25 }
+    - { id: ricotta, g: 25 }
+    - { id: emmental, g: 4, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Sauce 15 min à la casserole ; patate douce en tranches fines précuites 6 min à l'eau ; lasagnes 30 à 35 min à 180 °C, jusqu'à ce que la patate douce soit fondante." }
+    - { methode: micro-ondes, cuissonMin: 28, consigne: "Sauce 12 min à couvert à 800 W en remuant à mi-cuisson ; patate douce 5 min ; lasagnes assemblées 10 min à couvert à 800 W." }
+  ages:
+    m8-12: { note: "Écraser à la fourchette." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les lentilles et les cuire dans la pulpe de tomate allongée d'eau jusqu'à ce qu'elles se défassent.
+    - Éplucher la patate douce, la couper en tranches très fines et les précuire. Décongeler les épinards, les presser et les mélanger à la ricotta et à la muscade.
+    - Alterner dans le plat tranches de patate douce, épinards à la ricotta et sauce aux lentilles. Finir par la sauce et l'emmental.
+    - Cuire jusqu'à ce que la patate douce soit fondante à cœur.

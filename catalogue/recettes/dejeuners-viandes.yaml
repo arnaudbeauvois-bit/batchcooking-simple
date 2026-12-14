@@ -1,0 +1,996 @@
+# Déjeuners à la viande : purées complètes et mijotés mixables, plats en morceaux, plats familiaux.
+# Quantités en grammes par portion de référence (12-24 mois).
+# Pour la viande et l'œuf, le moteur applique la quantité selon l'âge (regles.ts).
+# preparationMin / finitionMin : temps actif pour 4 portions.
+# Viandes toujours cuites à cœur, sans trace rosée. Jamais de sel, de cube de bouillon ni de sucre.
+
+# ---------- Plats mixables (de 6 mois à 3 ans et plus) ----------
+
+- id: panais-poire-veau-pdt
+  nom: Purée de panais à la poire, veau et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 90 }
+    - { id: poire, g: 30, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: veau, g: 20 }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Panais et pomme de terre 22 min à la vapeur, veau et poire ajoutés les 12 dernières minutes." }
+    - { methode: casserole, cuissonMin: 22, consigne: "Légumes dans un fond d'eau frémissante à couvert, veau et poire ajoutés les 12 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Tout dans le panier avec un fond d'eau, 8 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Veau en petits dés, purée écrasée à la fourchette." }
+    m36+: { note: "Veau en petits dés, purée écrasée à la fourchette." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher le panais, la pomme de terre et la poire, retirer le cœur du panais s'il est fibreux, couper en cubes. Couper le veau en dés.
+    - Cuire jusqu'à ce que les légumes soient très tendres et le veau cuit à cœur.
+    - Mixer avec un peu d'eau de cuisson pour les plus petits, écraser pour les plus grands.
+
+- id: porc-pomme-celeri-rave
+  nom: Filet mignon aux pommes, purée de céleri-rave
+  type: dejeuner
+  ingredients:
+    - { id: celeri-rave, g: 90 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: pomme, g: 30, secondaire: true }
+    - { id: porc, g: 20 }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Céleri et pomme de terre 25 min dans un fond d'eau ; porc et pomme mijotés 15 min à couvert dans une petite casserole avec un peu d'eau." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Céleri et pomme de terre 25 min à la vapeur, porc et pomme ajoutés les 15 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Tout dans le panier avec un fond d'eau, 9 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Porc en petits dés fondants, pomme en lamelles, purée à part." }
+    m36+: { note: "Porc en petits dés fondants, pomme en lamelles, purée à part." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher le céleri-rave, la pomme de terre et la pomme, couper en cubes. Dégraisser le filet mignon et le couper en dés.
+    - Cuire jusqu'à ce que le céleri soit très tendre et le porc cuit à cœur, sans trace rosée.
+    - Mixer l'ensemble pour les plus petits ; pour les grands, écraser la purée et servir le porc et la pomme à côté.
+
+- id: brocoli-patate-douce-poulet
+  nom: Brocoli, patate douce et poulet
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 110 }
+    - { id: patate-douce, g: 70 }
+    - { id: poulet, g: 20 }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Patate douce et poulet 20 min à la vapeur, fleurettes de brocoli ajoutées les 10 dernières minutes." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Patate douce 20 min à l'eau, brocoli ajouté à 10 min ; poulet poché les 12 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 13, consigne: "Patate douce et poulet 8 min à couvert à 800 W avec 3 c. à s. d'eau, puis brocoli 5 min ; vérifier que le poulet est blanc à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Petites fleurettes bien tendres, poulet en petits dés, patate douce en cubes." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce et la couper en cubes. Détailler le brocoli en petites fleurettes. Couper le poulet en dés.
+    - Cuire jusqu'à ce que tout soit tendre et le poulet blanc à cœur.
+    - Mixer avec un peu d'eau de cuisson pour les plus petits, écraser ou laisser en morceaux pour les grands.
+
+- id: haricots-verts-veau-pdt
+  nom: Haricots verts, veau et pommes de terre au persil
+  type: dejeuner
+  ingredients:
+    - { id: haricot-vert, g: 110 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: veau, g: 20 }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 25, consigne: "Pommes de terre et haricots verts 25 min à la vapeur, veau ajouté les 12 dernières minutes." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Légumes 25 min à l'eau frémissante, veau poché les 12 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Tout dans le panier avec un fond d'eau, 7 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Haricots verts coupés en tronçons courts, bien fondants." }
+    m24-36: { note: "Haricots verts coupés en tronçons courts." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Équeuter les haricots verts, éplucher et couper les pommes de terre. Couper le veau en dés.
+    - Cuire jusqu'à ce que les haricots soient très tendres (plus longtemps que pour les adultes) et le veau cuit à cœur.
+    - Mixer finement pour les plus petits (les haricots sont fibreux), ajouter le persil ciselé au moment de servir.
+
+- id: fenouil-dinde-riz
+  nom: Fondue de fenouil, dinde et riz
+  type: dejeuner
+  ingredients:
+    - { id: fenouil, g: 80 }
+    - { id: courgette, g: 40, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: dinde, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Fenouil et courgette émincés mijotés 25 min à couvert avec un fond d'eau, dinde ajoutée à 12 min ; riz cuit à part." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Fenouil 25 min à la vapeur, courgette et dinde ajoutées les 12 dernières minutes ; riz dans le bol à riz." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Riz, légumes et dinde avec 2 fois le volume d'eau du riz, 8 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Fenouil émincé finement, dinde en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer les tiges et la première couche fibreuse du fenouil, l'émincer finement. Couper la courgette et la dinde en dés.
+    - Cuire jusqu'à ce que le fenouil soit fondant et la dinde cuite à cœur.
+    - Mixer pour les plus petits ; servir avec le riz pour les plus grands.
+
+- id: risotto-petits-pois-poulet
+  nom: Risotto petits pois et poulet
+  type: dejeuner
+  ingredients:
+    - { id: riz, g: 30 }
+    - { id: petits-pois, g: 100 }
+    - { id: poulet, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Faire suer l'oignon, nacrer le riz, mouiller d'eau chaude peu à peu ; petits pois et poulet ajoutés à 12 min." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Programme risotto ou 7 min sous pression avec 3 fois le volume d'eau du riz." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Riz et oignon avec 3 fois leur volume d'eau, 10 min à couvert à 800 W ; ajouter petits pois et poulet, 8 min en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Petits pois légèrement écrasés, poulet en petits dés." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Ciseler l'oignon, couper le poulet en petits dés.
+    - Cuire le risotto jusqu'à ce que le riz soit très fondant et le poulet blanc à cœur.
+    - Hors du feu, ajouter l'emmental. Mixer pour les plus petits ; écraser légèrement les petits pois avant 3 ans.
+
+- id: florentine-epinards-boeuf
+  nom: Purée florentine aux épinards et au bœuf
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 90 }
+    - { id: pomme-de-terre, g: 80 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Pommes de terre 20 min à l'eau, épinards ajoutés à 10 min ; bœuf émietté cuit 8 min à couvert avec un fond d'eau, jusqu'à disparition de toute trace rosée." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Pommes de terre en cubes 8 min à couvert à 800 W, ajouter épinards et bœuf émietté, 6 min en remuant à mi-cuisson ; aucune trace rosée." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pommes de terre 22 min à la vapeur, épinards et bœuf émietté (dans un bol) ajoutés les 12 dernières minutes." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et couper les pommes de terre. Laisser les épinards surgelés en bloc.
+    - Cuire le bœuf émietté à cœur, sans trace rosée, et les légumes jusqu'à tendreté.
+    - Mixer ou écraser avec la crème. Refroidir rapidement puis réfrigérer ou congeler, car les épinards ne doivent pas rester à température ambiante.
+
+- id: betterave-poulet-pdt
+  nom: Purée rose à la betterave, poulet et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: betterave, g: 90 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: poulet, g: 20 }
+    - { id: pomme, g: 20, secondaire: true }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre, pomme et poulet 20 min à la vapeur ; la betterave, déjà cuite, est ajoutée au mixage." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Pomme de terre et pomme 20 min à l'eau, poulet poché les 12 dernières minutes ; betterave ajoutée au mixage." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Pomme de terre, pomme et poulet en dés 10-12 min à couvert à 800 W avec 3 c. à s. d'eau ; vérifier que le poulet est blanc à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Betterave et poulet en petits dés, pomme de terre écrasée." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et couper la pomme de terre et la pomme. Couper le poulet en dés et la betterave cuite en cubes.
+    - Cuire pomme de terre, pomme et poulet jusqu'à tendreté, poulet blanc à cœur.
+    - Mixer avec la betterave pour les plus petits. Refroidir rapidement puis réfrigérer ou congeler.
+
+- id: potimarron-porc-polenta
+  nom: Potimarron, porc et polenta crémeuse
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 110 }
+    - { id: polenta, g: 25 }
+    - { id: porc, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Potimarron et porc 20 min à couvert dans un fond d'eau ; polenta versée en pluie dans 4 fois son volume d'eau, 5 min en remuant." }
+    - { methode: vapeur, cuissonMin: 20, consigne: "Potimarron et porc 20 min à la vapeur ; polenta cuite 5 min à la casserole." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Potimarron et porc 10 min à couvert à 800 W ; polenta 4-5 min dans 4 fois son volume d'eau, en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Potimarron et porc en petits dés sur la polenta." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver le potimarron, retirer les graines et le couper en cubes (l'éplucher pour les plus petits). Couper le porc en dés.
+    - Cuire jusqu'à ce que le potimarron soit fondant et le porc cuit à cœur, sans trace rosée. Cuire la polenta.
+    - Mixer potimarron et porc avec un peu d'eau de cuisson pour les plus petits, servir sur la polenta crémeuse.
+
+- id: blettes-dinde-pdt
+  nom: Blettes fondantes, dinde et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: blette, g: 100 }
+    - { id: pomme-de-terre, g: 80 }
+    - { id: dinde, g: 20 }
+    - { id: ricotta, g: 10, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Pommes de terre et côtes de blettes 22 min à l'eau, feuilles et dinde ajoutées les 12 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pommes de terre et côtes 22 min à la vapeur, feuilles et dinde ajoutées les 12 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 13, consigne: "Pommes de terre et côtes 8 min à couvert à 800 W, puis feuilles et dinde en dés 5 min ; dinde blanche à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Blettes hachées, dinde en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver les blettes, séparer les feuilles des côtes, retirer les fils des côtes et les couper en petits tronçons. Couper pommes de terre et dinde en dés.
+    - Cuire jusqu'à ce que les côtes soient fondantes et la dinde cuite à cœur.
+    - Mixer ou écraser avec la ricotta. Refroidir rapidement puis réfrigérer ou congeler.
+
+- id: aubergine-agneau-semoule
+  nom: Aubergines fondantes à l'agneau, semoule
+  type: dejeuner
+  ingredients:
+    - { id: aubergine, g: 80 }
+    - { id: tomate, g: 40, secondaire: true }
+    - { id: semoule, g: 25 }
+    - { id: agneau, g: 20 }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Aubergine, tomate et agneau en petits dés mijotés 30 min à couvert avec un fond d'eau ; semoule gonflée hors du feu." }
+    - { methode: four, cuissonMin: 35, consigne: "Aubergine, tomate et agneau 35 min à 180 °C dans un plat couvert ; semoule gonflée à part." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Légumes et agneau avec un fond d'eau, 8 min sous pression ; semoule gonflée à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Agneau effiloché, aubergines fondantes." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher l'aubergine et la tomate, couper en dés. Retirer tout le gras visible de l'agneau et le couper en petits dés.
+    - Cuire jusqu'à ce que l'aubergine soit fondante et l'agneau bien cuit à cœur. Ajouter le cumin à partir de 8 mois.
+    - Mixer pour les plus petits, servir avec la semoule.
+
+- id: courgette-veau-quinoa
+  nom: Courgette, veau et quinoa au basilic
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 120 }
+    - { id: quinoa, g: 25 }
+    - { id: veau, g: 20 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: vapeur, cuissonMin: 15, consigne: "Courgette et veau 12-15 min à la vapeur ; quinoa cuit à part." }
+    - { methode: casserole, cuissonMin: 15, consigne: "Quinoa 15 min à l'eau, courgette et veau ajoutés à 3 min, à couvert." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Quinoa avec 2 fois son volume d'eau 6 min à couvert à 800 W, ajouter courgette et veau, 6 min ; veau cuit à cœur." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Veau en petits dés, courgette en demi-rondelles." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer le quinoa. Éplucher la courgette une bande sur deux, couper en dés. Couper le veau en dés.
+    - Cuire jusqu'à ce que la courgette soit fondante, le veau cuit à cœur et le quinoa bien gonflé ; égoutter la courgette.
+    - Mixer pour les plus petits, ajouter le basilic ciselé au moment de servir.
+
+- id: navets-porc-pdt
+  nom: Navets fondants au porc et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: navet, g: 80 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: porc, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Légumes et porc en dés 25 min à couvert dans un fond d'eau, à feu doux." }
+    - { methode: vapeur, cuissonMin: 22, consigne: "Légumes 22 min à la vapeur, porc ajouté les 15 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Tout dans le panier avec un fond d'eau, 8 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Navets et porc en petits dés fondants." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Choisir de jeunes navets, au goût plus doux. Éplucher et couper les légumes en cubes, couper le porc en dés.
+    - Cuire jusqu'à ce que les légumes soient très tendres et le porc cuit à cœur, sans trace rosée.
+    - Mixer avec un peu d'eau de cuisson pour les plus petits, écraser ou laisser en morceaux pour les grands.
+
+- id: petites-pates-champignons-veau
+  nom: Petites pâtes crémeuses aux champignons et au veau
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 90 }
+    - { id: carotte, g: 30, secondaire: true }
+    - { id: petites-pates, g: 25 }
+    - { id: veau, g: 20 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Champignons, carotte râpée et veau émincés mijotés 15 min à couvert avec un fond d'eau ; petites pâtes cuites à part." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Champignons, carotte et veau 8 min à couvert à 800 W en remuant ; petites pâtes cuites à part 6 min dans 3 fois leur volume d'eau." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Pâtes, légumes et veau avec 2,5 fois le volume d'eau des pâtes, 4 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Champignons et veau en petits morceaux." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer les champignons et les émincer finement, râper la carotte, couper le veau en petits dés.
+    - Cuire jusqu'à ce que les champignons soient bien cuits et le veau cuit à cœur.
+    - Mélanger aux pâtes avec la crème et le persil ciselé. Mixer pour les plus petits.
+
+# ---------- Plats en morceaux (boulettes, galettes, gratins, nuggets…) ----------
+
+- id: nuggets-poulet-patate-douce
+  nom: Nuggets de poulet maison, frites de patate douce et haricots verts
+  type: dejeuner
+  ingredients:
+    - { id: poulet, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: pain, g: 10 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+    - { id: haricot-vert, g: 100 }
+    - { id: patate-douce, g: 70 }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: airfryer, cuissonMin: 22, consigne: "Frites de patate douce 10 min à 190 °C, puis nuggets 10-12 min à 190 °C, retournés à mi-cuisson ; haricots verts cuits à l'eau ou à la vapeur à part." }
+    - { methode: four, cuissonMin: 25, consigne: "Nuggets et frites 20-25 min à 200 °C sur plaque, retournés à mi-cuisson ; haricots verts cuits à part." }
+    - { methode: poele, cuissonMin: 20, consigne: "Nuggets dorés 8-10 min à feu moyen dans un filet d'huile, retournés souvent ; patate douce en cubes et haricots verts cuits à l'eau." }
+  ages:
+    m12-24: { note: "Nuggets coupés en fines lanières, haricots verts en tronçons courts bien tendres." }
+    m24-36: { note: "Haricots verts en tronçons courts." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Mixer le pain en chapelure avec le paprika. Couper le poulet en lanières et la patate douce en bâtonnets.
+    - Passer le poulet dans la farine, l'œuf battu puis la chapelure.
+    - Cuire jusqu'à ce que le poulet soit blanc à cœur, sans trace rosée. Cuire les haricots verts jusqu'à ce qu'ils soient très tendres.
+    - Réchauffer quelques minutes à l'airfryer ou au four pour retrouver le croustillant.
+
+- id: boulettes-dinde-poireaux-riz
+  nom: Boulettes de dinde, fondue de poireaux et riz
+  type: dejeuner
+  ingredients:
+    - { id: dinde, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: flocons-avoine, g: 4, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+    - { id: poireau, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: creme-fraiche, g: 5, secondaire: true }
+  preparationMin: 22
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Fondue de poireaux 25 min à couvert à feu doux avec un fond d'eau, boulettes mijotées dedans les 12 dernières minutes ; riz cuit à part." }
+    - { methode: four, cuissonMin: 18, consigne: "Boulettes 15-18 min à 180 °C sur plaque ; poireaux et riz cuits à la casserole." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "Boulettes 10-12 min à 180 °C ; poireaux et riz cuits à la casserole." }
+  ages:
+    m8-12: { texture: ecrase, note: "Boulettes écrasées dans la fondue de poireaux." }
+    m12-24: { note: "Boulettes coupées en quatre." }
+    m24-36: { note: "Boulettes coupées en quatre." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mixer finement l'escalope de dinde, mélanger avec l'œuf battu, les flocons d'avoine et la ciboulette ciselée. Former de petites boulettes un peu aplaties.
+    - Laver soigneusement les poireaux et les émincer finement.
+    - Cuire les boulettes à cœur, sans trace rosée, et les poireaux jusqu'à ce qu'ils soient fondants ; ajouter la crème hors du feu.
+    - Servir avec le riz.
+
+- id: boulettes-agneau-menthe-petits-pois
+  nom: Boulettes d'agneau à la menthe, écrasé de petits pois
+  type: dejeuner
+  ingredients:
+    - { id: agneau, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: menthe, g: 1, secondaire: true }
+    - { id: petits-pois, g: 110 }
+    - { id: pomme-de-terre, g: 60 }
+  preparationMin: 22
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 22, consigne: "Pommes de terre 22 min à l'eau frémissante, petits pois ajoutés à 10 min ; boulettes pochées dans la même eau les 12 dernières minutes." }
+    - { methode: four, cuissonMin: 18, consigne: "Boulettes 15-18 min à 180 °C sur plaque ; légumes cuits à l'eau ou à la vapeur." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "Boulettes 10-12 min à 180 °C ; légumes cuits à l'eau ou à la vapeur." }
+  ages:
+    m8-12: { texture: ecrase, note: "Boulettes écrasées dans la purée." }
+    m12-24: { note: "Boulettes coupées en quatre, petits pois écrasés." }
+    m24-36: { note: "Boulettes coupées en quatre, petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer tout le gras visible de l'agneau et le mixer finement avec l'œuf et la menthe ciselée. Former de petites boulettes un peu aplaties.
+    - Éplucher et couper les pommes de terre.
+    - Cuire les boulettes bien à cœur, sans trace rosée, et les légumes jusqu'à tendreté.
+    - Écraser pommes de terre et petits pois à la fourchette avec un peu d'eau de cuisson.
+
+- id: parmentier-boeuf-panais
+  nom: Hachis parmentier de bœuf, purée pomme de terre et panais
+  type: dejeuner
+  ingredients:
+    - { id: boeuf-hache, g: 20 }
+    - { id: panais, g: 70 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: lait, g: 20, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 25
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Purée et farce préparées à la casserole (25 min), puis montage et 20 min à 180 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, servir la farce bien cuite recouverte de purée chaude et d'emmental fondu." }
+    - { methode: airfryer, cuissonMin: 40, consigne: "Purée et farce préparées à la casserole, puis 12-15 min à 180 °C dans un plat adapté." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher pommes de terre et panais, les cuire 25 min à l'eau puis les écraser avec le lait.
+    - Faire suer l'oignon et la carotte râpée, ajouter le bœuf et cuire en émiettant jusqu'à disparition de toute trace rosée.
+    - Étaler la farce, couvrir de purée, parsemer d'emmental et gratiner si l'on dispose d'un four.
+
+- id: rostis-celeri-jambon
+  nom: Röstis de céleri et pomme de terre au jambon
+  type: dejeuner
+  ingredients:
+    - { id: celeri-rave, g: 100 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: jambon, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: farine, g: 8, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 20, consigne: "Galettes 4-5 min par face à feu moyen dans un filet d'huile, puis 5 min à couvert à feu doux." }
+    - { methode: four, cuissonMin: 25, consigne: "Galettes sur papier cuisson, 20-25 min à 200 °C, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "Galettes 12-15 min à 190 °C, retournées à mi-cuisson." }
+  ages:
+    m12-24: { note: "Galettes coupées en bâtonnets, bords croustillants retirés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Râper finement le céleri-rave et la pomme de terre, les précuire 5 min à la vapeur ou au micro-ondes pour qu'ils restent fondants, puis bien les presser.
+    - Mélanger avec le jambon en tout petits dés, l'œuf battu, la farine et la ciboulette ciselée. Former des galettes fines.
+    - Cuire jusqu'à ce que les galettes soient dorées et l'œuf bien pris à cœur.
+
+- id: gratin-coquillettes-jambon-brocoli
+  nom: Gratin de coquillettes au jambon et brocoli
+  type: dejeuner
+  ingredients:
+    - { id: pates, g: 30 }
+    - { id: brocoli, g: 100 }
+    - { id: jambon, g: 20 }
+    - { id: lait, g: 50 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: beurre, g: 3, secondaire: true }
+    - { id: emmental, g: 8, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Pâtes et brocoli précuits 10 min, mélangés à la béchamel et au jambon, puis 20 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Sans four, mélanger pâtes, brocoli, jambon et béchamel dans la casserole, emmental fondu 2 min à couvert." }
+    - { methode: airfryer, cuissonMin: 22, consigne: "Pâtes et brocoli précuits, puis 10-12 min à 180 °C dans un plat adapté." }
+  ages:
+    m12-24: { note: "Brocoli en petites fleurettes fondantes, jambon en tout petits dés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire les coquillettes et les fleurettes de brocoli jusqu'à ce qu'elles soient bien tendres. Couper le jambon en petits dés.
+    - Préparer une béchamel avec le beurre, la farine et le lait, en fouettant jusqu'à épaississement.
+    - Mélanger le tout, parsemer d'emmental et gratiner.
+
+- id: batonnets-polenta-veau-poivrons
+  nom: Bâtonnets de polenta, sauté de veau aux poivrons
+  type: dejeuner
+  ingredients:
+    - { id: polenta, g: 25 }
+    - { id: poivron, g: 80 }
+    - { id: tomate, g: 40, secondaire: true }
+    - { id: veau, g: 20 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Sauté de veau et poivrons mijoté 25 min à couvert à la casserole ; bâtonnets de polenta 20 min à 200 °C sur plaque." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Sauté mijoté 25 min à couvert à la casserole ; bâtonnets 10-12 min à 200 °C." }
+    - { methode: poele, cuissonMin: 30, consigne: "Sauté mijoté 25 min à couvert ; bâtonnets dorés 3 min par face dans un filet d'huile." }
+  ages:
+    m8-12: { texture: ecrase, note: "Polenta servie crémeuse, sauté écrasé." }
+    m12-24: { note: "Poivrons pelés, veau en petits dés fondants." }
+    m24-36: { note: "Poivrons pelés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire la polenta 5 min dans 4 fois son volume d'eau avec l'emmental, l'étaler sur 1,5 cm et la laisser prendre au frais, puis couper en bâtonnets.
+    - Peler les poivrons à l'économe, les couper en petits dés avec la tomate épépinée. Couper le veau en petits dés.
+    - Mijoter veau et légumes avec les herbes jusqu'à ce que les poivrons soient fondants et le veau cuit à cœur.
+    - Cuire les bâtonnets jusqu'à ce qu'ils soient dorés.
+
+- id: galettes-riz-epinards-poulet
+  nom: Galettes de riz aux épinards et au poulet
+  type: dejeuner
+  ingredients:
+    - { id: riz, g: 25 }
+    - { id: epinards, g: 100 }
+    - { id: poulet, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: farine, g: 5, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Riz, épinards et poulet cuits à la casserole (20 min), puis galettes 4 min par face à feu moyen dans un filet d'huile." }
+    - { methode: four, cuissonMin: 40, consigne: "Riz, épinards et poulet cuits à la casserole, puis galettes 20 min à 190 °C sur plaque, retournées à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 32, consigne: "Riz, épinards et poulet cuits à la casserole, puis galettes 10-12 min à 180 °C, retournées à mi-cuisson." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Galettes servies en bâtonnets fondants faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire le riz jusqu'à ce qu'il soit très tendre. Cuire les épinards et bien les presser. Pocher le poulet jusqu'à ce qu'il soit blanc à cœur, puis le hacher finement.
+    - Mélanger riz, épinards, poulet, œuf battu, farine et emmental. Former des galettes fines.
+    - Cuire jusqu'à ce que l'œuf soit bien pris à cœur. Refroidir rapidement puis réfrigérer ou congeler.
+
+- id: courgettes-farcies-boeuf-riz
+  nom: Courgettes farcies au bœuf et au riz
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 100 }
+    - { id: pulpe-tomate, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: boeuf-hache, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: riz, g: 20 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Courgettes farcies 30-35 min à 180 °C dans un plat avec la pulpe de tomate et un fond d'eau." }
+    - { methode: casserole, cuissonMin: 35, consigne: "Courgettes farcies mijotées 30-35 min à couvert à feu doux dans la pulpe de tomate allongée d'eau." }
+    - { methode: airfryer, cuissonMin: 22, consigne: "Courgettes farcies 20-22 min à 170 °C dans un plat adapté, couvertes à mi-cuisson." }
+  ages:
+    m8-12: { texture: ecrase, note: "Farce et chair de courgette écrasées dans la sauce." }
+    m12-24: { note: "Courgette et farce coupées en petits morceaux." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire le riz. Couper les courgettes en tronçons, les évider à la cuillère et hacher finement la chair retirée.
+    - Mélanger le bœuf, l'œuf, le riz cuit, l'oignon ciselé, la chair de courgette et le basilic. Farcir les courgettes.
+    - Cuire jusqu'à ce que la courgette soit fondante et la farce cuite à cœur, sans trace rosée.
+
+- id: moussaka-douce-boeuf
+  nom: Moussaka douce au bœuf
+  type: dejeuner
+  ingredients:
+    - { id: aubergine, g: 90 }
+    - { id: pulpe-tomate, g: 30 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: boeuf-hache, g: 20 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: lait, g: 40, secondaire: true }
+    - { id: farine, g: 3, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 30
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Aubergines et pommes de terre en tranches précuites 15 min à la vapeur ou à l'eau ; montage en couches, béchamel, puis 25-30 min à 180 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, aubergines en dés mijotées 25 min avec la sauce au bœuf, pommes de terre à l'eau, béchamel nappée au service." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Légumes précuits, montage dans un plat adapté, 15-18 min à 170 °C." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher aubergines et pommes de terre, les couper en tranches fines et les précuire.
+    - Faire suer l'oignon, ajouter le bœuf, cuire en émiettant jusqu'à disparition de toute trace rosée, puis la pulpe de tomate et la cannelle ; mijoter 10 min.
+    - Préparer une béchamel légère avec le lait et la farine. Monter en couches, parsemer d'emmental et cuire.
+
+- id: gratin-topinambours-porc
+  nom: Gratin de topinambours et pommes de terre au porc
+  type: dejeuner
+  ingredients:
+    - { id: topinambour, g: 70 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: porc, g: 20 }
+    - { id: lait, g: 40, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Légumes et porc précuits 15 min à la vapeur ou à l'eau, puis arrosés de lait et 25 min à 180 °C." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, légumes et porc mijotés 25-30 min à couvert dans le lait allongé d'eau, emmental fondu au service." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Légumes et porc précuits, puis 12-15 min à 180 °C dans un plat adapté." }
+  ages:
+    m12-24: { note: "Topinambour introduit en petite quantité, il peut ballonner ; porc en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher topinambours, carottes et pommes de terre, couper en fines rondelles. Couper le porc en petits dés.
+    - Disposer en couches dans le plat, arroser de lait, parsemer d'emmental.
+    - Cuire jusqu'à ce que les légumes soient fondants et le porc cuit à cœur, sans trace rosée.
+
+- id: croquettes-chou-fleur-dinde
+  nom: Croquettes de chou-fleur à la dinde
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: dinde, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: flocons-avoine, g: 8, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: airfryer, cuissonMin: 30, consigne: "Légumes et dinde cuits 18 min à la vapeur ou à l'eau, puis croquettes 10-12 min à 190 °C, retournées à mi-cuisson." }
+    - { methode: four, cuissonMin: 38, consigne: "Légumes et dinde précuits, puis croquettes 20 min à 200 °C sur plaque, retournées à mi-cuisson." }
+    - { methode: poele, cuissonMin: 30, consigne: "Légumes et dinde précuits, puis croquettes 4 min par face à feu moyen dans un filet d'huile." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Croquettes servies en bâtonnets fondants faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire le chou-fleur, la pomme de terre et la dinde jusqu'à ce que tout soit très tendre et la dinde blanche à cœur.
+    - Écraser les légumes, hacher finement la dinde, mélanger avec l'œuf, les flocons d'avoine, l'emmental et le persil.
+    - Former des croquettes allongées et cuire jusqu'à ce qu'elles soient dorées et l'œuf bien pris.
+
+- id: cordons-bleus-maison-carottes
+  nom: Cordons bleus maison, carottes fondantes et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: dinde, g: 14 }
+    - { id: jambon, g: 6, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: oeuf, g: 5 }
+    - { id: pain, g: 10 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: carotte, g: 110 }
+    - { id: pomme-de-terre, g: 60 }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: airfryer, cuissonMin: 15, consigne: "Cordons bleus 12-15 min à 190 °C, retournés à mi-cuisson ; carottes et pommes de terre cuites à la vapeur ou à l'eau." }
+    - { methode: four, cuissonMin: 25, consigne: "Cordons bleus 20-25 min à 200 °C sur plaque, retournés à mi-cuisson ; légumes cuits à part." }
+    - { methode: poele, cuissonMin: 20, consigne: "Cordons bleus 6-7 min par face à feu moyen-doux dans un filet d'huile ; carottes et pommes de terre cuites à l'eau." }
+  ages:
+    m12-24: { note: "Cordon bleu coupé en fines lanières, carottes écrasées à la fourchette." }
+    m24-36: { note: "Cordon bleu coupé en lanières." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Mixer le pain en chapelure. Aplatir finement les escalopes de dinde, garnir une moitié de jambon et d'emmental, replier et bien presser les bords.
+    - Passer dans la farine, l'œuf battu puis la chapelure. Éplucher les carottes et les pommes de terre, couper en rondelles.
+    - Cuire jusqu'à ce que la dinde soit blanche à cœur, sans trace rosée, et les carottes très fondantes.
+
+- id: endives-jambon-gratinees
+  nom: Endives au jambon gratinées
+  type: dejeuner
+  ingredients:
+    - { id: endive, g: 110 }
+    - { id: jambon, g: 20 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: lait, g: 50 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: beurre, g: 3, secondaire: true }
+    - { id: emmental, g: 6, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Endives braisées 20 min à couvert à la casserole (ou à la vapeur), roulées dans le jambon, nappées de béchamel, puis 20-25 min à 200 °C ; pommes de terre à l'eau." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, endives braisées en tronçons 25 min à couvert, jambon en dés et béchamel ajoutés en fin de cuisson ; pommes de terre à l'eau." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Endives braisées à la casserole, puis 12-15 min à 180 °C dans un plat adapté." }
+  ages:
+    m12-24: { note: "Endives et jambon coupés en petits morceaux fondants, pommes de terre écrasées dans la sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Retirer le petit cône amer à la base des endives. Les braiser à couvert avec un fond d'eau jusqu'à ce qu'elles soient très fondantes, puis bien les égoutter.
+    - Préparer une béchamel avec le beurre, la farine et le lait.
+    - Rouler les endives dans le jambon, napper de béchamel, parsemer d'emmental et gratiner. Servir avec les pommes de terre.
+
+# ---------- Plats familiaux (les grands et les parents en mangent aussi) ----------
+
+- id: couscous-doux-poulet
+  nom: Couscous doux au poulet et aux légumes
+  type: dejeuner
+  ingredients:
+    - { id: semoule, g: 25 }
+    - { id: carotte, g: 50 }
+    - { id: courgette, g: 40, secondaire: true }
+    - { id: navet, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: poulet, g: 20 }
+    - { id: pois-chiches, g: 15, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Oignon, légumes, poulet et épices couverts d'eau, mijotés 30 min à couvert, sans sel ni cube ; pois chiches ajoutés à 25 min ; semoule gonflée hors du feu avec un peu de bouillon." }
+    - { methode: vapeur, cuissonMin: 30, consigne: "Légumes et poulet 25-30 min à la vapeur, comme dans un couscoussier ; semoule gonflée à part, pois chiches réchauffés en fin de cuisson." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Légumes, poulet et épices couverts d'eau, 10 min sous pression ; pois chiches ajoutés après ; semoule gonflée à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Pois chiches écrasés, légumes et poulet en petits morceaux fondants." }
+    m24-36: { note: "Pois chiches écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et couper les légumes en gros dés, ciseler l'oignon, couper le poulet en morceaux. Rincer les pois chiches.
+    - Cuire jusqu'à ce que les légumes soient fondants et le poulet blanc à cœur. Ajouter le cumin à partir de 8 mois.
+    - Prélever et mixer les portions des petits avec la semoule. Les adultes relèvent leur assiette (sel, harissa) après le service des enfants.
+
+- id: bolognaise-legumes-boeuf
+  nom: Bolognaise de légumes au bœuf
+  type: dejeuner
+  ingredients:
+    - { id: pulpe-tomate, g: 70 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: courgette, g: 30, secondaire: true }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: boeuf-hache, g: 20 }
+    - { id: pates, g: 30 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Faire suer oignon, carotte et courgette râpés, ajouter le bœuf et cuire en émiettant jusqu'à disparition de toute trace rosée ; ajouter la tomate et mijoter 30 min à couvert ; pâtes cuites à part." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Légumes et bœuf revenus en mode dorer, puis tomate, 8 min sous pression ; pâtes cuites à part." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Légumes râpés et bœuf émietté 6 min à couvert à 800 W, remuer, ajouter la tomate, 12 min en remuant à mi-cuisson ; aucune trace rosée ; pâtes cuites à part." }
+  ages:
+    m6-8: { note: "Sauce mixée avec des pâtes très cuites." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Ciseler l'oignon, râper finement la carotte et la courgette.
+    - Cuire la sauce jusqu'à ce que les légumes soient fondus et le bœuf bien cuit. Ajouter le basilic ciselé hors du feu.
+    - Mélanger aux pâtes ; mixer pour les plus petits, couper les pâtes pour les plus grands si besoin.
+
+- id: poulet-curcuma-chou-fleur-riz
+  nom: Blanc de poulet au curcuma doux, chou-fleur et riz
+  type: dejeuner
+  ingredients:
+    - { id: poulet, g: 20 }
+    - { id: chou-fleur, g: 110 }
+    - { id: riz, g: 25 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: creme-fraiche, g: 8, secondaire: true }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon fondu, poulet en dés et curcuma, puis fleurettes de chou-fleur et un fond d'eau, 20 min à couvert ; crème ajoutée hors du feu ; riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Poulet, chou-fleur, oignon et curcuma avec un fond d'eau, 5 min sous pression ; crème ajoutée ensuite ; riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Chou-fleur, oignon et poulet avec 3 c. à s. d'eau, 12-15 min à couvert à 800 W en remuant ; poulet blanc à cœur ; riz cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Poulet en petits dés, petites fleurettes fondantes." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Ciseler l'oignon, détailler le chou-fleur en petites fleurettes, couper le poulet en dés.
+    - Cuire jusqu'à ce que le chou-fleur soit fondant et le poulet blanc à cœur. Le curcuma colore sans piquer.
+    - Ajouter la crème, servir avec le riz ; mixer pour les plus petits.
+
+- id: tajine-agneau-abricots
+  nom: Tajine doux d'agneau aux abricots secs
+  type: dejeuner
+  ingredients:
+    - { id: agneau, g: 20 }
+    - { id: carotte, g: 70 }
+    - { id: courgette, g: 40, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: abricot-sec, g: 8, secondaire: true }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: cannelle, g: 0.1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Agneau et oignon revenus, puis légumes, abricots hachés et épices ; couvrir d'eau à hauteur et mijoter 45 min à couvert à feu doux." }
+    - { methode: autocuiseur, cuissonMin: 20, consigne: "Mêmes ingrédients avec un fond d'eau, 15 min sous pression." }
+    - { methode: four, cuissonMin: 70, consigne: "En cocotte couverte avec un fond d'eau, 1 h à 160 °C." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Abricots mixés dans la sauce, agneau effiloché." }
+    m24-36: { note: "Abricots mixés dans la sauce." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer tout le gras visible de l'agneau et le couper en petits dés. Éplucher et couper les légumes, hacher finement les abricots secs.
+    - Mijoter jusqu'à ce que l'agneau soit très tendre et cuit à cœur. Ajouter le cumin à partir de 8 mois.
+    - Avant 3 ans, mixer les abricots dans la sauce (pas de morceaux de fruits secs). Mixer ou écraser selon l'âge.
+
+- id: pot-au-feu-boulettes-boeuf
+  nom: Pot-au-feu doux aux boulettes de bœuf
+  type: dejeuner
+  ingredients:
+    - { id: boeuf-hache, g: 20 }
+    - { id: oeuf, g: 5 }
+    - { id: persil, g: 1, secondaire: true }
+    - { id: carotte, g: 50 }
+    - { id: navet, g: 40 }
+    - { id: poireau, g: 30, secondaire: true }
+    - { id: pomme-de-terre, g: 70 }
+  preparationMin: 25
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 40, consigne: "Légumes 25 min dans l'eau frémissante, sans sel ni cube ; boulettes pochées dans le bouillon les 15 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Légumes 8 min sous pression, puis boulettes pochées 12 min dans le bouillon frémissant, couvercle posé." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Boulettes coupées en quatre, légumes en morceaux fondants." }
+    m24-36: { note: "Boulettes coupées en quatre." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mélanger le bœuf, l'œuf et le persil haché, former de petites boulettes. Éplucher et couper les légumes en tronçons, laver soigneusement le poireau.
+    - Cuire les légumes jusqu'à ce qu'ils soient fondants, puis pocher les boulettes jusqu'à disparition de toute trace rosée.
+    - Mixer avec un peu de bouillon pour les plus petits. Le bouillon restant peut servir de soupe.
+
+- id: blanquette-legere-veau
+  nom: Blanquette légère de veau, riz
+  type: dejeuner
+  ingredients:
+    - { id: veau, g: 20 }
+    - { id: carotte, g: 70 }
+    - { id: champignon, g: 40, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: creme-fraiche, g: 8, secondaire: true }
+    - { id: maizena, g: 2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 45, consigne: "Veau, carottes et oignon couverts d'eau froide, mijotés 40 min à couvert sans sel ni cube, champignons ajoutés à 25 min ; sauce liée à la fécule et à la crème ; riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Veau, légumes et un fond d'eau, 12 min sous pression ; sauce liée ensuite ; riz cuit à part." }
+    - { methode: four, cuissonMin: 70, consigne: "En cocotte couverte, couvert d'eau, 1 h à 160 °C ; sauce liée à la casserole ; riz cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Veau effiloché, carottes en rondelles fondantes." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Couper le veau en petits cubes, éplucher les carottes en rondelles, émincer finement champignons et oignon.
+    - Mijoter jusqu'à ce que le veau soit très tendre et cuit à cœur.
+    - Délayer la fécule dans un peu d'eau froide, lier le bouillon, ajouter la crème hors du feu. Servir avec le riz, mixer pour les plus petits.
+
+- id: poelee-pates-dinde-poivrons
+  nom: Poêlée de pâtes à la dinde, poivrons et tomates
+  type: dejeuner
+  ingredients:
+    - { id: pates, g: 30 }
+    - { id: dinde, g: 20 }
+    - { id: poivron, g: 70 }
+    - { id: tomate, g: 50, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Dinde émincée saisie, puis oignon, poivrons et tomates en petits dés 15 min à couvert à feu doux ; pâtes cuites à part, mélangées 2 min dans la poêle." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Version tout-en-un, tout dans une casserole avec 2,5 fois le volume d'eau des pâtes, 12-14 min à couvert en remuant." }
+    - { methode: micro-ondes, cuissonMin: 18, consigne: "Légumes et dinde 8 min à couvert à 800 W en remuant ; dinde blanche à cœur ; pâtes cuites à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Poivrons pelés, dinde en petits dés." }
+    m24-36: { note: "Poivrons pelés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Peler les poivrons à l'économe et les couper en petits dés avec la tomate épépinée. Couper la dinde en fines lamelles.
+    - Cuire jusqu'à ce que les poivrons soient fondants et la dinde blanche à cœur.
+    - Mélanger aux pâtes et au basilic ciselé. Mixer pour les plus petits.
+
+- id: navarin-agneau-printanier
+  nom: Navarin d'agneau printanier
+  type: dejeuner
+  ingredients:
+    - { id: agneau, g: 20 }
+    - { id: petits-pois, g: 60 }
+    - { id: carotte, g: 50 }
+    - { id: navet, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pulpe-tomate, g: 15, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: herbes-provence, g: 0.2, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 50, consigne: "Agneau et oignon revenus, tomate et eau à hauteur, mijotés 25 min à couvert ; carottes, navets et pommes de terre ajoutés, 15 min ; petits pois les 10 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 20, consigne: "Agneau et légumes racines avec un fond d'eau, 12 min sous pression ; petits pois ajoutés ensuite, 5 min à couvert." }
+    - { methode: four, cuissonMin: 75, consigne: "En cocotte couverte, 1 h à 160 °C ; petits pois ajoutés 15 min avant la fin." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Petits pois écrasés, agneau effiloché." }
+    m24-36: { note: "Petits pois légèrement écrasés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Retirer tout le gras visible de l'agneau et le couper en petits dés. Éplucher et couper carottes, navets et pommes de terre.
+    - Mijoter jusqu'à ce que l'agneau soit très tendre et cuit à cœur et que les légumes soient fondants.
+    - Mixer pour les plus petits ; écraser les petits pois avant 3 ans.

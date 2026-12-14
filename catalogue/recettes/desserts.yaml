@@ -1,0 +1,1035 @@
+# Desserts plus élaborés : compotes à trois fruits ou épicées, fruits rôtis et pochés, crèmes,
+# flans, riz et semoule au lait, crumbles, clafoutis, laitages aux fruits, salades de fruits.
+# Aucun sucre ajouté : la douceur vient des fruits, y compris des fruits secs mixés.
+# Fruits secs (pruneau, abricot sec, datte) : toujours mixés finement, jamais en morceaux avant 3 ans.
+# Fruits rouges surgelés : toujours cuits (au moins 2 min à ébullition) avant d'être servis.
+# Œuf : toujours bien pris à cœur (flans, clafoutis) ou porté à ébullition (crèmes aux œufs).
+
+# ---------- Compotes à trois fruits ou épicées ----------
+- id: compote-pomme-banane-vanille
+  nom: Compote pomme-banane à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 65 }
+    - { id: banane, g: 40 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Pommes 15 min à couvert avec un fond d'eau et la vanille, banane ajoutée les 5 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur, banane ajoutée à mi-cuisson." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes en dés. Couper la banane en rondelles.
+    - Cuire les pommes avec la vanille, ajouter la banane en fin de cuisson.
+    - Mixer ou écraser selon l'âge.
+
+- id: compote-hiver-pomme-poire-clementine
+  nom: Compote d'hiver pomme, poire et clémentine
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 40 }
+    - { id: poire, g: 40 }
+    - { id: clementine, g: 25 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 14
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: { note: "Mixer très finement pour qu'il ne reste aucune membrane de clémentine." }
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper la pomme et la poire.
+    - Peler les clémentines et retirer les pépins. Pour une compote écrasée, presser les clémentines et n'ajouter que le jus.
+    - Cuire le tout avec la cannelle jusqu'à ce que les fruits se défassent.
+    - Mixer ou écraser selon l'âge.
+
+- id: compote-pomme-kiwi-banane
+  nom: Compote pomme, kiwi et banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 50 }
+    - { id: kiwi, g: 30 }
+    - { id: banane, g: 25 }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Pommes 12 min à couvert avec un fond d'eau, kiwi et banane ajoutés les 4 dernières minutes." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "12 min à la vapeur, kiwi et banane ajoutés à mi-cuisson." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Pommes 4 min à couvert à 800 W, puis 3 min avec le kiwi et la banane." }
+  ages:
+    m6-8: { note: "Proposer une petite quantité la première fois : le kiwi est souvent nouveau." }
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher et couper les pommes, les kiwis et la banane.
+    - Cuire les pommes, ajouter le kiwi et la banane en fin de cuisson.
+    - Mixer ou écraser selon l'âge. Les petites graines de kiwi ne gênent pas.
+
+- id: compote-peche-fraise-vanille
+  nom: Compote pêche-fraise à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: peche, g: 60 }
+    - { id: fraise, g: 45 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "10 min à couvert, avec au moins 2 min à franche ébullition." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "6 min à couvert à 800 W, jusqu'à ébullition." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Peler et dénoyauter les pêches, les couper en morceaux. Équeuter les fraises.
+    - Cuire les fruits avec la vanille. Des fraises surgelées doivent bouillir au moins 2 minutes.
+    - Mixer ou écraser selon l'âge.
+
+- id: compote-automne-pomme-poire-prune
+  nom: Compote d'automne pomme, poire et prune
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 35 }
+    - { id: poire, g: 35 }
+    - { id: prune, g: 35 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 14
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper la pomme et la poire. Dénoyauter les prunes.
+    - Cuire les fruits avec la cannelle jusqu'à ce qu'ils se défassent.
+    - Retirer les peaux des prunes, qui se détachent facilement, puis mixer ou écraser selon l'âge.
+
+# ---------- Compotes aux fruits secs ----------
+- id: compote-pomme-pruneau-cannelle
+  nom: Compote pomme-pruneau à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 90 }
+    - { id: pruneau, g: 15 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les pommes. Ouvrir les pruneaux et vérifier qu'il ne reste aucun noyau.
+    - Cuire les pommes et les pruneaux avec la cannelle et un fond d'eau.
+    - Mixer finement les pruneaux, même pour les grands, puis mixer ou écraser les pommes selon l'âge et mélanger.
+
+- id: compote-poire-abricot-sec-vanille
+  nom: Compote poire et abricot sec à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 90 }
+    - { id: abricot-sec, g: 15 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "15 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "15 min à la vapeur, abricots secs posés sur les poires." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 3, congelMois: 6 }
+  etapes:
+    - Éplucher, épépiner et couper les poires. Couper les abricots secs en deux.
+    - Cuire les poires et les abricots secs avec la vanille jusqu'à ce que tout soit très tendre.
+    - Mixer finement les abricots secs, même pour les grands, puis mixer ou écraser les poires selon l'âge et mélanger.
+
+# ---------- Fruits rôtis ou pochés ----------
+- id: pommes-au-four-datte
+  nom: Pommes au four à la datte et à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 105 }
+    - { id: datte, g: 10 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "30 min à 180 °C dans un plat avec un fond d'eau." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "18 min à 170 °C dans un petit plat avec un fond d'eau." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Mixer les dattes avec 2 cuillères à soupe d'eau chaude jusqu'à obtenir une pâte lisse, sans morceaux.
+    - Évider les pommes, garnir le centre de pâte de datte et saupoudrer de cannelle.
+    - Cuire jusqu'à ce que la chair soit très tendre.
+    - Retirer la peau, mélanger la chair avec la pâte de datte fondue. Mixer, écraser ou couper en petits morceaux selon l'âge.
+
+- id: poires-roties-vanille
+  nom: Poires rôties à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 110 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 180 °C dans un plat avec un fond d'eau, en arrosant à mi-cuisson." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C dans un petit plat avec un fond d'eau." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "7 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les poires bien mûres, les couper en deux et retirer le cœur.
+    - Les disposer face coupée vers le haut avec un fond d'eau parfumé à la vanille.
+    - Cuire jusqu'à ce que la pointe d'un couteau s'enfonce sans résistance.
+    - Mixer, écraser ou couper en petits morceaux fondants selon l'âge, avec le jus de cuisson.
+
+- id: peches-roties-amande
+  nom: Pêches rôties à l'amande
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: peche, g: 100 }
+    - { id: poudre-amande, g: 6, secondaire: true }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C avec un fond d'eau." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "12 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à couvert à 800 W." }
+    - { methode: casserole, cuissonMin: 10, consigne: "Pocher 10 min à couvert dans un fond d'eau vanillée ; amande parsemée au service." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Couper les pêches en deux et retirer le noyau.
+    - Les disposer face coupée vers le haut avec un fond d'eau et la vanille, saupoudrer de poudre d'amande.
+    - Cuire jusqu'à ce qu'elles soient fondantes, puis retirer la peau.
+    - Mixer, écraser ou couper en petits morceaux selon l'âge.
+
+- id: bananes-roties-orange
+  nom: Bananes rôties à l'orange
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: banane, g: 100 }
+    - { id: orange, g: 20, secondaire: true }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 6
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 15, consigne: "15 min à 180 °C dans un plat couvert ou en papillote." }
+    - { methode: airfryer, cuissonMin: 10, consigne: "10 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 4, consigne: "4 min à couvert à 800 W." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les bananes et les couper en deux dans la longueur.
+    - Les arroser du jus de l'orange pressée et saupoudrer de cannelle.
+    - Cuire jusqu'à ce qu'elles soient fondantes.
+    - Mixer, écraser ou couper en petits morceaux selon l'âge, avec le jus de cuisson.
+
+- id: prunes-pochees-cannelle
+  nom: Prunes pochées à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: prune, g: 105 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Pocher 10 min à couvert dans un fond d'eau frémissante." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à couvert à 800 W." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Couper les prunes en deux et retirer les noyaux.
+    - Les pocher avec la cannelle jusqu'à ce qu'elles soient fondantes.
+    - Retirer les peaux, qui se détachent facilement après cuisson.
+    - Mixer, écraser ou couper en petits morceaux selon l'âge, avec le jus de cuisson.
+
+# ---------- Crèmes au lait (sans four ni ustensile) ----------
+- id: creme-vanille-banane
+  nom: Crème vanille-banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 90 }
+    - { id: maizena, g: 6 }
+    - { id: banane, g: 30 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 6
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 8, consigne: "Porter à ébullition en fouettant, puis cuire 1 min après épaississement." }
+    - { methode: micro-ondes, cuissonMin: 4, consigne: "4 min à 800 W en fouettant toutes les minutes, jusqu'à épaississement." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Écraser finement la banane. Délayer la maïzena dans un peu de lait froid.
+    - Chauffer le reste du lait avec la vanille, ajouter la maïzena délayée et la banane.
+    - Cuire en fouettant jusqu'à ce que la crème nappe la cuillère. Mixer pour les plus petits.
+    - Répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+- id: creme-cacao-poire
+  nom: Crème cacao-poire
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 80 }
+    - { id: maizena, g: 6 }
+    - { id: cacao, g: 2 }
+    - { id: poire, g: 40 }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Poire 5 min à couvert avec un fond d'eau, puis crème portée à ébullition en fouettant." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Poire 3 min à couvert à 800 W, puis crème 4 min en fouettant toutes les minutes." }
+  ages:
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la poire, la couper en dés et la cuire jusqu'à ce qu'elle soit fondante. La mixer.
+    - Délayer la maïzena et le cacao dans un peu de lait froid. Chauffer le reste du lait, ajouter le mélange.
+    - Cuire en fouettant jusqu'à épaississement, puis incorporer la purée de poire.
+    - Répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+- id: creme-peche-vanille
+  nom: Crème à la pêche et à la vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 75 }
+    - { id: maizena, g: 5 }
+    - { id: peche, g: 45 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Pêche 5 min à couvert avec un fond d'eau, puis crème portée à ébullition en fouettant." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Pêche 3 min à couvert à 800 W, puis crème 4 min en fouettant toutes les minutes." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Peler la pêche, la couper en dés, la cuire jusqu'à ce qu'elle soit fondante puis la mixer.
+    - Délayer la maïzena dans un peu de lait froid. Chauffer le reste du lait avec la vanille, ajouter la maïzena.
+    - Cuire en fouettant jusqu'à épaississement, retirer du feu puis incorporer la purée de pêche.
+    - Répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+- id: creme-oeufs-vanille-datte
+  nom: Crème aux œufs vanille-datte, sans four
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 90 }
+    - { id: oeuf, g: 12 }
+    - { id: maizena, g: 4 }
+    - { id: datte, g: 10 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Porter à ébullition en fouettant sans cesse et laisser bouillonner 1 min : l'œuf doit être bien cuit." }
+    - { methode: micro-ondes, cuissonMin: 5, consigne: "5 min à 800 W en fouettant toutes les minutes, jusqu'à ébullition et épaississement." }
+  ages:
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Mixer les dattes avec le lait jusqu'à ce qu'il ne reste aucun morceau.
+    - Fouetter l'œuf avec la maïzena, puis verser le lait aux dattes et la vanille en fouettant.
+    - Cuire en fouettant jusqu'à ce que la crème épaississe et bouillonne franchement.
+    - Répartir dans des pots, filmer au contact et réfrigérer dès refroidissement.
+
+# ---------- Flans aux œufs ----------
+- id: flan-vanille-datte
+  nom: Flan aux œufs vanille-datte
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 85 }
+    - { id: oeuf, g: 15 }
+    - { id: maizena, g: 3 }
+    - { id: datte, g: 10 }
+    - { id: vanille, g: 0.5, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "35 min à 160 °C au bain-marie en ramequins, 45 min en moule à cake. La lame d'un couteau doit ressortir sèche." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Ramequins couverts 18 min à la vapeur, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "Ramequins ou moule en silicone 6 min à 500 W par séquences de 1 min, jusqu'à ce que le centre soit pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Mixer les dattes avec le lait jusqu'à ce qu'il ne reste aucun morceau.
+    - Ajouter l'œuf, la maïzena et la vanille, mixer encore.
+    - Verser dans les ramequins ou le moule et cuire jusqu'à ce que le flan soit bien pris à cœur.
+    - Laisser tiédir puis réfrigérer rapidement.
+
+- id: flan-poire-vanille
+  nom: Flan aux œufs poire-vanille
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: lait, g: 65 }
+    - { id: oeuf, g: 15 }
+    - { id: maizena, g: 3 }
+    - { id: poire, g: 40 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "35 min à 160 °C au bain-marie en ramequins, 45 min en moule à cake. La lame d'un couteau doit ressortir sèche." }
+    - { methode: vapeur, cuissonMin: 18, consigne: "Ramequins couverts 18 min à la vapeur, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "Ramequins ou moule en silicone 6 min à 500 W par séquences de 1 min, jusqu'à ce que le centre soit pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher la poire bien mûre et la mixer avec le lait.
+    - Ajouter l'œuf, la maïzena et la vanille, mixer encore.
+    - Verser dans les ramequins ou le moule et cuire jusqu'à ce que le flan soit bien pris à cœur.
+    - Laisser tiédir puis réfrigérer rapidement.
+
+# ---------- Riz et semoule au lait ----------
+- id: riz-au-lait-pomme-cannelle
+  nom: Riz au lait pomme-cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: riz, g: 14 }
+    - { id: lait, g: 85 }
+    - { id: pomme, g: 30 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "35 min à feu très doux en remuant régulièrement, pomme râpée ajoutée les 10 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Programme dessert ou 8 min sous pression, pomme ajoutée dès le début." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "25 min à 500 W dans un grand bol, en remuant toutes les 5 min." }
+  ages:
+    m8-12: { note: "Avec du lait infantile. Riz très cuit, écrasé si besoin." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Rincer le riz. Éplucher et râper finement la pomme.
+    - Cuire le riz dans le lait frémissant avec la cannelle, ajouter la pomme en cours de cuisson.
+    - Cuire jusqu'à ce que le riz soit fondant et crémeux, en ajoutant un peu de lait s'il épaissit trop.
+    - Répartir dans des pots et réfrigérer dès refroidissement.
+
+- id: riz-au-lait-abricot
+  nom: Riz au lait aux abricots
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: riz, g: 14 }
+    - { id: lait, g: 80 }
+    - { id: abricot, g: 35 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Riz 35 min à feu très doux en remuant régulièrement ; abricots compotés 8 min à part." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Riz au lait en programme dessert ou 8 min sous pression, puis abricots 3 min dans la cuve rincée avec un fond d'eau." }
+    - { methode: micro-ondes, cuissonMin: 29, consigne: "Riz au lait 25 min à 500 W dans un grand bol en remuant toutes les 5 min, abricots 4 min à couvert." }
+  ages:
+    m8-12: { note: "Avec du lait infantile. Riz très cuit, écrasé si besoin." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Rincer le riz et le cuire dans le lait frémissant vanillé jusqu'à ce qu'il soit fondant et crémeux.
+    - Dénoyauter les abricots, les compoter avec un fond d'eau puis les mixer ou les écraser.
+    - Répartir le riz dans des pots, napper de compote d'abricot et réfrigérer dès refroidissement.
+
+- id: semoule-lait-fruits-rouges
+  nom: Semoule au lait et coulis de fruits rouges
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: semoule, g: 12 }
+    - { id: lait, g: 90 }
+    - { id: fruits-rouges, g: 25 }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 5
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Semoule 5 min dans le lait frémissant vanillé ; fruits rouges 5 min à ébullition dans une autre casserole." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Fruits rouges 3 min à couvert jusqu'à ébullition, puis lait et semoule 4 min en remuant chaque minute." }
+  ages:
+    m6-8: { note: "Avec du lait infantile. Passer le coulis au tamis." }
+    m8-12: { note: "Avec du lait infantile. Passer le coulis au tamis." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Cuire les fruits rouges jusqu'à franche ébullition (au moins 2 min), puis les mixer en coulis.
+    - Verser la semoule en pluie dans le lait chaud vanillé et cuire en remuant jusqu'à épaississement.
+    - Répartir la semoule dans des pots, napper de coulis et réfrigérer dès refroidissement.
+
+- id: semoule-lait-orange
+  nom: Semoule au lait et compotée d'orange
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: semoule, g: 12 }
+    - { id: lait, g: 80 }
+    - { id: orange, g: 30 }
+    - { id: datte, g: 6, secondaire: true }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 10, consigne: "Orange et datte 5 min à couvert avec un fond d'eau ; semoule 5 min dans le lait frémissant." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Orange et datte 3 min à couvert à 800 W, puis lait et semoule 4 min en remuant chaque minute." }
+  ages:
+    m6-8: { note: "Avec du lait infantile." }
+    m8-12: { note: "Avec du lait infantile." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Peler l'orange à vif et prélever les quartiers sans les membranes ni les pépins. Couper les dattes en morceaux.
+    - Compoter l'orange avec les dattes et la cannelle, puis mixer finement.
+    - Verser la semoule en pluie dans le lait chaud et cuire en remuant jusqu'à épaississement.
+    - Laisser tiédir la semoule avant de la napper de compotée d'orange, pour que le lait ne tourne pas. Réfrigérer dès refroidissement.
+
+# ---------- Crumbles ----------
+- id: crumble-pomme-cannelle
+  nom: Crumble pomme-cannelle à l'avoine
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 85 }
+    - { id: flocons-avoine, g: 12 }
+    - { id: beurre, g: 5, secondaire: true }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 180 °C, jusqu'à ce que le dessus soit doré et les fruits fondants." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Pommes 4 min à couvert à 800 W, puis crumble parsemé 3 min sans couvrir ; le dessus reste moelleux." }
+  ages:
+    m8-12: { note: "Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m12-24: { note: "Mélanger le crumble aux fruits pour qu'il ramollisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les pommes et les couper en petits dés. Les mettre dans le plat avec la cannelle.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste des flocons et le beurre mou, sabler du bout des doigts.
+    - Parsemer le crumble sur les pommes et cuire.
+    - Portionner une fois tiède, en écrasant les fruits pour les plus petits.
+
+- id: crumble-poire-amande
+  nom: Crumble poire-amande
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 90 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: poudre-amande, g: 8, secondaire: true }
+    - { id: beurre, g: 4, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 180 °C, jusqu'à ce que le dessus soit doré et les fruits fondants." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Poires 4 min à couvert à 800 W, puis crumble parsemé 3 min sans couvrir ; le dessus reste moelleux." }
+  ages:
+    m8-12: { note: "Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m12-24: { note: "Mélanger le crumble aux fruits pour qu'il ramollisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les poires et les couper en petits dés. Les mettre dans le plat.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste des flocons, la poudre d'amande et le beurre mou, sabler du bout des doigts.
+    - Parsemer le crumble sur les poires et cuire.
+    - Portionner une fois tiède, en écrasant les fruits pour les plus petits.
+
+- id: crumble-pomme-fruits-rouges
+  nom: Crumble pomme et fruits rouges
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: pomme, g: 55 }
+    - { id: fruits-rouges, g: 35 }
+    - { id: flocons-avoine, g: 10 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: beurre, g: 5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "30 min à 180 °C, jusqu'à ce que le dessus soit doré et que les fruits bouillonnent franchement." }
+    - { methode: airfryer, cuissonMin: 18, consigne: "18 min à 170 °C dans un petit plat, jusqu'à ce que les fruits bouillonnent." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Fruits 5 min à couvert à 800 W jusqu'à ébullition, puis crumble parsemé 3 min sans couvrir." }
+  ages:
+    m8-12: { note: "Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m12-24: { note: "Mélanger le crumble aux fruits pour qu'il ramollisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Éplucher les pommes et les couper en petits dés. Les mélanger dans le plat avec les fruits rouges encore surgelés.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste des flocons, la farine et le beurre mou, sabler du bout des doigts.
+    - Parsemer le crumble sur les fruits et cuire. Les fruits rouges surgelés doivent bouillonner au moins 2 minutes.
+    - Portionner une fois tiède, en écrasant les fruits pour les plus petits.
+
+- id: crumble-abricot-amande
+  nom: Crumble abricot-amande
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: abricot, g: 90 }
+    - { id: flocons-avoine, g: 8 }
+    - { id: poudre-amande, g: 8, secondaire: true }
+    - { id: beurre, g: 4, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 180 °C, jusqu'à ce que le dessus soit doré et les fruits fondants." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Abricots 4 min à couvert à 800 W, puis crumble parsemé 3 min sans couvrir ; le dessus reste moelleux." }
+  ages:
+    m8-12: { note: "Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m12-24: { note: "Mélanger le crumble aux fruits pour qu'il ramollisse." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Dénoyauter les abricots et les couper en quartiers. Les mettre dans le plat.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste des flocons, la poudre d'amande et le beurre mou, sabler du bout des doigts.
+    - Parsemer le crumble sur les abricots et cuire.
+    - Portionner une fois tiède, en retirant les peaux qui se détachent et en écrasant les fruits pour les plus petits.
+
+- id: crumble-prune-pomme
+  nom: Crumble prunes et pommes
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: prune, g: 60 }
+    - { id: pomme, g: 30 }
+    - { id: flocons-avoine, g: 10 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: beurre, g: 5, secondaire: true }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 25, consigne: "25 min à 180 °C, jusqu'à ce que le dessus soit doré et les fruits fondants." }
+    - { methode: airfryer, cuissonMin: 15, consigne: "15 min à 170 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Fruits 4 min à couvert à 800 W, puis crumble parsemé 3 min sans couvrir ; le dessus reste moelleux." }
+  ages:
+    m8-12: { note: "Prunes pelées. Mélanger le crumble aux fruits écrasés pour qu'il ramollisse." }
+    m12-24: { note: "Prunes pelées. Mélanger le crumble aux fruits pour qu'il ramollisse." }
+    m24-36: { note: "Prunes pelées." }
+    m36+: {}
+  conservation: { frigoJours: 3, congelMois: 3 }
+  etapes:
+    - Dénoyauter les prunes et les couper en quartiers, en les pelant pour les moins de 3 ans. Éplucher la pomme et la couper en petits dés.
+    - Mixer la moitié des flocons d'avoine en poudre, ajouter le reste des flocons, la farine et le beurre mou, sabler du bout des doigts.
+    - Parsemer le crumble sur les fruits et cuire.
+    - Portionner une fois tiède, en écrasant les fruits pour les plus petits.
+
+# ---------- Clafoutis ----------
+- id: clafoutis-poire
+  nom: Clafoutis à la poire
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: poire, g: 65 }
+    - { id: lait, g: 35 }
+    - { id: oeuf, g: 12 }
+    - { id: farine, g: 8, secondaire: true }
+    - { id: vanille, g: 0.3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "30 min à 180 °C dans un plat chemisé de papier cuisson. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 20, consigne: "20 min à 160 °C dans un petit plat, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à 800 W dans un plat en verre, puis 2 min de repos. Le centre doit être pris, sinon prolonger par 30 s." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher les poires et les couper en petits dés.
+    - Fouetter l'œuf avec la farine, puis ajouter le lait et la vanille.
+    - Répartir les poires dans le plat et verser la pâte par-dessus.
+    - Cuire jusqu'à ce que le clafoutis soit bien pris à cœur, laisser tiédir et couper en parts.
+
+- id: clafoutis-abricot
+  nom: Clafoutis aux abricots
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: abricot, g: 65 }
+    - { id: lait, g: 35 }
+    - { id: oeuf, g: 12 }
+    - { id: farine, g: 6, secondaire: true }
+    - { id: poudre-amande, g: 4, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "30 min à 180 °C dans un plat chemisé de papier cuisson. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 20, consigne: "20 min à 160 °C dans un petit plat, jusqu'à ce que le centre soit pris." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "8 min à 800 W dans un plat en verre, puis 2 min de repos. Le centre doit être pris, sinon prolonger par 30 s." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Dénoyauter les abricots et les couper en petits morceaux.
+    - Fouetter l'œuf avec la farine et la poudre d'amande, puis ajouter le lait.
+    - Répartir les abricots dans le plat et verser la pâte par-dessus.
+    - Cuire jusqu'à ce que le clafoutis soit bien pris à cœur, laisser tiédir et couper en parts.
+
+- id: clafoutis-fruits-rouges-banane
+  nom: Clafoutis fruits rouges et banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fruits-rouges, g: 45 }
+    - { id: banane, g: 25 }
+    - { id: lait, g: 35 }
+    - { id: oeuf, g: 12 }
+    - { id: farine, g: 8, secondaire: true }
+  preparationMin: 12
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 32, consigne: "Fruits rouges 2 min à ébullition, puis clafoutis 30 min à 180 °C. La lame d'un couteau doit ressortir sèche." }
+    - { methode: airfryer, cuissonMin: 22, consigne: "Fruits rouges 2 min à ébullition, puis clafoutis 20 min à 160 °C dans un petit plat." }
+    - { methode: micro-ondes, cuissonMin: 11, consigne: "Fruits rouges 3 min à couvert jusqu'à ébullition, puis clafoutis 8 min à 800 W et 2 min de repos. Le centre doit être pris." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Porter les fruits rouges surgelés à ébullition au moins 2 minutes, les égoutter.
+    - Écraser la banane, la fouetter avec l'œuf et la farine, puis ajouter le lait.
+    - Répartir les fruits rouges dans le plat et verser la pâte par-dessus.
+    - Cuire jusqu'à ce que le clafoutis soit bien pris à cœur, laisser tiédir et couper en parts.
+
+# ---------- Laitages aux fruits ----------
+- id: fromage-blanc-mangue-banane
+  nom: Fromage blanc mangue-banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fromage-blanc, g: 65 }
+    - { id: mangue, g: 35 }
+    - { id: banane, g: 20 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Éplucher la mangue et la banane bien mûres.
+    - Mixer ou écraser les fruits selon l'âge, ou les couper en tout petits dés pour les plus grands.
+    - Mélanger au fromage blanc ou servir en couches. À consommer dans les 24 heures.
+
+- id: yaourt-kiwi-banane
+  nom: Yaourt kiwi-banane
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: yaourt, g: 70 }
+    - { id: kiwi, g: 25 }
+    - { id: banane, g: 20 }
+  preparationMin: 8
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Éplucher les kiwis et la banane bien mûrs.
+    - Écraser les fruits, ou les couper en tout petits dés pour les plus grands.
+    - Mélanger au yaourt au moment de servir, car le kiwi rend le laitage amer en attendant. Fruits à consommer dans les 24 heures.
+
+- id: ricotta-poire-cannelle
+  nom: Ricotta et poire compotée à la cannelle
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: ricotta, g: 45 }
+    - { id: poire, g: 70 }
+    - { id: cannelle, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 8, consigne: "Poires 8 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 10, consigne: "Poires 10 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 4, consigne: "Poires 4 min à couvert à 800 W." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher les poires, les couper en dés et les cuire avec la cannelle jusqu'à ce qu'elles soient fondantes.
+    - Mixer, écraser ou laisser en petits morceaux selon l'âge. Laisser refroidir.
+    - Répartir la ricotta dans des pots et couvrir de poire.
+
+- id: fromage-blanc-pomme-pruneau
+  nom: Fromage blanc, compote pomme-pruneau
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fromage-blanc, g: 65 }
+    - { id: pomme, g: 40 }
+    - { id: pruneau, g: 12 }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Pommes et pruneaux 12 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 12, consigne: "Pommes et pruneaux 12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 6, consigne: "Pommes et pruneaux 6 min à couvert à 800 W avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { texture: ecrase }
+    m24-36: { texture: ecrase }
+    m36+: { texture: ecrase }
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Éplucher et couper les pommes. Ouvrir les pruneaux et vérifier qu'il ne reste aucun noyau.
+    - Cuire les fruits, puis mixer finement les pruneaux, même pour les grands. Mixer ou écraser les pommes et mélanger.
+    - Laisser refroidir, puis répartir le fromage blanc dans des pots et napper de compote.
+
+- id: yaourt-peche-abricot
+  nom: Yaourt pêche-abricot
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: yaourt, g: 65 }
+    - { id: peche, g: 30 }
+    - { id: abricot, g: 25 }
+    - { id: vanille, g: 0.2, secondaire: true }
+  preparationMin: 8
+  finitionMin: 4
+  cuissons:
+    - { methode: casserole, cuissonMin: 8, consigne: "Fruits 8 min à couvert avec un fond d'eau." }
+    - { methode: vapeur, cuissonMin: 8, consigne: "Fruits 8 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 4, consigne: "Fruits 4 min à couvert à 800 W." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Peler et dénoyauter la pêche et les abricots, les couper en dés.
+    - Les cuire avec la vanille jusqu'à ce qu'ils soient fondants, puis mixer, écraser ou laisser en petits morceaux selon l'âge.
+    - Laisser refroidir, puis répartir dans des pots et couvrir de yaourt.
+
+- id: fromage-blanc-coulis-fraise
+  nom: Fromage blanc et coulis de fraise
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: fromage-blanc, g: 70 }
+    - { id: fraise, g: 45 }
+    - { id: vanille, g: 0.2, secondaire: true }
+  preparationMin: 6
+  finitionMin: 3
+  cuissons:
+    - { methode: casserole, cuissonMin: 5, consigne: "Fraises 5 min à couvert, dont 2 min à franche ébullition." }
+    - { methode: micro-ondes, cuissonMin: 3, consigne: "Fraises 3 min à couvert à 800 W, jusqu'à ébullition." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Équeuter les fraises et les cuire avec la vanille. Des fraises surgelées doivent bouillir au moins 2 minutes.
+    - Mixer en coulis, ou écraser à la fourchette pour les plus grands. Laisser refroidir.
+    - Répartir le fromage blanc dans des pots et napper de coulis.
+
+# ---------- Salades de fruits crus (à partir de 2 ans) ----------
+- id: salade-fruits-hiver
+  nom: Salade de fruits d'hiver
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: banane, g: 40 }
+    - { id: kiwi, g: 35 }
+    - { id: clementine, g: 35 }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m24-36: { note: "Dés de moins de 1 cm. Quartiers de clémentine sans pépins, coupés en trois." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Peler les clémentines, retirer les pépins et couper chaque quartier en morceaux.
+    - Couper la banane et les kiwis bien mûrs en petits dés.
+    - Mélanger avec le jus rendu par les fruits et réserver au frais. À consommer dans les 24 heures.
+
+- id: salade-fruits-ete
+  nom: Salade de fruits d'été à la menthe
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: melon, g: 40 }
+    - { id: peche, g: 40 }
+    - { id: mangue, g: 30 }
+    - { id: menthe, g: 0.3, secondaire: true }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m24-36: { note: "Dés de moins de 1 cm, fruits bien mûrs. Menthe très finement ciselée." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Retirer l'écorce et les graines du melon. Peler et dénoyauter les pêches. Éplucher la mangue.
+    - Couper tous les fruits en petits dés fondants.
+    - Mélanger avec la menthe très finement ciselée et réserver au frais. À consommer dans les 24 heures.
+
+- id: salade-fruits-exotiques
+  nom: Salade de fruits exotiques
+  type: dessert
+  aussi: [gouter]
+  ingredients:
+    - { id: mangue, g: 45 }
+    - { id: ananas, g: 30 }
+    - { id: banane, g: 35 }
+    - { id: citron, g: 2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 3
+  cuissons:
+    - { methode: sans-cuisson, cuissonMin: 0, consigne: "Aucune cuisson." }
+  ages:
+    m24-36: { note: "Dés de moins de 1 cm. Ananas sans le cœur fibreux, en tout petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 0 }
+  etapes:
+    - Éplucher la mangue et la banane. Peler l'ananas et retirer le cœur fibreux.
+    - Couper les fruits en petits dés, l'ananas plus finement que les autres.
+    - Arroser de quelques gouttes de citron et réserver au frais. À consommer dans les 24 heures.

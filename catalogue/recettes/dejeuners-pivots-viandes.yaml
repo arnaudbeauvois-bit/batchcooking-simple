@@ -1,0 +1,740 @@
+# Déjeuners viande et volaille construits sur les ingrédients pivots (carotte, petits pois, épinards,
+# courgette, courges, brocoli, poireau, chou-fleur, tomate ; riz, pâtes, semoule, quinoa, pomme de terre,
+# patate douce, flocons d'avoine ; poulet, dinde, bœuf haché, œuf).
+# Formats variés : soupes-repas, curry, chili, mafé, riz sautés, polenta, pesto, keftas, cake, quiche,
+# lasagnes de légumes, gratins de pâtes, crumble, timbales, paella, taboulé, goulash.
+# Quantités en grammes par portion de référence (12-24 mois). Viande, poisson et œuf : 26 g au plus.
+# preparationMin / finitionMin : temps actif pour 4 portions.
+# Viandes toujours cuites à cœur, sans trace rosée ; œuf toujours bien pris. Jamais de sel, de cube de bouillon ni de sucre.
+
+# ---------- Plats mixables, toute l'année (de 6 mois à 3 ans et plus ; courgette surgelée hors saison pour le pesto) ----------
+
+- id: minestrone-repas-poulet
+  nom: Minestrone-repas au poulet et petites pâtes
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 50 }
+    - { id: petits-pois, g: 30 }
+    - { id: courgette, g: 30, secondaire: true }
+    - { id: pulpe-tomate, g: 20, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: petites-pates, g: 22 }
+    - { id: poulet, g: 20 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 27, consigne: "Carotte, oignon et courgette en petits dés mijotés 10 min avec la pulpe de tomate dans 4 fois leur volume d'eau ; poulet en dés, petits pois et petites pâtes ajoutés pour 15 min." }
+    - { methode: autocuiseur, cuissonMin: 14, consigne: "Légumes, pulpe et poulet couverts d'eau, 5 min sous pression ; petites pâtes cuites ensuite 8 min à découvert dans le bouillon." }
+  ages:
+    m6-8: { note: "Mixer avec un peu de bouillon pour obtenir une purée épaisse." }
+    m8-12: { note: "Écraser grossièrement avec peu de bouillon." }
+    m12-24: { note: "Petits pois écrasés à la fourchette, poulet en petits dés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et l'oignon, couper carotte, oignon et courgette en petits dés. Couper le poulet en petits dés.
+    - Cuire les légumes avec la pulpe de tomate, puis le poulet, les petits pois et les petites pâtes, jusqu'à ce que tout soit très tendre et le poulet blanc à cœur.
+    - Ajouter le basilic ciselé hors du feu. Mixer pour les plus petits ; servir en soupe épaisse, avec peu de bouillon, pour les plus grands.
+
+- id: curry-coco-poulet-patate-douce
+  nom: Curry doux de poulet au lait de coco, patate douce et épinards
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 70 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: patate-douce, g: 70 }
+    - { id: poulet, g: 20 }
+    - { id: lait-coco, g: 20 }
+    - { id: curcuma, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon fondu 3 min avec un filet d'eau ; patate douce, carotte et curcuma 12 min à couvert avec un fond d'eau ; poulet, épinards et lait de coco ajoutés pour 10 min à feu doux." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Patate douce, carotte, oignon et 3 c. à s. d'eau 8 min à couvert à 800 W, puis poulet, épinards et lait de coco 6 min en remuant à mi-cuisson ; vérifier que le poulet est blanc à cœur." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Tout dans la cuve avec un petit fond d'eau, lait de coco compris, 6 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Poulet en petits dés, patate douce en cubes fondants." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la patate douce, la carotte et l'oignon, les couper en petits cubes. Couper le poulet en dés.
+    - Cuire les légumes avec le curcuma, puis ajouter le poulet, les épinards et le lait de coco, jusqu'à ce que tout soit fondant et le poulet blanc à cœur.
+    - Mixer pour les plus petits, écraser ou laisser en morceaux fondants pour les plus grands.
+
+- id: chili-doux-boeuf-haricots-blancs
+  nom: Chili doux sans piment au bœuf, haricots blancs et riz
+  type: dejeuner
+  ingredients:
+    - { id: pulpe-tomate, g: 50 }
+    - { id: carotte, g: 50 }
+    - { id: poivron, g: 25, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: haricots-blancs, g: 25 }
+    - { id: riz, g: 22 }
+    - { id: boeuf-hache, g: 18 }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+  preparationMin: 12
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Oignon et carotte fondus 5 min, bœuf émietté cuit jusqu'à disparition de toute trace rosée, puis pulpe, poivron, épices et un fond d'eau 20 min à couvert ; haricots ajoutés les 5 dernières minutes. Riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Bœuf émietté saisi dans la cuve jusqu'à disparition de toute trace rosée, puis légumes, pulpe, épices et un fond d'eau, 8 min sous pression ; haricots ajoutés ensuite. Riz cuit à part." }
+  ages:
+    m6-8: { note: "Mixer finement, la peau des haricots ne doit plus se sentir." }
+    m8-12: { note: "Haricots écrasés finement dans la sauce." }
+    m12-24: { note: "Haricots écrasés à la fourchette, riz bien cuit." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la carotte et l'oignon, peler le poivron à l'économe, couper le tout en tout petits dés. Rincer et égoutter les haricots blancs.
+    - Cuire le bœuf en l'émiettant jusqu'à disparition de toute trace rosée, ajouter légumes, pulpe et épices, mijoter jusqu'à ce que tout soit fondant.
+    - Servir avec le riz bien cuit ; mixer l'ensemble pour les plus petits.
+
+- id: mafe-doux-dinde-carottes
+  nom: Mafé doux de dinde aux carottes, riz
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 90 }
+    - { id: pulpe-tomate, g: 35 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: dinde, g: 20 }
+    - { id: puree-cacahuete, g: 6, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Oignon et carottes en fines rondelles 10 min à couvert avec un fond d'eau, puis pulpe, dinde en dés et beurre de cacahuète délayé 15 min à feu doux. Riz cuit à part." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Carottes, oignon et 3 c. à s. d'eau 8 min à couvert à 800 W, puis dinde, pulpe et beurre de cacahuète délayé 6 à 7 min en remuant à mi-cuisson ; vérifier que la dinde est cuite à cœur. Riz cuit à part." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Tout sauf le beurre de cacahuète, avec un petit fond d'eau, 6 min sous pression ; beurre de cacahuète délayé incorporé ensuite. Riz cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Carottes en rondelles fondantes, dinde en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes et l'oignon, couper les carottes en fines rondelles et la dinde en dés. Délayer le beurre de cacahuète dans un peu d'eau chaude jusqu'à obtenir une sauce lisse.
+    - Mijoter carottes, oignon, pulpe et dinde, puis incorporer la sauce à la cacahuète, jusqu'à ce que les carottes soient fondantes et la dinde cuite à cœur.
+    - Servir avec le riz bien cuit, mixer pour les plus petits. Le beurre de cacahuète, toujours lisse et dilué dans la sauce, ne se donne jamais pur à la cuillère.
+
+- id: polenta-cremeuse-dinde-champignons
+  nom: Polenta crémeuse, émincé de dinde aux champignons et aux épinards
+  type: dejeuner
+  ingredients:
+    - { id: champignon, g: 70 }
+    - { id: epinards, g: 40, secondaire: true }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: polenta, g: 22 }
+    - { id: lait, g: 40 }
+    - { id: dinde, g: 20 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: thym, g: 0.1, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Champignons, échalote, dinde en dés et thym 12 min à couvert avec un fond d'eau, épinards ajoutés à 6 min ; polenta versée en pluie dans le lait et 3 fois son volume d'eau frémissante, 5 min en remuant." }
+    - { methode: micro-ondes, cuissonMin: 15, consigne: "Champignons, dinde et épinards 8 min à couvert à 800 W avec 2 c. à s. d'eau, en remuant à mi-cuisson ; polenta, lait et eau 4 à 5 min dans un grand bol, en remuant chaque minute." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Champignons hachés finement, dinde en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Nettoyer et émincer finement les champignons, ciseler l'échalote, couper la dinde en petits dés.
+    - Cuire champignons, échalote, dinde et épinards jusqu'à ce que la dinde soit cuite à cœur.
+    - Cuire la polenta dans le lait et l'eau jusqu'à ce qu'elle soit crémeuse, incorporer l'emmental. Servir la polenta nappée de l'émincé ; mixer l'ensemble pour les plus petits.
+
+- id: pates-pesto-petits-pois-poulet
+  nom: Petites pâtes au pesto de petits pois et courgette, poulet
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: petits-pois, g: 75 }
+    - { id: courgette, g: 50 }
+    - { id: petites-pates, g: 25 }
+    - { id: poulet, g: 20 }
+    - { id: comte, g: 5, secondaire: true }
+    - { id: basilic, g: 2, secondaire: true }
+    - { id: huile-olive, g: 4 }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 15, consigne: "Petites pâtes 8 à 10 min à l'eau ; dans une autre casserole, petits pois, courgette et poulet en dés 10 à 12 min dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Petits pois, courgette et poulet 7 à 8 min à couvert à 800 W avec 3 c. à s. d'eau, en remuant à mi-cuisson ; vérifier que le poulet est blanc à cœur. Petites pâtes cuites à part." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Petits pois, courgette et poulet 15 min à la vapeur ; petites pâtes cuites à part." }
+  ages:
+    m6-8: { note: "Mixer pâtes, pesto et poulet ensemble avec un peu d'eau de cuisson." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Couper la courgette et le poulet en petits dés. Cuire les petites pâtes un peu plus longtemps que pour les adultes.
+    - Cuire petits pois, courgette et poulet jusqu'à ce que le poulet soit blanc à cœur.
+    - Mixer les petits pois et la courgette avec le basilic, le comté, l'huile d'olive et un peu d'eau de cuisson pour obtenir un pesto lisse. Mélanger aux pâtes avec le poulet coupé en petits morceaux.
+
+# ---------- Plats en morceaux, toute l'année ----------
+
+- id: riz-cantonais-dinde-oeuf
+  nom: Riz façon cantonais à la dinde, œuf, petits pois et champignons
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 80 }
+    - { id: champignon, g: 40, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 28 }
+    - { id: dinde, g: 14 }
+    - { id: oeuf, g: 10 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Riz cuit 15 min à l'eau et égoutté ; omelette fine 2 min par face jusqu'à ce qu'elle soit entièrement prise ; champignons, oignon, petits pois et dinde 8 à 10 min à couvert avec un filet d'eau, puis riz et lanières d'omelette mélangés 2 min." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Riz cuit 15 min à l'eau, champignons, petits pois et dinde en petits dés ajoutés à 7 min ; œuf brouillé à part à feu doux jusqu'à ce qu'il soit entièrement pris, puis tout mélangé." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Riz cuit à part ; œuf battu 1 min 30 à 2 min à 600 W par séries de 30 s jusqu'à ce qu'il soit entièrement pris ; légumes et dinde 7 à 8 min à couvert à 800 W avec 2 c. à s. d'eau, puis riz mélangé 1 min." }
+  ages:
+    m8-12: { note: "Riz bien cuit, omelette, champignons et dinde hachés finement, petits pois écrasés." }
+    m12-24: { note: "Omelette et champignons en tout petits morceaux, petits pois écrasés à la fourchette." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire le riz jusqu'à ce qu'il soit tendre, l'égoutter et le refroidir rapidement ; le riz cuit ne doit pas rester à température ambiante.
+    - Battre l'œuf et le cuire en omelette fine jusqu'à ce qu'il soit entièrement pris, sans partie baveuse, puis le couper en fines lanières.
+    - Cuire les champignons émincés finement, l'oignon, les petits pois et la dinde en petits dés jusqu'à ce que la dinde soit cuite à cœur, ajouter le riz et l'omelette, réchauffer en remuant et parsemer de ciboulette.
+
+- id: keftas-boeuf-carottes-semoule
+  nom: Keftas de bœuf au cumin, carottes fondantes et semoule
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 100 }
+    - { id: pulpe-tomate, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: semoule, g: 22 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: flocons-avoine, g: 6 }
+    - { id: cumin, g: 0.2, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 28, consigne: "Carottes en rondelles 10 min à couvert avec la pulpe et un fond d'eau, puis keftas déposées dans la sauce 15 min à couvert à feu doux, jusqu'à disparition de toute trace rosée à cœur. Semoule gonflée hors du feu." }
+    - { methode: four, cuissonMin: 25, consigne: "Keftas 15 à 18 min à 200 °C sur plaque, retournées à mi-cuisson ; carottes mijotées 20 min à couvert à la casserole avec la pulpe." }
+    - { methode: airfryer, cuissonMin: 22, consigne: "Keftas 10 à 12 min à 190 °C, retournées à mi-cuisson ; carottes mijotées 20 min à couvert à la casserole avec la pulpe." }
+  ages:
+    m8-12: { texture: ecrase, note: "Keftas émiettées dans les carottes écrasées et la semoule." }
+    m12-24: { note: "Keftas coupées en petits morceaux, carottes fondantes." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mouiller les flocons d'avoine de 2 c. à s. d'eau, les mélanger au bœuf avec l'oignon râpé finement, le cumin et le persil ciselé. Former de petites saucisses allongées, sans pique ni brochette.
+    - Éplucher les carottes, les couper en fines rondelles et les mijoter avec la pulpe de tomate jusqu'à ce qu'elles soient très fondantes.
+    - Cuire les keftas jusqu'à disparition de toute trace rosée à cœur. Verser la semoule dans le même volume d'eau bouillante, couvrir 5 min et l'égrainer.
+
+# ---------- Printemps : asperges, petits pois, épinards, carotte, courgette (surgelée hors saison) ----------
+
+- id: crepes-roulees-epinards-poulet
+  nom: Crêpes roulées aux épinards et au poulet, gratinées
+  type: dejeuner
+  ingredients:
+    - { id: epinards, g: 90 }
+    - { id: champignon, g: 20, secondaire: true }
+    - { id: farine, g: 18 }
+    - { id: oeuf, g: 8 }
+    - { id: lait, g: 45 }
+    - { id: poulet, g: 16 }
+    - { id: ricotta, g: 12 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 10
+  cuissons:
+    - { methode: poele, cuissonMin: 30, consigne: "Crêpes fines 1 à 2 min par face dans une poêle antiadhésive à peine huilée ; garniture d'épinards, champignons et poulet 10 min à couvert à la casserole, puis crêpes garnies et roulées." }
+    - { methode: four, cuissonMin: 45, consigne: "Crêpes cuites à la poêle, garnies et roulées, puis 15 min à 200 °C dans un plat, parsemées d'emmental." }
+    - { methode: micro-ondes, cuissonMin: 35, consigne: "Crêpes cuites à la poêle ; garniture 6 à 7 min à couvert à 800 W en remuant à mi-cuisson, poulet blanc à cœur ; crêpes roulées réchauffées 1 à 2 min." }
+  ages:
+    m8-12: { note: "Crêpes coupées en tout petits morceaux, garniture écrasée." }
+    m12-24: { note: "Crêpes roulées coupées en petits tronçons." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Mélanger la farine, l'œuf battu et le lait jusqu'à obtenir une pâte fluide et lisse, la laisser reposer 30 min si possible.
+    - Cuire des crêpes fines jusqu'à ce qu'elles soient bien cuites des deux côtés.
+    - Cuire les épinards, les champignons émincés finement et le poulet en petits dés jusqu'à ce que le poulet soit blanc à cœur, puis lier avec la ricotta et la muscade.
+    - Garnir les crêpes, les rouler et les couper en tronçons ; les gratiner à l'emmental si l'on dispose d'un four.
+
+- id: poelee-quinoa-asperges-porc
+  nom: Poêlée de quinoa printanière au porc, asperges et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 75 }
+    - { id: petits-pois, g: 50, secondaire: true }
+    - { id: echalote, g: 5, secondaire: true }
+    - { id: quinoa, g: 28 }
+    - { id: porc, g: 20 }
+    - { id: menthe, g: 1, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Quinoa cuit 15 min dans 2 fois son volume d'eau ; échalote fondue 3 min avec un filet d'eau, porc et asperges ajoutés 10 min à couvert, petits pois les 5 dernières minutes, puis quinoa mélangé 2 min." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Quinoa cuit 15 min ; légumes et porc mijotés 15 min à couvert avec un fond d'eau dans une autre casserole, puis mélangés au quinoa." }
+    - { methode: vapeur, cuissonMin: 25, consigne: "Asperges et porc 15 à 18 min à la vapeur, petits pois les 5 dernières minutes ; quinoa cuit à part, puis mélangé." }
+  ages:
+    m8-12: { note: "Quinoa bien cuit, légumes et porc hachés finement puis écrasés." }
+    m12-24: { note: "Asperges et porc en petits dés fondants, petits pois écrasés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer le quinoa. Casser la base dure des asperges, les éplucher et les couper en petits tronçons. Ciseler l'échalote. Couper le porc en petits dés.
+    - Cuire le quinoa jusqu'à ce que les grains soient tendres.
+    - Cuire légumes et porc jusqu'à ce que les asperges soient fondantes et le porc cuit à cœur, sans trace rosée. Mélanger au quinoa et parsemer de menthe et de ciboulette ciselées.
+
+- id: ecrase-asperges-veau-pdt
+  nom: Écrasé d'asperges et pomme de terre au veau
+  type: dejeuner
+  ingredients:
+    - { id: asperge, g: 90 }
+    - { id: petits-pois, g: 25, secondaire: true }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: veau, g: 20 }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Pommes de terre 22 min à la vapeur, asperges et veau ajoutés les 12 dernières minutes, petits pois les 6 dernières." }
+    - { methode: casserole, cuissonMin: 22, consigne: "Pommes de terre dans un fond d'eau frémissante à couvert, asperges et veau ajoutés à 10 min, petits pois les 6 dernières minutes." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Pommes de terre et 3 c. à s. d'eau 7 min à couvert à 800 W, puis asperges, veau et petits pois 6 à 7 min ; vérifier que le veau est cuit à cœur." }
+  ages:
+    m6-8: { note: "Mixer finement, les asperges sont fibreuses." }
+    m8-12: {}
+    m12-24: { note: "Asperges coupées très finement, petits pois écrasés." }
+    m24-36: { note: "Veau en petits dés, écrasé à la fourchette." }
+    m36+: { note: "Veau en petits dés, écrasé à la fourchette." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Casser la base dure des asperges et les éplucher soigneusement, elles sont fibreuses, puis les couper en tronçons. Éplucher et couper les pommes de terre. Couper le veau en dés.
+    - Cuire jusqu'à ce que les asperges soient très tendres et le veau cuit à cœur.
+    - Mixer finement pour les plus petits, écraser à la fourchette avec un peu d'eau de cuisson pour les plus grands, ciboulette ciselée au service.
+
+- id: pilaf-boulgour-agneau-courgette
+  nom: Pilaf de boulgour à l'agneau, courgette et menthe
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 95 }
+    - { id: carotte, g: 35, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: boulgour, g: 25 }
+    - { id: agneau, g: 20 }
+    - { id: menthe, g: 1, secondaire: true }
+    - { id: cumin, g: 0.1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 40, consigne: "Agneau en petits dés et oignon mijotés 20 min à couvert avec un fond d'eau, puis carotte, courgette, cumin, boulgour et 2,5 fois son volume d'eau, 15 à 18 min à couvert à feu doux." }
+    - { methode: autocuiseur, cuissonMin: 18, consigne: "Agneau et oignon 8 min sous pression avec un fond d'eau, puis légumes, boulgour et 2 fois son volume d'eau, 5 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Agneau haché finement ou effiloché après cuisson." }
+    m24-36: { note: "Agneau en tout petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Dégraisser l'agneau et le couper en tout petits dés. Éplucher l'oignon et la carotte, couper oignon, carotte et courgette en petits dés.
+    - Mijoter l'agneau avec l'oignon jusqu'à ce qu'il soit tendre, ajouter légumes, cumin, boulgour et eau, cuire jusqu'à absorption, l'agneau cuit à cœur.
+    - Ajouter la menthe ciselée hors du feu. Mixer pour les plus petits, égrainer pour les plus grands.
+
+- id: lasagnes-legumes-boeuf-ricotta
+  nom: Lasagnes de légumes au bœuf, courgette et ricotta aux épinards
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 70 }
+    - { id: epinards, g: 30, secondaire: true }
+    - { id: pulpe-tomate, g: 25, secondaire: true }
+    - { id: pomme-de-terre, g: 55 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: ricotta, g: 20 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 25
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Courgettes et pommes de terre en tranches fines précuites 8 min à la vapeur ou à l'eau, sauce au bœuf mijotée 10 min à la casserole ; montage en couches et 30 min à 180 °C, couvert les 15 premières minutes." }
+    - { methode: casserole, cuissonMin: 30, consigne: "Sans four, courgette et pommes de terre en dés mijotées 20 min à couvert dans la sauce au bœuf, ricotta aux épinards mélangée au service, emmental fondu 2 min à couvert." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Légumes précuits, sauce au bœuf cuite à la casserole ; montage dans un plat adapté, 8 à 10 min à 800 W, couvert." }
+  ages:
+    m8-12: { note: "Lasagnes écrasées à la fourchette." }
+    m12-24: { note: "Coupées en petits carrés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Couper les courgettes en tranches fines et les pommes de terre épluchées en tranches très fines, les précuire. Décongeler et presser les épinards, les mélanger à la ricotta et à la muscade.
+    - Cuire le bœuf en l'émiettant jusqu'à disparition de toute trace rosée, ajouter la pulpe de tomate et mijoter 10 min.
+    - Monter en couches dans le plat, pommes de terre, sauce au bœuf, courgette puis ricotta aux épinards, en finissant par la sauce et l'emmental. Cuire jusqu'à ce que les légumes soient fondants.
+
+- id: gnocchis-romaine-jardiniere-veau
+  nom: Gnocchis à la romaine, jardinière de veau aux carottes et petits pois
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 60 }
+    - { id: petits-pois, g: 55 }
+    - { id: semoule, g: 22 }
+    - { id: lait, g: 50 }
+    - { id: veau, g: 20 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 40, consigne: "Semoule cuite 5 min dans le lait et l'eau, étalée et refroidie, puis palets gratinés 15 min à 200 °C ; jardinière mijotée 25 min à couvert à la casserole." }
+    - { methode: poele, cuissonMin: 35, consigne: "Palets dorés 3 min par face dans une poêle antiadhésive ; jardinière mijotée 25 min à couvert à la casserole." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Palets 8 à 10 min à 190 °C ; jardinière mijotée 25 min à couvert à la casserole." }
+  ages:
+    m8-12: { note: "Gnocchis et jardinière écrasés à la fourchette." }
+    m12-24: { note: "Petits pois écrasés, veau en petits dés fondants, gnocchis en bâtonnets." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Porter le lait et autant d'eau à frémissement, verser la semoule en pluie et cuire 5 min en remuant avec la moitié de l'emmental et la muscade. Étaler sur 1,5 cm et laisser prendre au frais au moins 1 h, puis découper en palets.
+    - Éplucher les carottes, les couper en petits dés et les mijoter à couvert avec le veau en dés et un fond d'eau, petits pois ajoutés à mi-cuisson, jusqu'à ce que tout soit fondant et le veau cuit à cœur.
+    - Cuire les palets parsemés du reste d'emmental jusqu'à ce qu'ils soient dorés. Servir avec la jardinière.
+
+# ---------- Été : haricots verts, poivron, tomate, concombre, brocoli ----------
+
+- id: paella-douce-poulet-poivron
+  nom: Paella douce au poulet, poivron et haricots verts
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 60 }
+    - { id: haricot-vert, g: 45 }
+    - { id: tomate, g: 30, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 25 }
+    - { id: poulet, g: 20 }
+    - { id: curcuma, g: 0.2, secondaire: true }
+    - { id: paprika, g: 0.2, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Oignon, poivron et tomate fondus 5 min avec un filet d'eau ; poulet en dés, riz, épices, haricots verts et 2,5 fois le volume d'eau du riz ajoutés, 20 à 25 min à couvert à feu doux." }
+    - { methode: four, cuissonMin: 40, consigne: "Mélange démarré 5 min à la casserole, puis 30 à 35 min à 180 °C dans un plat couvert, en remuant à mi-cuisson." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Tout dans la cuve avec 2 fois le volume d'eau du riz, 6 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Haricots verts en petits tronçons fondants, poulet en petits dés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Équeuter les haricots verts et les couper en petits tronçons. Peler le poivron à l'économe, l'épépiner et le couper en petits dés avec la tomate épépinée et l'oignon. Couper le poulet en dés.
+    - Faire fondre les légumes, ajouter le poulet, le riz et les épices, mouiller d'eau et cuire à couvert jusqu'à ce que le riz et les haricots soient très tendres et le poulet blanc à cœur.
+    - Mixer pour les plus petits. Refroidir rapidement avant de mettre au frais ou au congélateur.
+
+- id: taboule-repas-dinde
+  nom: Taboulé-repas à la dinde, concombre et tomate
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: tomate, g: 65 }
+    - { id: concombre, g: 60 }
+    - { id: semoule, g: 28 }
+    - { id: dinde, g: 20 }
+    - { id: huile-olive, g: 5 }
+    - { id: citron, g: 3, secondaire: true }
+    - { id: menthe, g: 1, secondaire: true }
+    - { id: persil, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 12, consigne: "Dinde pochée 12 min dans l'eau frémissante, jusqu'à ce qu'elle soit cuite à cœur ; semoule gonflée 5 min hors du feu dans le même volume d'eau bouillante." }
+    - { methode: micro-ondes, cuissonMin: 8, consigne: "Dinde 4 à 5 min à couvert à 800 W avec 2 c. à s. d'eau, jusqu'à ce qu'elle soit cuite à cœur ; semoule gonflée dans de l'eau chauffée au micro-ondes." }
+    - { methode: vapeur, cuissonMin: 15, consigne: "Dinde 15 min à la vapeur ; semoule gonflée dans l'eau bouillante." }
+  ages:
+    m12-24: { note: "Concombre épluché, épépiné et râpé finement ; tomate pelée en tout petits dés ; dinde effilochée." }
+    m24-36: { note: "Concombre épépiné et râpé finement, dinde en petits dés." }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Cuire la dinde jusqu'à ce qu'elle soit cuite à cœur, la laisser refroidir et l'effilocher finement. Verser la semoule dans le même volume d'eau bouillante, couvrir 5 min puis l'égrainer à la fourchette avec l'huile d'olive.
+    - Laver la tomate et le concombre. Peler et épépiner le concombre, le râper finement ; peler la tomate, l'épépiner et la couper en tout petits dés.
+    - Mélanger semoule, légumes, dinde, jus de citron, menthe et persil ciselés. Réserver au frais et servir frais.
+
+- id: riz-saute-boeuf-brocoli
+  nom: Riz sauté façon « fried rice » au bœuf, brocoli et carotte
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 75 }
+    - { id: carotte, g: 45, secondaire: true }
+    - { id: poireau, g: 15, secondaire: true }
+    - { id: riz, g: 28 }
+    - { id: boeuf-hache, g: 20 }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: poele, cuissonMin: 25, consigne: "Riz cuit 15 min à l'eau et égoutté ; bœuf émietté à la poêle jusqu'à disparition de toute trace rosée, légumes ajoutés avec un filet d'eau 8 à 10 min à couvert, puis riz sauté 2 min." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Riz cuit 15 min à l'eau, brocoli et carotte ajoutés à 7 min ; bœuf émietté cuit à part avec le poireau et un fond d'eau jusqu'à disparition de toute trace rosée, puis tout mélangé." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Riz cuit à part ; légumes 6 min à couvert à 800 W avec 2 c. à s. d'eau, bœuf émietté ajouté 4 à 5 min en remuant à mi-cuisson, jusqu'à disparition de toute trace rosée, puis riz mélangé." }
+  ages:
+    m8-12: { note: "Riz bien cuit, brocoli et bœuf écrasés." }
+    m12-24: { note: "Petites fleurettes très tendres, carotte en petits dés fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Cuire le riz, l'égoutter et le refroidir rapidement ; le riz cuit ne doit pas rester à température ambiante. Détailler le brocoli en petites fleurettes, couper la carotte en petits dés, laver et émincer finement le poireau.
+    - Cuire le bœuf en l'émiettant jusqu'à disparition de toute trace rosée, ajouter les légumes et cuire jusqu'à ce qu'ils soient tendres.
+    - Ajouter le riz et le faire revenir en remuant.
+
+- id: gratin-pates-tomate-mozzarella-poulet
+  nom: Gratin de pâtes à la tomate, aubergine, poulet et mozzarella
+  type: dejeuner
+  ingredients:
+    - { id: tomate, g: 90 }
+    - { id: aubergine, g: 35, secondaire: true }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: pates, g: 28 }
+    - { id: poulet, g: 20 }
+    - { id: mozzarella, g: 12, secondaire: true }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Sauce tomate au poulet mijotée 15 min à la casserole, pâtes cuites ; mélange en plat, mozzarella en petits dés, 15 à 20 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Sans four, pâtes mêlées à la sauce dans la casserole, mozzarella fondue 2 min à couvert hors du feu." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Sauce mijotée à la casserole, pâtes cuites ; mélange en plat adapté, 10 à 12 min à 180 °C." }
+  ages:
+    m8-12: { note: "Gratin écrasé à la fourchette, pâtes bien cuites." }
+    m12-24: { note: "Pâtes coupées en petits morceaux, poulet en petits dés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Peler et épépiner les tomates, les couper en dés avec l'aubergine épluchée et l'oignon. Couper le poulet en petits dés.
+    - Mijoter légumes et poulet jusqu'à obtenir une sauce fondante et un poulet blanc à cœur. Cuire les pâtes un peu plus longtemps que pour les adultes.
+    - Mélanger pâtes et sauce, ajouter le basilic ciselé, parsemer de mozzarella en petits dés et gratiner.
+
+# ---------- Automne et hiver : courges, panais, poireau, chou-fleur, poivron de fin de saison ----------
+
+- id: goulash-doux-boeuf-pdt
+  nom: Goulash doux de bœuf, poivron, carotte et pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: poivron, g: 60 }
+    - { id: carotte, g: 50 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: pomme-de-terre, g: 65 }
+    - { id: boeuf-hache, g: 20 }
+    - { id: paprika, g: 0.3, secondaire: true }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 35, consigne: "Oignon fondu, bœuf émietté cuit jusqu'à disparition de toute trace rosée, puis poivron, carotte, pommes de terre en cubes, paprika et eau à hauteur, 25 à 30 min à couvert." }
+    - { methode: autocuiseur, cuissonMin: 15, consigne: "Bœuf émietté saisi dans la cuve jusqu'à disparition de toute trace rosée, puis légumes, paprika et un fond d'eau, 8 min sous pression." }
+    - { methode: four, cuissonMin: 60, consigne: "Bœuf saisi à la casserole, puis tout en cocotte couverte avec l'eau, 50 min à 160 °C." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: { note: "Poivron bien pelé, légumes en petits cubes fondants." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Peler le poivron à l'économe et l'épépiner, éplucher carottes, pommes de terre et oignon, couper le tout en petits cubes.
+    - Cuire le bœuf en l'émiettant avec l'oignon jusqu'à disparition de toute trace rosée, ajouter les légumes et le paprika, couvrir d'eau à hauteur et mijoter jusqu'à ce que tout soit fondant.
+    - Mixer pour les plus petits, écraser pour les plus grands.
+
+- id: quiche-sans-pate-brocoli-poulet
+  nom: Quiche sans pâte au brocoli et au poulet, pommes de terre
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 100 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: oeuf, g: 14 }
+    - { id: poulet, g: 12 }
+    - { id: lait, g: 40 }
+    - { id: maizena, g: 6 }
+    - { id: comte, g: 6, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Brocoli, pommes de terre et poulet précuits 12 min à la vapeur ou à l'eau ; quiche 30 min à 180 °C dans un plat à gratin, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 20, consigne: "Brocoli, pommes de terre et poulet 8 min à couvert à 800 W avec 3 c. à s. d'eau ; quiche 8 à 10 min à 600 W dans un plat couvert, jusqu'à ce que le centre soit ferme." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Garniture précuite, puis 20 à 25 min à 160 °C dans un plat adapté, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Quiche écrasée à la fourchette avec les pommes de terre." }
+    m12-24: { note: "Petites fleurettes très tendres, quiche en bâtonnets." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 0 }
+  etapes:
+    - Détailler le brocoli en petites fleurettes. Éplucher les pommes de terre et les couper en fines rondelles. Couper le poulet en petits dés.
+    - Précuire brocoli, pommes de terre et poulet jusqu'à ce que les légumes soient tendres et le poulet blanc à cœur.
+    - Battre les œufs avec le lait, la fécule, le comté et la ciboulette ciselée. Disposer la garniture dans le plat et verser l'appareil.
+    - Cuire jusqu'à ce que la quiche soit bien prise à cœur, sans aucune partie liquide.
+
+- id: timbales-riz-boeuf-potimarron
+  nom: Timbales de riz au bœuf et au potimarron
+  type: dejeuner
+  ingredients:
+    - { id: potimarron, g: 115 }
+    - { id: oignon, g: 8, secondaire: true }
+    - { id: riz, g: 27 }
+    - { id: boeuf-hache, g: 16 }
+    - { id: oeuf, g: 8 }
+    - { id: emmental, g: 6, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Riz et potimarron cuits 18 min à l'eau ou à la vapeur, bœuf cuit à la poêle ; timbales 20 à 25 min à 180 °C au bain-marie, jusqu'à ce que le centre soit ferme." }
+    - { methode: micro-ondes, cuissonMin: 25, consigne: "Riz cuit à part ; potimarron 7 min à couvert à 800 W ; bœuf émietté 3 à 4 min en remuant, jusqu'à disparition de toute trace rosée ; timbales 3 à 4 min à 600 W par séries de 30 s, jusqu'à ce que le centre soit ferme." }
+    - { methode: vapeur, cuissonMin: 40, consigne: "Riz et potimarron cuits, bœuf cuit à la poêle ; moules couverts 18 à 20 min à la vapeur, jusqu'à ce que le centre soit ferme." }
+  ages:
+    m8-12: { note: "Timbale écrasée à la fourchette dans la purée de potimarron." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[ramequins, moules-muffins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire le riz jusqu'à ce qu'il soit très tendre. Laver et épépiner le potimarron, le cuire en cubes avec la peau, puis l'écraser en purée.
+    - Cuire le bœuf avec l'oignon ciselé en l'émiettant jusqu'à disparition de toute trace rosée, puis le mélanger au riz, à la moitié de la purée de potimarron, à l'œuf battu et à l'emmental.
+    - Tasser dans les moules et cuire jusqu'à ce que l'œuf soit bien pris à cœur. Démouler et servir nappé du reste de purée de potimarron.
+
+- id: crumble-panais-carotte-dinde
+  nom: Crumble salé de panais et carotte à la dinde
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: panais, g: 60 }
+    - { id: carotte, g: 50, secondaire: true }
+    - { id: pomme-de-terre, g: 40 }
+    - { id: dinde, g: 20 }
+    - { id: lait, g: 30 }
+    - { id: flocons-avoine, g: 10 }
+    - { id: farine, g: 5 }
+    - { id: beurre, g: 5 }
+    - { id: emmental, g: 6, secondaire: true }
+  preparationMin: 20
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 45, consigne: "Légumes et dinde précuits 15 min à la vapeur ou à l'eau, nappés de lait dans le plat, puis crumble 25 à 30 min à 190 °C." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Garniture précuite, crumble 12 à 15 min à 180 °C dans un plat adapté." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Sans four, légumes et dinde mijotés 20 min à couvert dans le lait allongé d'eau ; crumble doré 5 min à sec dans une poêle en remuant, parsemé au service." }
+  ages:
+    m8-12: { note: "Crumble écrasé avec la garniture et la sauce, sans croûte dure." }
+    m12-24: { note: "Garniture en petits dés fondants, crumble bien humecté de sauce." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher panais, carotte et pomme de terre, les couper en petits dés en retirant le cœur du panais s'il est fibreux. Couper la dinde en petits dés.
+    - Précuire légumes et dinde jusqu'à ce qu'ils soient tendres et la dinde cuite à cœur, les mettre dans le plat avec le lait.
+    - Sabler du bout des doigts les flocons d'avoine, la farine, le beurre et l'emmental, parsemer sur la garniture et cuire jusqu'à ce que le dessus soit doré.
+
+- id: gratin-macaronis-porc-poireaux
+  nom: Gratin de macaronis au porc et aux poireaux
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 80 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: pates, g: 28 }
+    - { id: porc, g: 20 }
+    - { id: lait, g: 45 }
+    - { id: farine, g: 4, secondaire: true }
+    - { id: beurre, g: 3, secondaire: true }
+    - { id: emmental, g: 8, secondaire: true }
+    - { id: muscade, g: 0.1, secondaire: true }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 35, consigne: "Poireaux, carotte et porc mijotés 15 min à couvert, pâtes cuites ; mélange à la béchamel puis 15 à 20 min à 200 °C." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Sans four, pâtes, garniture et béchamel mélangées dans la casserole, emmental fondu 2 min à couvert." }
+    - { methode: airfryer, cuissonMin: 30, consigne: "Garniture mijotée à la casserole, pâtes cuites ; mélange en plat adapté, 10 à 12 min à 180 °C." }
+  ages:
+    m8-12: { note: "Gratin écrasé à la fourchette." }
+    m12-24: { note: "Macaronis coupés en deux, porc en tout petits dés." }
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Laver soigneusement les poireaux et les émincer finement, éplucher la carotte et la couper en petits dés, couper le porc en petits dés.
+    - Mijoter légumes et porc à couvert avec un fond d'eau jusqu'à ce que les poireaux soient fondants et le porc cuit à cœur, sans trace rosée. Cuire les macaronis un peu plus longtemps que pour les adultes.
+    - Préparer une béchamel avec le beurre, la farine, le lait et la muscade, la mélanger aux pâtes et à la garniture, parsemer d'emmental et gratiner.
+
+- id: soupe-repas-chou-fleur-dinde-quinoa
+  nom: Soupe-repas de chou-fleur et carotte à la dinde et au quinoa
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 90 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: quinoa, g: 22 }
+    - { id: dinde, g: 20 }
+    - { id: lait, g: 20 }
+    - { id: emmental, g: 5, secondaire: true }
+    - { id: ciboulette, g: 1, secondaire: true }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Chou-fleur, carotte et quinoa rincé couverts d'eau, 15 min à feu doux, dinde en dés ajoutée les 10 dernières minutes ; lait ajouté au moment de mixer." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Légumes, quinoa et dinde couverts d'eau, 6 min sous pression ; lait ajouté au moment de mixer." }
+  ages:
+    m6-8: { note: "Mixer en purée épaisse avec peu de bouillon." }
+    m8-12: {}
+    m12-24: {}
+    m24-36: { note: "Soupe mixée, quinoa et dés de dinde gardés entiers." }
+    m36+: { note: "Soupe mixée, quinoa et dés de dinde gardés entiers." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le chou-fleur en fleurettes, éplucher la carotte et la couper en rondelles, rincer le quinoa, couper la dinde en dés.
+    - Cuire légumes, quinoa et dinde dans l'eau jusqu'à ce que tout soit très tendre et la dinde cuite à cœur.
+    - Mixer avec le lait et l'emmental en ajustant l'épaisseur avec le bouillon, épaisse pour les plus petits ; pour les grands, réserver quelques dés de dinde et un peu de quinoa avant de mixer et les ajouter dans l'assiette avec la ciboulette.
+
+- id: cake-repas-poireau-jambon
+  nom: Cake repas poireau, carotte et jambon
+  type: dejeuner
+  matiereGrasseIncluse: true
+  ingredients:
+    - { id: poireau, g: 70 }
+    - { id: carotte, g: 40, secondaire: true }
+    - { id: farine, g: 22 }
+    - { id: levure-chimique, g: 1 }
+    - { id: oeuf, g: 13 }
+    - { id: lait, g: 30 }
+    - { id: jambon, g: 12 }
+    - { id: emmental, g: 6, secondaire: true }
+    - { id: huile-colza, g: 4 }
+  preparationMin: 15
+  finitionMin: 5
+  cuissons:
+    - { methode: four, cuissonMin: 50, consigne: "Poireaux fondus 10 min à couvert à la casserole avec un filet d'eau ; cake 35 à 40 min à 180 °C, jusqu'à ce que la lame d'un couteau ressorte sèche." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "Poireaux fondus 4 min à couvert à 800 W ; pâte répartie dans des ramequins ou un moule adapté, 6 à 8 min à 600 W, jusqu'à ce que le centre soit ferme et que la lame ressorte sèche." }
+    - { methode: airfryer, cuissonMin: 35, consigne: "Poireaux fondus à la casserole ; moule adapté ou moules à muffins, 20 à 25 min à 160 °C, couvert de papier cuisson à mi-cuisson." }
+  ages:
+    m12-24: { note: "Cake coupé en bâtonnets moelleux." }
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moule-cake, moules-muffins, ramequins]]
+  conservation: { frigoJours: 3, congelMois: 2 }
+  etapes:
+    - Laver soigneusement les poireaux, les émincer finement et les faire fondre jusqu'à ce qu'ils soient tendres, puis bien les égoutter. Râper finement la carotte. Couper le jambon en tout petits dés.
+    - Mélanger la farine et la levure, ajouter les œufs battus, le lait et l'huile, puis les poireaux, la carotte, le jambon et l'emmental.
+    - Verser dans le moule et cuire jusqu'à ce que le cake soit bien pris à cœur, sans partie humide. Laisser tiédir avant de démouler et de couper.

@@ -1,0 +1,26 @@
+{
+  "name": "@batchcooking/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/charger.ts"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "valider": "node scripts/valider.ts",
+    "lister": "node scripts/lister.ts",
+    "mutualisation": "node scripts/mutualisation.ts",
+    "couverture": "node scripts/couverture.ts",
+    "demo": "node scripts/demo.ts"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

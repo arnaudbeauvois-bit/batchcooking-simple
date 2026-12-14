@@ -1,0 +1,428 @@
+# Déjeuners. Quantités en grammes par portion de référence (12-24 mois).
+# Pour la viande, le poisson et l'œuf, le moteur applique la quantité selon l'âge (regles.ts).
+# preparationMin / finitionMin : temps actif pour 4 portions.
+
+- id: puree-carotte
+  nom: Purée de carotte
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: carotte, g: 150 }
+  preparationMin: 8
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Cuire les rondelles 20 min à la vapeur." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Cuire 20 min dans un fond d'eau frémissante." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "Cuire 10 min à couvert avec 3 c. à s. d'eau, à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher et couper les carottes en rondelles.
+    - Cuire jusqu'à ce qu'elles soient très tendres.
+    - Mixer avec un peu d'eau de cuisson selon la texture voulue.
+
+- id: puree-courge
+  nom: Purée de courge
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: butternut, g: 150 }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Cuire les cubes 20 min à la vapeur." }
+    - { methode: four, cuissonMin: 35, consigne: "Rôtir les cubes 35 min à 180 °C avec un filet d'eau." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Cuire 12 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la courge, retirer les graines et couper en cubes.
+    - Cuire jusqu'à ce que la pointe du couteau s'enfonce sans résistance.
+    - Mixer selon la texture voulue.
+
+- id: puree-courgette
+  nom: Purée de courgette
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: courgette, g: 150 }
+  preparationMin: 5
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 12, consigne: "Cuire 12 min à la vapeur." }
+    - { methode: micro-ondes, cuissonMin: 7, consigne: "Cuire 7 min à couvert à 800 W." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver la courgette, l'éplucher une bande sur deux, couper en rondelles.
+    - Cuire puis égoutter soigneusement (la courgette rend beaucoup d'eau).
+    - Mixer.
+
+- id: puree-brocoli-pdt
+  nom: Purée brocoli et pomme de terre
+  type: dejeuner
+  base: true
+  ingredients:
+    - { id: brocoli, g: 90 }
+    - { id: pomme-de-terre, g: 60 }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre 20 min, ajouter les fleurettes de brocoli à mi-cuisson." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Cuire à l'eau, brocoli ajouté après 10 min." }
+  ages:
+    m4-6: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la pomme de terre et la couper en cubes, détailler le brocoli en fleurettes.
+    - Cuire jusqu'à tendreté.
+    - Mixer ou écraser selon l'âge.
+
+- id: carotte-poulet-riz
+  nom: Carotte, poulet et riz
+  type: dejeuner
+  ingredients:
+    - { id: carotte, g: 120 }
+    - { id: riz, g: 25 }
+    - { id: poulet, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 25, consigne: "Carottes et poulet 20 min à la vapeur ; riz cuit à part dans le bol à riz." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Riz et carottes dans une casserole, poulet poché les 12 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Tout dans l'autocuiseur avec 2 fois le volume d'eau du riz, 8 min sous pression." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { texture: morceaux, note: "Poulet en petits dés, carottes en bâtonnets." }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher les carottes, couper en rondelles. Couper le poulet en dés.
+    - Cuire riz, carottes et poulet jusqu'à ce que tout soit bien tendre.
+    - Prélever les portions des petits et mixer à la texture voulue.
+
+- id: courge-dinde-pdt
+  nom: Courge, dinde et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: butternut, g: 110 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: dinde, g: 20 }
+  preparationMin: 15
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 22, consigne: "Tout à la vapeur 22 min." }
+    - { methode: casserole, cuissonMin: 22, consigne: "Légumes à l'eau 22 min, dinde ajoutée les 10 dernières minutes." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "8 min sous pression avec un fond d'eau." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { texture: morceaux }
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Éplucher la courge et la pomme de terre, couper en cubes. Couper la dinde en dés.
+    - Cuire jusqu'à tendreté.
+    - Mixer, écraser ou laisser en morceaux selon l'âge.
+
+- id: panais-cabillaud-pdt
+  nom: Panais, cabillaud et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: panais, g: 110 }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: cabillaud, g: 20 }
+  preparationMin: 12
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Légumes 20 min, poisson posé dessus les 8 dernières minutes." }
+    - { methode: four, cuissonMin: 25, consigne: "Légumes en papillote 25 min à 180 °C, poisson ajouté à 15 min." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { texture: morceaux }
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Éplucher et couper les légumes en cubes.
+    - Cuire ; vérifier l'absence d'arêtes dans le poisson.
+    - Mixer ou émietter selon l'âge.
+
+- id: brocoli-saumon-quinoa
+  nom: Brocoli, saumon et quinoa
+  type: dejeuner
+  ingredients:
+    - { id: brocoli, g: 110 }
+    - { id: quinoa, g: 25 }
+    - { id: saumon, g: 20 }
+  preparationMin: 10
+  finitionMin: 8
+  cuissons:
+    - { methode: vapeur, cuissonMin: 15, consigne: "Brocoli et saumon 12-15 min à la vapeur ; quinoa cuit à part." }
+    - { methode: casserole, cuissonMin: 15, consigne: "Quinoa 12 min à l'eau, brocoli ajouté à 5 min, saumon poché à part." }
+    - { methode: four, cuissonMin: 20, consigne: "Saumon et brocoli en papillote 20 min à 180 °C, quinoa cuit à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { texture: morceaux }
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Rincer le quinoa. Détailler le brocoli en fleurettes. Retirer la peau et les arêtes du saumon.
+    - Cuire l'ensemble.
+    - Mixer pour les plus petits, émietter le saumon pour les grands.
+
+- id: lentilles-corail-carotte
+  nom: Dahl doux lentilles corail et carotte
+  type: dejeuner
+  ingredients:
+    - { id: lentilles-corail, g: 30 }
+    - { id: carotte, g: 120 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: cumin, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Faire suer l'oignon, ajouter carottes et lentilles rincées, couvrir d'eau, 20 min." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "6 min sous pression." }
+    - { methode: micro-ondes, cuissonMin: 14, consigne: "14 min à couvert à 800 W avec 3 fois le volume d'eau, en remuant à mi-cuisson." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les lentilles. Éplucher et râper ou couper finement les carottes et l'oignon.
+    - Cuire jusqu'à ce que les lentilles se défassent.
+    - Mixer pour les plus petits ; servir tel quel aux grands, avec du riz si besoin.
+
+- id: petits-pois-jambon-pdt
+  nom: Écrasé petits pois, jambon et pomme de terre
+  type: dejeuner
+  ingredients:
+    - { id: petits-pois, g: 90 }
+    - { id: pomme-de-terre, g: 70 }
+    - { id: jambon, g: 20 }
+  preparationMin: 8
+  finitionMin: 6
+  cuissons:
+    - { methode: vapeur, cuissonMin: 20, consigne: "Pomme de terre 20 min, petits pois ajoutés à 10 min." }
+    - { methode: casserole, cuissonMin: 20, consigne: "Cuire à l'eau, petits pois ajoutés à 10 min." }
+    - { methode: micro-ondes, cuissonMin: 10, consigne: "10 min à couvert à 800 W." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Éplucher et couper la pomme de terre. Couper le jambon en petits dés.
+    - Cuire les légumes, écraser à la fourchette.
+    - Mélanger le jambon.
+
+- id: boulettes-boeuf-tomate
+  nom: Boulettes de bœuf à la tomate, petites pâtes
+  type: dejeuner
+  ingredients:
+    - { id: boeuf-hache, g: 20 }
+    - { id: pulpe-tomate, g: 80 }
+    - { id: courgette, g: 50, secondaire: true }
+    - { id: petites-pates, g: 30 }
+    - { id: oeuf, g: 5 }
+    - { id: basilic, g: 1, secondaire: true }
+  preparationMin: 20
+  finitionMin: 8
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "Boulettes 15 min à 180 °C, puis 5 min dans la sauce ; pâtes cuites à part." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "Boulettes 10-12 min à 180 °C ; sauce et pâtes à part." }
+    - { methode: casserole, cuissonMin: 25, consigne: "Boulettes mijotées 20 min dans la sauce tomate-courgette ; pâtes à part." }
+  ages:
+    m8-12: { texture: ecrase, note: "Écraser les boulettes dans la sauce." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Mélanger le bœuf et l'œuf battu, former de petites boulettes.
+    - Râper la courgette dans la pulpe de tomate et cuire 15 min.
+    - Cuire les boulettes à cœur (aucune trace rosée), puis les pâtes.
+
+- id: gratin-chou-fleur-poulet
+  nom: Gratin de chou-fleur au poulet
+  type: dejeuner
+  ingredients:
+    - { id: chou-fleur, g: 110 }
+    - { id: pomme-de-terre, g: 50 }
+    - { id: poulet, g: 20 }
+    - { id: lait, g: 40 }
+    - { id: emmental, g: 8 }
+  preparationMin: 15
+  finitionMin: 6
+  cuissons:
+    - { methode: four, cuissonMin: 30, consigne: "Légumes précuits 10 min (vapeur ou eau), puis 20 min au four à 180 °C." }
+    - { methode: airfryer, cuissonMin: 20, consigne: "Légumes précuits, puis 12 min à 170 °C dans un plat adapté." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Détailler le chou-fleur, couper pommes de terre et poulet en dés.
+    - Précuire les légumes, les disposer avec le poulet dans des ramequins.
+    - Arroser de lait, parsemer d'emmental et gratiner.
+
+- id: risotto-courge-dinde
+  nom: Risotto crémeux courge et dinde
+  type: dejeuner
+  ingredients:
+    - { id: riz, g: 30 }
+    - { id: potiron, g: 100 }
+    - { id: dinde, g: 20 }
+    - { id: oignon, g: 10, secondaire: true }
+    - { id: emmental, g: 5, secondaire: true }
+  preparationMin: 12
+  finitionMin: 5
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Nacrer le riz avec l'oignon, ajouter la courge, mouiller d'eau chaude peu à peu, 25 min." }
+    - { methode: autocuiseur, cuissonMin: 10, consigne: "Programme risotto ou 6 min sous pression." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Couper la courge et la dinde en petits dés, ciseler l'oignon.
+    - Cuire le risotto en ajoutant la dinde à mi-cuisson.
+    - Hors du feu, ajouter l'emmental.
+
+- id: poisson-pane-airfryer-puree
+  nom: Bâtonnets de colin panés, purée de carotte
+  type: dejeuner
+  ingredients:
+    - { id: colin, g: 20 }
+    - { id: farine, g: 5, secondaire: true }
+    - { id: oeuf, g: 5 }
+    - { id: pain, g: 10 }
+    - { id: carotte, g: 120 }
+  preparationMin: 18
+  finitionMin: 5
+  cuissons:
+    - { methode: airfryer, cuissonMin: 10, consigne: "Bâtonnets 8-10 min à 190 °C ; purée cuite à la vapeur à part." }
+    - { methode: four, cuissonMin: 15, consigne: "Bâtonnets 12-15 min à 200 °C sur plaque ; purée à part." }
+  ages:
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 1, congelMois: 2 }
+  etapes:
+    - Mixer le pain en chapelure. Couper le colin en bâtonnets et vérifier les arêtes.
+    - Passer dans la farine, l'œuf battu puis la chapelure.
+    - Cuire jusqu'à ce que le poisson s'effeuille. Préparer la purée de carotte.
+
+- id: omelette-legumes-airfryer
+  nom: Mini-omelettes aux légumes
+  type: dejeuner
+  ingredients:
+    - { id: oeuf, g: 20 }
+    - { id: courgette, g: 70, secondaire: true }
+    - { id: poivron, g: 40, secondaire: true }
+    - { id: pomme-de-terre, g: 60 }
+    - { id: emmental, g: 5 }
+  preparationMin: 15
+  finitionMin: 4
+  cuissons:
+    - { methode: four, cuissonMin: 20, consigne: "20 min à 180 °C dans des moules à muffins." }
+    - { methode: airfryer, cuissonMin: 12, consigne: "12 min à 160 °C dans des moules en silicone." }
+  ages:
+    m8-12: { texture: morceaux-fondants, note: "Couper en lamelles faciles à saisir." }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  ustensiles: [[moules-muffins, ramequins, moule-cake]]
+  conservation: { frigoJours: 2, congelMois: 2 }
+  etapes:
+    - Cuire la pomme de terre en dés. Râper la courgette, couper le poivron très finement.
+    - Battre les œufs avec l'emmental, ajouter les légumes.
+    - Répartir dans les moules et cuire jusqu'à ce que l'œuf soit bien pris.
+
+- id: polenta-tomate-pois-chiches
+  nom: Polenta crémeuse, ragoût tomate et pois chiches
+  type: dejeuner
+  ingredients:
+    - { id: polenta, g: 25 }
+    - { id: pois-chiches, g: 35 }
+    - { id: pulpe-tomate, g: 70 }
+    - { id: carotte, g: 50, secondaire: true }
+    - { id: cumin, g: 0.3, secondaire: true }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 20, consigne: "Ragoût 20 min à couvert ; polenta 5 min dans 4 fois son volume d'eau." }
+    - { methode: micro-ondes, cuissonMin: 12, consigne: "Ragoût 8 min puis polenta 4 min, à couvert, en remuant." }
+  ages:
+    m8-12: { texture: ecrase }
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Rincer les pois chiches, râper la carotte.
+    - Mijoter pois chiches, carotte, tomate et cumin.
+    - Écraser les pois chiches pour les plus petits.
+
+- id: ratatouille-dinde-semoule
+  nom: Ratatouille douce, dinde et semoule
+  type: dejeuner
+  ingredients:
+    - { id: courgette, g: 60 }
+    - { id: aubergine, g: 40, secondaire: true }
+    - { id: tomate, g: 40 }
+    - { id: dinde, g: 20 }
+    - { id: semoule, g: 25 }
+  preparationMin: 18
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 30, consigne: "Légumes mijotés 25 min, dinde ajoutée à 15 min ; semoule gonflée hors du feu." }
+    - { methode: four, cuissonMin: 35, consigne: "Légumes et dinde rôtis 35 min à 180 °C ; semoule à part." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: { texture: morceaux }
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Couper les légumes en petits dés, la dinde en lamelles.
+    - Cuire jusqu'à ce que les légumes soient fondants.
+    - Mixer pour les plus petits, servir avec la semoule.
+
+- id: soupe-poireau-pdt-oeuf
+  nom: Velouté poireau et pomme de terre, œuf dur
+  type: dejeuner
+  ingredients:
+    - { id: poireau, g: 90 }
+    - { id: pomme-de-terre, g: 80 }
+    - { id: oeuf, g: 20 }
+  preparationMin: 10
+  finitionMin: 6
+  cuissons:
+    - { methode: casserole, cuissonMin: 25, consigne: "Légumes 25 min à l'eau ; œufs durs 10 min dans une autre casserole." }
+    - { methode: autocuiseur, cuissonMin: 12, consigne: "Légumes 8 min sous pression ; œufs durs à la casserole." }
+  ages:
+    m6-8: {}
+    m8-12: {}
+    m12-24: {}
+    m24-36: {}
+    m36+: {}
+  conservation: { frigoJours: 2, congelMois: 3 }
+  etapes:
+    - Laver soigneusement les poireaux, couper les légumes.
+    - Cuire et mixer le velouté.
+    - Écraser le jaune et le blanc d'œuf bien cuits dans le velouté ; plus gros morceaux pour les grands.

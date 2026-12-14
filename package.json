@@ -1,0 +1,16 @@
+{
+  "name": "batchcooking-simple",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "npm test -w @batchcooking/engine",
+    "typecheck": "npm run typecheck -w @batchcooking/engine",
+    "valider": "npm run valider -w @batchcooking/engine",
+    "mutualisation": "npm run mutualisation -w @batchcooking/engine",
+    "couverture": "npm run couverture -w @batchcooking/engine",
+    "demo": "npm run demo -w @batchcooking/engine",
+    "dev": "npm run dev -w @batchcooking/site",
+    "build": "npm run build -w @batchcooking/site"
+  }
+}
