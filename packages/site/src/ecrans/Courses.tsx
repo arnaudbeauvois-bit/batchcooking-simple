@@ -1,5 +1,7 @@
-// Les courses : choisir son magasin, puis un rayon par écran, puis le placard.
+// Les courses : choisir son magasin, puis un rayon par écran, puis le placard. La liste s'emporte aussi ailleurs :
+// copiée, envoyée, imprimée ou en fichier pour un tableur.
 
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { RAYONS, type LigneCourse, type Session } from '@batchcooking/engine';
 import {
@@ -8,8 +10,10 @@ import {
 import { LIBELLE_RAYON, nomCourt } from '../donnees.ts';
 import type { Config } from '../etat.ts';
 import { pluriel, quantite } from '../format.ts';
-import { Lien, useNav } from '../navigation.tsx';
-import { Action, Barres, Ecran, MotABarrer, Pied, type Ton } from '../ui.tsx';
+import type { Quoi } from '../Impression.tsx';
+import { Lien, peutReculer, useNav, type Ecran as NomEcran } from '../navigation.tsx';
+import { Action, Barres, Ecran, Fleche, Interrupteur, MotABarrer, Pied, type Ton } from '../ui.tsx';
+import { NOM } from './Accueil.tsx';
 
 export interface Liste {
   /** Articles déjà pris, ou déjà à la maison. */
@@ -63,13 +67,16 @@ export function Magasin({ liste: { drive, changerDrive } }: { liste: Liste }) {
         {ENSEIGNES.map((e) => choix(e.id, e.nom, e.id === 'leclerc' && drive.magasinLeclerc ? nomMagasinLeclerc(drive.magasinLeclerc) : ''))}
       </div>
       {drive.enseigne === 'leclerc' && <MagasinLeclerc adresse={drive.magasinLeclerc} changer={(magasinLeclerc) => changerDrive({ ...drive, magasinLeclerc })} />}
-      {enseigne && !incomplet && (
-        <p class="bilan petit">
-          À côté de chaque article, « Mon Drive » ouvre la recherche chez {enseigne.nom}, dans un nouvel onglet
-          {enseigne.appli ? ' ou dans son appli' : ''}. Mettez le produit au panier, puis revenez ici le barrer.
-          {' '}{enseigne.nom} ne reçoit que le nom du produit.
-        </p>
-      )}
+      <div class="bas-de-corps">
+        {enseigne && !incomplet && (
+          <p class="bilan petit">
+            À côté de chaque article, « Mon Drive » ouvre la recherche chez {enseigne.nom}, dans un nouvel onglet
+            {enseigne.appli ? ' ou dans son appli' : ''}. Mettez le produit au panier, puis revenez ici le barrer.
+            {' '}{enseigne.nom} ne reçoit que le nom du produit.
+          </p>
+        )}
+        <VersLaListe />
+      </div>
     </Ecran>
   );
 }
@@ -169,6 +176,7 @@ export function Courses({ session, config, liste, arg }: Props & { arg: string }
           );
         })}
       </ul>
+      <div class="bas-de-corps"><VersLaListe /></div>
     </Ecran>
   );
 }
@@ -197,6 +205,124 @@ export function Placard({ session, config, liste }: Props) {
         </ul>
       )}
       <p class="bilan">{reste.length ? `Encore ${reste.length} à prendre en épicerie.` : 'Rien à acheter en épicerie.'}</p>
+      <VersLaListe />
+    </Ecran>
+  );
+}
+
+// ---------- Emporter la liste ----------
+
+const VersLaListe = () => <Lien vers="liste" class="lien">Copier, envoyer ou imprimer la liste</Lien>;
+
+export interface RayonAEmporter { titre: string; lignes: { c: LigneCourse; texte: string }[] }
+
+/** La liste, rayon par rayon puis le placard, sans les articles de `sans`. Sert au texte, au tableur et au papier. */
+export function listeAEmporter(session: Session, config: Config, sans: ReadonlySet<string> = new Set()): RayonAEmporter[] {
+  const { rayons, placard } = etapesDeCourses(session);
+  const lignes = (articles: LigneCourse[]) => articles.filter((c) => !sans.has(c.id))
+    .map((c) => ({ c, texte: `${nomCourt(c.nom)}, ${quantite(c.quantite, c.unite)}${precision(c, config)}` }));
+  return [
+    ...rayons.map((r) => ({ titre: LIBELLE_RAYON[r.rayon], lignes: lignes(r.articles) })),
+    { titre: 'À vérifier dans le placard', lignes: lignes(placard) },
+  ].filter((r) => r.lignes.length);
+}
+
+export const titreDeLaListe = (session: Session) => `Courses pour ${pluriel(session.recettes.length, 'plat')} (${NOM})`;
+
+/**
+ * Une ligne par article, les rayons en capitales : lisible dans un message, et prêt à devenir une liste à cocher
+ * (Rappels fait un rappel par ligne collée ; Notes et Keep transforment chaque ligne en case).
+ */
+export function texteDeLaListe(session: Session, rayons: RayonAEmporter[]): string {
+  return [titreDeLaListe(session), ...rayons.map((r) => [r.titre.toLocaleUpperCase('fr-FR'), ...r.lignes.map((l) => l.texte)].join('\n'))].join('\n\n');
+}
+
+/** Pour Excel, Numbers ou Google Sheets : point-virgule et UTF-8 avec BOM, comme les attend un Excel français. */
+export function csvDeLaListe(rayons: RayonAEmporter[], config: Config): string {
+  const champ = (v: string) => (/[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+  const nombre = (q: number) => q.toLocaleString('fr-FR', { maximumFractionDigits: 0, useGrouping: false });
+  const lignes = rayons.flatMap((r) => r.lignes.map(({ c }) => {
+    const pincee = c.unite !== 'piece' && c.quantite < 1;
+    const unite = pincee ? 'pincée' : c.unite === 'piece' ? 'pièce' : c.unite;
+    return [r.titre, nomCourt(c.nom), pincee ? '' : nombre(c.quantite), unite, precision(c, config).replace(/^, /, '')];
+  }));
+  return `\uFEFF${[['Rayon', 'Article', 'Quantité', 'Unité', 'Précision'], ...lignes].map((l) => l.map(champ).join(';')).join('\r\n')}\r\n`;
+}
+
+/** Copie un texte. Si le presse-papier est refusé (vieux navigateurs, navigateurs intégrés aux applis), on réessaie à l'ancienne. */
+async function copierTexte(texte: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(texte);
+    return true;
+  } catch {
+    const zone = Object.assign(document.createElement('textarea'), { value: texte, readOnly: true });
+    Object.assign(zone.style, { position: 'fixed', top: '0', opacity: '0' });
+    document.body.append(zone);
+    zone.select();
+    try { return document.execCommand('copy'); } catch { return false; } finally { zone.remove(); }
+  }
+}
+
+function telecharger(nom: string, contenu: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([contenu], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: nom });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+export function Emporter({ session, config, liste, courses, imprimer }: Props & {
+  courses: NomEcran; imprimer: (quoi: Quoi, sans?: ReadonlySet<string>) => void;
+}) {
+  const nav = useNav();
+  const [sansBarres, setSansBarres] = useState(true);
+  const [copie, setCopie] = useState<'' | 'ok' | 'non'>('');
+  const barres = session.courses.filter((c) => liste.pris.has(c.id)).length;
+  const sans = sansBarres ? liste.pris : new Set<string>();
+  const rayons = listeAEmporter(session, config, sans);
+  const texte = texteDeLaListe(session, rayons);
+  const copier = async () => setCopie(await copierTexte(texte) ? 'ok' : 'non');
+  const envoyer = async () => {
+    try {
+      await navigator.share({ title: titreDeLaListe(session), text: texte });
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') await copier();
+    }
+  };
+  const rang = (titre: ComponentChildren, detail: string, faire: () => void) => (
+    <button type="button" class="rang-lien" onClick={faire}><span><span class="moyen">{titre}</span><span class="detail">{detail}</span></span><Fleche /></button>
+  );
+  return (
+    <Ecran
+      ton="vert" classe="emporter"
+      pied={<Pied><Action onClick={() => (peutReculer() ? history.back() : nav.aller(courses))}>Retour aux courses</Action></Pied>}
+    >
+      <h1 tabIndex={-1} class="t1">Emportez la liste.</h1>
+      {barres > 0 && (
+        <Interrupteur
+          titre="Sans ce qui est barré" detail={`${pluriel(barres, 'article déjà pris', 'articles déjà pris')} ou déjà à la maison`}
+          oui={sansBarres} changer={() => setSansBarres(!sansBarres)}
+        />
+      )}
+      {rayons.length === 0 ? <p class="chapo">Tout est barré : il ne reste rien à acheter.</p> : (
+        <>
+          <div>
+            {'share' in navigator && rang('Envoyer la liste', 'par SMS, WhatsApp ou mail', envoyer)}
+            {rang(<span aria-live="polite">{copie === 'ok' ? 'Liste copiée' : 'Copier la liste'}</span>, copie === 'non' ? 'Copie refusée par ce navigateur : sélectionnez le texte plus bas' : 'à coller dans Notes, Keep ou un message', copier)}
+            {rang('Imprimer la liste', 'une page à cocher, ou un PDF', () => imprimer('courses', sans))}
+            {rang('Pour un tableur', 'fichier CSV : Excel, Numbers, Google Sheets', () => telecharger('courses-mon-petit-batch.csv', csvDeLaListe(rayons, config), 'text/csv;charset=utf-8'))}
+          </div>
+          <details open={copie === 'non'}>
+            <summary>Voir la liste en texte</summary>
+            <textarea class="champ-plein texte-liste" readOnly aria-label="Liste à copier" value={texte} onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />
+          </details>
+          <p class="bilan petit">
+            Sur iPhone, collée dans Rappels, la liste fait un rappel par ligne. Dans Notes ou Google Keep, passez-la en liste à
+            cocher : chaque ligne devient une case.
+          </p>
+        </>
+      )}
     </Ecran>
   );
 }

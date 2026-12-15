@@ -1,23 +1,40 @@
-// Version papier : menu, recettes, courses, déroulé, semaine et étiquettes. Rendue seulement au moment d'imprimer.
+// Version papier : menu, recettes, courses, déroulé, semaine et étiquettes, ou la liste de courses seule. Rendue
+// seulement au moment d'imprimer.
 
 import { render } from 'preact';
-import { RAYONS, type Session } from '@batchcooking/engine';
-import { LIBELLE_RAYON, LIBELLE_TEXTURE, nomCourt } from './donnees.ts';
+import type { Session } from '@batchcooking/engine';
+import { LIBELLE_TEXTURE, nomCourt } from './donnees.ts';
+import { listeAEmporter, titreDeLaListe } from './ecrans/Courses.tsx';
 import { Deroule } from './ecrans/Cuisine.tsx';
 import { GestesPapier } from './ecrans/PasAPas.tsx';
 import { Etiquettes, Tableau } from './ecrans/Semaine.tsx';
 import type { Config } from './etat.ts';
-import { duree, grammes, quantite } from './format.ts';
+import { duree, grammes } from './format.ts';
 import { ReperesDesPlats } from './Plat.tsx';
 import { platsParJour, prenomDe } from './vue.ts';
 
-export type Quoi = 'tout' | 'etiquettes';
+export type Quoi = 'tout' | 'etiquettes' | 'courses';
 interface Props { session: Session; config: Config; cle: string }
 
-function Feuilles({ session, config, cle, quoi }: Props & { quoi: Quoi }) {
+/** La liste de courses, une case à cocher par article. */
+function ListePapier({ session, config, sans }: Omit<Props, 'cle'> & { sans?: ReadonlySet<string> }) {
+  return (
+    <>
+      {listeAEmporter(session, config, sans).map((r) => (
+        <div key={r.titre} class="papier-rayon">
+          <h2>{r.titre}</h2>
+          <ul class="papier-cases">{r.lignes.map((l) => <li key={l.c.id}>{l.texte}</li>)}</ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Feuilles({ session, config, cle, quoi, sans }: Props & { quoi: Quoi; sans: ReadonlySet<string> }) {
   const plats = platsParJour(session, config);
   const etiquettes = <section><h1>Étiquettes</h1><Etiquettes session={session} config={config} /></section>;
   if (quoi === 'etiquettes') return <ReperesDesPlats session={session}>{etiquettes}</ReperesDesPlats>;
+  if (quoi === 'courses') return <section class="papier-liste"><h1>{titreDeLaListe(session)}</h1><ListePapier session={session} config={config} sans={sans} /></section>;
   return (
     <ReperesDesPlats session={session}>
       <section>
@@ -39,15 +56,7 @@ function Feuilles({ session, config, cle, quoi }: Props & { quoi: Quoi }) {
       </section>
       <section>
         <h1>Les courses</h1>
-        {[...RAYONS, 'placard' as const].map((rayon) => {
-          const articles = session.courses.filter((c) => (rayon === 'placard' ? c.placard : !c.placard && c.rayon === rayon));
-          return articles.length > 0 && (
-            <div key={rayon} class="papier-rayon">
-              <h2>{rayon === 'placard' ? 'À vérifier dans le placard' : LIBELLE_RAYON[rayon]}</h2>
-              <ul>{articles.map((c) => <li key={c.id}>{nomCourt(c.nom)}, {quantite(c.quantite, c.unite)}</li>)}</ul>
-            </div>
-          );
-        })}
+        <ListePapier session={session} config={config} />
       </section>
       <section>
         <h1>Le déroulé, {duree(session.dureeMin)}</h1>
@@ -59,16 +68,19 @@ function Feuilles({ session, config, cle, quoi }: Props & { quoi: Quoi }) {
 }
 
 let demande: Quoi = 'tout';
-export function imprimer(quoi: Quoi): void {
+let exclus: ReadonlySet<string> = new Set();
+/** Imprime. `sans` : articles à laisser hors de la liste de courses seule. */
+export function imprimer(quoi: Quoi, sans: ReadonlySet<string> = new Set()): void {
   demande = quoi;
+  exclus = sans;
   print();
 }
 
 /** Prépare la feuille juste avant l'impression, qu'elle vienne du site ou du menu du navigateur. */
 export function brancherImpression(lire: () => Props | null): () => void {
   const zone = document.getElementById('papier')!;
-  const avant = () => { const p = lire(); if (p) render(<Feuilles {...p} quoi={demande} />, zone); };
-  const apres = () => { render(null, zone); demande = 'tout'; };
+  const avant = () => { const p = lire(); if (p) render(<Feuilles {...p} quoi={demande} sans={exclus} />, zone); };
+  const apres = () => { render(null, zone); demande = 'tout'; exclus = new Set(); };
   addEventListener('beforeprint', avant);
   addEventListener('afterprint', apres);
   return () => { removeEventListener('beforeprint', avant); removeEventListener('afterprint', apres); };

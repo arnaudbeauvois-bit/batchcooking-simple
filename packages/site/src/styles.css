@@ -421,6 +421,12 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
 .consignes span span + span { font-weight: 600; }
 .pas-arret .rang-lien { min-height: 60px; border-top: 2px solid #4a4a4a; }
 .pas-arret .rang-lien .moyen { font-size: 1.3rem; }
+.pas-arret .rang-lien .detail { color: #d6d6d6; }
+.confirmer { border-top: 2px solid #4a4a4a; padding: 12px 0 4px; display: grid; gap: 6px; font-weight: 600; }
+.confirmer .moyen { font-size: 1.3rem; }
+.confirmer .deux-choix { margin-top: 8px; }
+.confirmer .deux-choix button { border-color: currentColor; }
+.confirmer .deux-choix .oui { background: #ffc21a; border-color: #ffc21a; color: #141414; }
 
 .tous-gestes h2 { border-bottom: 4px solid #141414; padding-bottom: 5px; }
 .tous-gestes ul { list-style: none; margin: 0; padding: 0; }
@@ -431,6 +437,7 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
 .tous-gestes .courant { background: #ffe7ad; }
 .relire { padding: 2px 0 14px 22px; display: grid; gap: 4px; }
 .temps-a-copier { height: 160px; margin-top: 10px; padding: 12px 14px; }
+.texte-liste { height: 240px; margin-top: 6px; padding: 12px 14px; font-family: inherit; font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
 .temps-reels { list-style: none; margin: 8px 0 0; padding: 0; }
 .temps-reels li { display: grid; grid-template-columns: 1fr auto 92px; gap: 10px; border-top: 1px solid currentColor; padding: 7px 0; }
 .ecran summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
@@ -501,6 +508,11 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
   #papier article p, #papier article ol { margin: 4px 0; }
   .papier-rayon { break-inside: avoid; margin-bottom: 12px; }
   .papier-rayon ul { columns: 2; padding-left: 18px; }
+  .papier-cases { list-style: none; padding-left: 0 !important; }
+  .papier-cases li { break-inside: avoid; padding: 2px 0 2px 1.5em; text-indent: -1.5em; }
+  .papier-cases li::before { content: ''; display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.6em; border: 1.5px solid #141414; vertical-align: -0.1em; }
+  .papier-liste { font-size: 1.3em; }
+  .papier-liste h1 { font-size: 1.9rem !important; }
   #papier .vues, #papier .taches + .aide, #papier details { display: none; }
   .couloir { min-width: 0; }
   .barre { border-right-color: #fff; }

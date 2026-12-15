@@ -3,7 +3,7 @@
 // les cuissons, jamais pour les mains.
 
 import type { ComponentChildren } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   alertes, limiteFroid, PAUSE_MIN, prevoir, viandeDehors,
   type Alerte, type CuissonEnCours, type Etape, type Geste, type PlanPas, type Session,
@@ -15,7 +15,7 @@ import { dessinDuGeste } from '../pas/dessins.ts';
 import { heureEnMots, lireAvant, useSuivi, versHeure, type Suivi } from '../pas/suivi.ts';
 import { preparerSon, useEcranAllume, useSonnerie } from '../pas/veille.ts';
 import { useReperes } from '../Plat.tsx';
-import { Action, Coche, Ecran, Fleche, MotABarrer, Pied, Remarques } from '../ui.tsx';
+import { Action, Coche, Ecran, Fleche, Interrupteur, MotABarrer, Pied, Remarques } from '../ui.tsx';
 import { enLettres, enumerer, majuscule } from '../vue.ts';
 
 const ACTES = ['On épluche', 'On coupe', 'On façonne', 'On souffle', 'On remplit'];
@@ -27,7 +27,11 @@ const TONS_ACTE = ['ambre', 'jaune', 'bleu', 'rose', 'vert'];
 const COULEURS = ['#1d4fd8', '#ffe9a8', '#c22f1c', '#8fb4ff', '#0d6e5a', '#f4b6c8', '#5a2ca0', '#ff8a3d'];
 
 interface Props { session: Session; config: Config; cle: string; quitterEssai: () => void }
-interface Commun extends Props { plan: PlanPas; suivi: Suivi; aide: string | null }
+interface Commun extends Props {
+  plan: PlanPas; suivi: Suivi; aide: string | null;
+  /** Arrête la session pour de bon, rend les plats d'avant l'essai et revient à l'accueil. */
+  arreter: () => void;
+}
 
 /** Le signe que c'est bon, en toutes lettres là où l'on ne dessine pas la taille des cubes. */
 const signe = (g: Geste) => (g.taille ? 'Des cubes d\'un centimètre de côté.' : g.bon);
@@ -45,8 +49,10 @@ export function PasAPas(props: Props) {
   const suivi = useSuivi(plan, props.cle);
   const grand = assistant(props.config);
   const aide = grand && suivi.reglages.aide ? grand.nom ?? 'votre enfant' : null;
-  const commun: Commun = { ...props, plan, suivi, aide };
+  const arreter = () => { suivi.effacer(); if (lireAvant()) props.quitterEssai(); nav.aller('accueil'); };
+  const commun: Commun = { ...props, plan, suivi, aide, arreter };
   const { arg } = nav.route;
+  const enRoute = !!suivi.memoire && !suivi.finie;
 
   // Ce qui change de couleur sans changer d'écran : la barre du navigateur suit, et on remonte en haut du geste.
   const repere = `${arg}|${suivi.courant?.cle ?? suivi.suite.type}|${suivi.etat.arret ?? ''}`;
@@ -56,8 +62,9 @@ export function PasAPas(props: Props) {
     if (arg === 'geste') { scrollTo(0, 0); document.querySelector<HTMLElement>('.ecran h1')?.focus({ preventScroll: true }); }
   }, [repere]);
 
-  if (arg === 'sortir') return <Sortir {...commun} />;
-  if (arg === 'plan') return <Plan {...commun} />;
+  // Le bouton retour du téléphone mène à « Sortez tout » ou au plan : une session en route n'y repart pas de zéro.
+  if (arg === 'sortir' && !enRoute) return <Sortir {...commun} />;
+  if (arg === 'plan' && !enRoute) return <Plan {...commun} />;
   if (suivi.memoire) {
     if (arg === 'gestes') return <TousLesGestes {...commun} />;
     if (arg === 'geste') return suivi.finie ? <Bilan {...commun} /> : <EnCuisine {...commun} />;
@@ -68,16 +75,48 @@ export function PasAPas(props: Props) {
 
 // ---------- Avant ----------
 
-function Interrupteur({ titre, detail, oui, changer }: { titre: string; detail: string; oui: boolean; changer: () => void }) {
+/** Une action qui efface : on la confirme d'abord, sur place. */
+function Confirmer({ libelle, detail, question, texte, oui, faire }: {
+  libelle: string; detail?: string; question: string; texte: string; oui: string; faire: () => void;
+}) {
+  const [ouvert, setOuvert] = useState(false);
+  const non = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (ouvert) non.current?.focus(); }, [ouvert]);
+  if (!ouvert) {
+    return (
+      <button type="button" class="rang-lien" onClick={() => setOuvert(true)}>
+        <span><span class="moyen">{libelle}</span>{detail && <span class="detail">{detail}</span>}</span><Fleche />
+      </button>
+    );
+  }
   return (
-    <button type="button" class="interrupteur" role="switch" aria-checked={oui} onClick={changer}>
-      <span><span class="moyen">{titre}</span><span class="detail">{detail}</span></span>
-      <span class="etat">{oui ? 'Oui' : 'Non'}</span>
-    </button>
+    <div class="confirmer" role="group" aria-label={question}>
+      <p class="moyen">{question}</p>
+      <p>{texte}</p>
+      <div class="deux-choix">
+        <button type="button" class="oui" onClick={faire}>{oui}</button>
+        <button type="button" ref={non} onClick={() => setOuvert(false)}>Non</button>
+      </div>
+    </div>
   );
 }
 
-function Depart({ session, config, plan, suivi, grand, aide, quitterEssai }: Commun & { grand: { nom: string | null } | null }) {
+/** Arrêter la session : ce qui s'efface, ce qui revient, et le feu à couper s'il chauffe encore. */
+function ArreterLaSession({ suivi, arreter }: Pick<Commun, 'suivi' | 'arreter'>) {
+  const chauffe = [...suivi.etat.cuissons.values()].some((x) => x.c.sur);
+  return (
+    <Confirmer
+      libelle="Arrêter la session" detail="et revenir à l'accueil" question="Arrêter pour de bon ?" oui="Oui, j'arrête" faire={arreter}
+      texte={[
+        'Les gestes faits et les minuteurs s\'effacent.',
+        lireAvant() ? 'Vos plats d\'avant l\'essai reviennent.' : '',
+        chauffe ? 'Éteignez d\'abord ce qui chauffe.' : '',
+      ].filter(Boolean).join(' ')}
+    />
+  );
+}
+
+function Depart({ session, config, plan, suivi, grand, aide, quitterEssai, arreter }: Commun & { grand: { nom: string | null } | null }) {
   const nav = useNav();
   const { reglages, regler, memoire, finie, courant, finPrevue } = suivi;
   const dormeurs = config.enfants.length - (aide ? 1 : 0);
@@ -87,11 +126,17 @@ function Depart({ session, config, plan, suivi, grand, aide, quitterEssai }: Com
 
   if (memoire && !finie) {
     return (
-      <Ecran ton="noir" pied={<Pied><Action vers="cuisine" arg="geste" ton="jaune" icone="fleche" onClick={preparerSon}>Je reprends</Action></Pied>}>
+      <Ecran ton="noir" classe="pas-arret" pied={<Pied><Action vers="cuisine" arg="geste" ton="jaune" icone="fleche" onClick={preparerSon}>Je reprends</Action></Pied>}>
         <h1 tabIndex={-1} class="enorme jaune">Une session est en route.</h1>
         <p class="chapo">On en était à : {courant ? minuscule(courant.court) : 'souffler'}.</p>
         <p class="moyen">Fini vers {versHeure(suivi.heure(finPrevue))}</p>
-        <div class="bas-de-corps"><button type="button" class="lien" onClick={suivi.effacer}>Tout recommencer depuis le début</button></div>
+        <div class="bas-de-corps">
+          <Confirmer
+            libelle="Tout recommencer" detail="depuis « Sortez tout »" question="Tout recommencer ?" oui="Oui, recommencer"
+            texte="Les gestes faits et les minuteurs s'effacent." faire={() => { suivi.effacer(); nav.remplacer('cuisine'); }}
+          />
+          <ArreterLaSession suivi={suivi} arreter={arreter} />
+        </div>
       </Ecran>
     );
   }
@@ -493,7 +538,7 @@ const froidEnMots = (limite: number, suivi: Suivi) => (suivi.t > limite
   ? 'Le premier plat est cuit depuis plus de deux heures. S\'il est resté hors du frigo, mieux vaut ne pas le garder pour les enfants.'
   : `Tout au froid avant ${heureEnMots(suivi.heure(limite))} : deux heures au plus après la première cuisson.`);
 
-function Arret({ plan, suivi }: Commun) {
+function Arret({ plan, suivi, arreter }: Commun) {
   const couleur = useCouleur();
   const { etat, t, courant } = suivi;
   const absence = t - (etat.arret ?? t);
@@ -536,6 +581,7 @@ function Arret({ plan, suivi }: Commun) {
           {retour && cuissons.some((x) => x.reste) && <button type="button" class="rang-lien" onClick={suivi.annulerArret}><span class="moyen">Je n'avais rien éteint</span><Fleche /></button>}
           {suivi.memoire!.ev.some((e) => e.type === 'fait') && <button type="button" class="rang-lien" onClick={suivi.annuler}><span class="moyen">Revenir au geste d'avant</span><Fleche /></button>}
           <Lien vers="cuisine" arg="gestes" class="rang-lien"><span class="moyen">Voir tous les gestes</span><Fleche /></Lien>
+          <ArreterLaSession suivi={suivi} arreter={arreter} />
         </div>
       </div>
       <Pied><button type="button" class="action avec-icone ton-jaune" onClick={() => { preparerSon(); suivi.noter({ type: 'reprise' }); }}><span>Je reprends</span><Fleche /></button></Pied>

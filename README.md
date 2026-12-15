@@ -81,7 +81,7 @@ Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton �
 | `navigation.tsx` | Les écrans et l'historique : le bouton retour change d'écran sans perdre les réglages |
 | `ecrans/Phrase.tsx`, `Reglages.tsx` | La phrase de départ et un écran par partie soulignée |
 | `ecrans/Plats.tsx` | Un plat par écran, la recette, le menu complet |
-| `ecrans/Courses.tsx` | Le magasin, un rayon par écran, le placard |
+| `ecrans/Courses.tsx` | Le magasin, un rayon par écran, le placard, et la liste à emporter (copiée, envoyée, imprimée ou en CSV) |
 | `ecrans/Cuisine.tsx`, `PasAPas.tsx` | Le déroulé minuté, ou la cuisine pas à pas |
 | `ecrans/Semaine.tsx` | La semaine et les étiquettes |
 | `Impression.tsx` | La version papier, préparée seulement au moment d'imprimer |

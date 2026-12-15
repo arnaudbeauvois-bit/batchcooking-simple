@@ -61,6 +61,9 @@ export function Partager({ config, imprimer }: { config: Config; imprimer: (quoi
           <span><span class="moyen" aria-live="polite">{copie === 'ok' ? 'Lien copié' : 'Envoyer le lien'}</span><span class="detail">plats, courses et cuisine</span></span><Fleche />
         </button>
         {copie === 'non' && <input class="champ-plein" readOnly aria-label="Lien à copier" value={lien} onFocus={(e) => (e.target as HTMLInputElement).select()} />}
+        <Lien vers="liste" class="rang-lien">
+          <span><span class="moyen">La liste de courses</span><span class="detail">en texte, sans prénoms : copier, envoyer, imprimer</span></span><Fleche />
+        </Lien>
         <button type="button" class="rang-lien" onClick={() => imprimer('tout')}>
           <span><span class="moyen">Tout imprimer</span><span class="detail">menu, recettes, courses et déroulé</span></span><Fleche />
         </button>

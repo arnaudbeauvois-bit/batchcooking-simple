@@ -3,7 +3,7 @@ import { genererSession, menuDeLaSession, TYPES_REPAS } from '@batchcooking/engi
 import { catalogue } from './donnees.ts';
 import { ecrireDrive, lireDrive } from './drive.ts';
 import { Accueil, NOM } from './ecrans/Accueil.tsx';
-import { Courses, Magasin, Placard, resteAPrendre, type Liste } from './ecrans/Courses.tsx';
+import { Courses, Emporter, Magasin, Placard, resteAPrendre, type Liste } from './ecrans/Courses.tsx';
 import { Cuisine } from './ecrans/Cuisine.tsx';
 import { Phrase } from './ecrans/Phrase.tsx';
 import { Bandes, Menu, MenuVide, Plats, Recette } from './ecrans/Plats.tsx';
@@ -31,7 +31,7 @@ const PLEINE_LARGEUR = new Set<Ecran>(['accueil', 'cuisine', 'semaine']);
 const TITRES: Record<Ecran, string> = {
   accueil: 'le batch cooking des bébés et des enfants', phrase: 'ma famille', enfant: 'un enfant', gouts: 'goûts et allergies',
   repas: 'les repas', temps: 'mon temps', appareils: 'ma cuisine', plats: 'les plats', recette: 'la recette', menu: 'le menu',
-  magasin: 'mon magasin', courses: 'les courses', placard: 'le placard', cuisine: 'la cuisine', semaine: 'la semaine',
+  magasin: 'mon magasin', courses: 'les courses', placard: 'le placard', liste: 'la liste de courses', cuisine: 'la cuisine', semaine: 'la semaine',
   partager: 'partager', sommaire: 'sommaire',
 };
 
@@ -165,7 +165,7 @@ export function App() {
   const { ecran, arg } = route;
   const reglage = { config, modifier: modifierCriteres };
   const plat = { session, config, modifier };
-  const sansMenu = vide && ['plats', 'recette', 'menu', 'magasin', 'courses', 'placard', 'cuisine', 'semaine'].includes(ecran);
+  const sansMenu = vide && ['plats', 'recette', 'menu', 'magasin', 'courses', 'placard', 'liste', 'cuisine', 'semaine'].includes(ecran);
 
   const contenu = () => {
     if (sansMenu) return <MenuVide session={session} rien={rien} />;
@@ -182,6 +182,7 @@ export function App() {
       case 'magasin': return <Magasin liste={liste} />;
       case 'courses': return <Courses session={session} config={config} liste={liste} arg={arg} />;
       case 'placard': return <Placard session={session} config={config} liste={liste} />;
+      case 'liste': return <Emporter session={session} config={config} liste={liste} courses={courses} imprimer={imprimer} />;
       case 'cuisine': return <Cuisine session={session} config={config} cle={cle} arg={arg} essayer={essayer} quitterEssai={quitterEssai} />;
       case 'semaine': return <Semaine session={session} config={config} imprimer={() => imprimer('etiquettes')} />;
       case 'partager': return <Partager config={{ ...config, menu: menuDeLaSession(session) }} imprimer={imprimer} />;

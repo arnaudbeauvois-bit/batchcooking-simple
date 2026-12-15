@@ -7,7 +7,7 @@ import { useContext } from 'preact/hooks';
 
 export const ECRANS = [
   'accueil', 'phrase', 'enfant', 'gouts', 'repas', 'temps', 'appareils', 'plats', 'recette', 'menu',
-  'magasin', 'courses', 'placard', 'cuisine', 'semaine', 'partager', 'sommaire',
+  'magasin', 'courses', 'placard', 'liste', 'cuisine', 'semaine', 'partager', 'sommaire',
 ] as const;
 export type Ecran = (typeof ECRANS)[number];
 export interface Route { ecran: Ecran; arg: string }

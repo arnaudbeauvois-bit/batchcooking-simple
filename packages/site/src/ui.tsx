@@ -92,6 +92,16 @@ export function MotABarrer({ barre, onClick, children, detail }: {
   );
 }
 
+/** Un oui ou non qui se lit d'un coup d'œil. */
+export function Interrupteur({ titre, detail, oui, changer }: { titre: string; detail: string; oui: boolean; changer: () => void }) {
+  return (
+    <button type="button" class="interrupteur" role="switch" aria-checked={oui} onClick={changer}>
+      <span><span class="moyen">{titre}</span><span class="detail">{detail}</span></span>
+      <span class="etat">{oui ? 'Oui' : 'Non'}</span>
+    </button>
+  );
+}
+
 /** Taille d'un titre selon sa longueur : les noms de plats vont de 12 à 80 caractères. */
 export const tailleTitre = (nom: string) => (nom.length <= 26 ? 't1' : nom.length <= 42 ? 't2' : nom.length <= 60 ? 't3' : 't4');
 
