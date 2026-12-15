@@ -6,7 +6,7 @@ import {
   type TypeRepas,
 } from '@batchcooking/engine';
 
-export const catalogue = catalogueDepuisDonnees(donnees.ingredients, donnees.recettes);
+export const catalogue = catalogueDepuisDonnees(donnees.ingredients, donnees.recettes, donnees.gestes);
 
 export const OPTIONS_AGE: { mois: number; libelle: string }[] = [
   { mois: 2, libelle: 'Moins de 4 mois' },

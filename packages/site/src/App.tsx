@@ -10,8 +10,9 @@ import { Bandes, Menu, MenuVide, Plats, Recette } from './ecrans/Plats.tsx';
 import { Appareils, Enfant, Gouts, Repas, Temps } from './ecrans/Reglages.tsx';
 import { Semaine } from './ecrans/Semaine.tsx';
 import { Partager, Sommaire } from './ecrans/Sommaire.tsx';
-import { configDuLien, configInitiale, dejaVenu, ecrireCoches, encoderConfig, lireCoches, memoriser, versDemande, type Config } from './etat.ts';
+import { configDuLien, configInitiale, decoderConfig, dejaVenu, ecrireCoches, encoderConfig, lireCoches, memoriser, versDemande, type Config } from './etat.ts';
 import { brancherImpression, imprimer } from './Impression.tsx';
+import { garderAvant, lireAvant, oublierAvant } from './pas/suivi.ts';
 import {
   estNotreEntree, Navigation, noterAdresse, pousser, routeInitiale, vientDe, type Ecran, type Nav, type Route,
 } from './navigation.tsx';
@@ -73,6 +74,17 @@ export function App() {
     });
     return criteres(n) === criteres(c) ? n : { ...n, menu: null };
   });
+
+  /** Essayer la cuisine pas à pas : le menu en cours est mis de côté, pour pouvoir y revenir. */
+  const essayer = (nouvelle: Config) => {
+    if (!lireAvant()) garderAvant(encoderConfig({ ...config, menu: session ? menuDeLaSession(session) : config.menu }));
+    setConfig(nouvelle);
+  };
+  const quitterEssai = () => {
+    const avant = decoderConfig(lireAvant() ?? '');
+    oublierAvant();
+    if (avant) setConfig(avant);
+  };
 
   // Bouton retour : on change d'écran en gardant les réglages en cours. Lien partagé ouvert dans l'onglet : on le relit.
   useEffect(() => {
@@ -170,7 +182,7 @@ export function App() {
       case 'magasin': return <Magasin liste={liste} />;
       case 'courses': return <Courses session={session} config={config} liste={liste} arg={arg} />;
       case 'placard': return <Placard session={session} config={config} liste={liste} />;
-      case 'cuisine': return <Cuisine session={session} config={config} cle={cle} />;
+      case 'cuisine': return <Cuisine session={session} config={config} cle={cle} arg={arg} essayer={essayer} quitterEssai={quitterEssai} />;
       case 'semaine': return <Semaine session={session} config={config} imprimer={() => imprimer('etiquettes')} />;
       case 'partager': return <Partager config={{ ...config, menu: menuDeLaSession(session) }} imprimer={imprimer} />;
       case 'sommaire': return <Sommaire session={session} config={config} reste={resteAPrendre(session, pris.coches)} courses={courses} />;

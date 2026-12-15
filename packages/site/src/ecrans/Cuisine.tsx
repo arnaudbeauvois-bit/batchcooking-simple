@@ -1,4 +1,4 @@
-// Le déroulé minuté de la session, à cocher au fur et à mesure.
+// La cuisine : pas à pas quand tous les plats sont décrits geste par geste, sinon le déroulé minuté à cocher.
 
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { Ressource, Session, Tache } from '@batchcooking/engine';
@@ -7,16 +7,23 @@ import { ecrireCoches, lireCoches, nomCuisinier, type Config } from '../etat.ts'
 import { duree, horloge, quantite } from '../format.ts';
 import { NomPlat, TexteAvecPlats, useReperes } from '../Plat.tsx';
 import { Action, Ecran, Pied, Remarques } from '../ui.tsx';
+import { Essai, InvitationEssai } from './Essai.tsx';
+import { PasAPas } from './PasAPas.tsx';
 
 interface Props { session: Session; config: Config; cle: string }
 
-export function Cuisine(props: Props) {
+export function Cuisine({ arg, essayer, quitterEssai, ...props }: Props & {
+  arg: string; essayer: (c: Config) => void; quitterEssai: () => void;
+}) {
+  if (arg === 'essai') return <Essai config={props.config} essayer={essayer} />;
+  if (props.session.pas) return <PasAPas {...props} quitterEssai={quitterEssai} />;
   const { planning } = props.session;
   return (
     <Ecran ton="ambre" classe="cuisine" pied={<Pied><Action vers="semaine" icone="fleche">C'est rangé, la semaine</Action></Pied>}>
       <header class="large">
         <h1 tabIndex={-1} class="t2">{duree(planning.dureeTotaleMin)} en cuisine{planning.cuisiniers > 1 ? ', à deux' : ''}</h1>
       </header>
+      <div class="large"><InvitationEssai /></div>
       {/* Les risques de mélange entre enfants se jouent ici : on les rappelle avant de commencer. */}
       <div class="large"><Remarques liste={props.session.avertissements.filter((a) => a.startsWith('Allergie'))} /></div>
       <div class="large"><Deroule {...props} /></div>

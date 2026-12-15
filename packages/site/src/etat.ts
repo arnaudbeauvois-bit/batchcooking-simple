@@ -170,12 +170,7 @@ const CLE_STOCKAGE = 'batchcooking:config';
  */
 export function configDuLien(): Config | null {
   const code = new URLSearchParams(location.hash.slice(1)).get('c');
-  if (!code) return null;
-  try {
-    return nettoyerConfig(JSON.parse(depuisBase64Url(code)));
-  } catch {
-    return null; // lien abîmé : on ignore
-  }
+  return code ? decoderConfig(code) : null; // lien abîmé : on ignore
 }
 
 /** Configuration au chargement : lien partagé, sinon dernière configuration, sinon défaut. */
@@ -209,6 +204,15 @@ export function memoriser(c: Config): void {
   try {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify(compacter(c)));
   } catch { /* stockage indisponible */ }
+}
+
+/** Relit une configuration encodée par `encoderConfig`, ou null si elle est illisible. */
+export function decoderConfig(code: string): Config | null {
+  try {
+    return nettoyerConfig(JSON.parse(depuisBase64Url(code)));
+  } catch {
+    return null;
+  }
 }
 
 /** Cases cochées de la liste de courses, mémorisées par session. */

@@ -11,6 +11,8 @@ import {
 } from './eligibilite.ts';
 import { type Affectation, aleatoire, selectionnerType } from './selection.ts';
 import { planifier, type Travail } from './planning.ts';
+import { gestesDeLaSession } from './gestes.ts';
+import { prevoir } from './pas.ts';
 import { detaillerTaches } from './deroule.ts';
 import { TEXTURES_MIXEES } from './regles.ts';
 import {
@@ -81,7 +83,7 @@ export function genererSession(demande: DemandeSession, catalogue: Catalogue): S
   const variteDemandee = new Map<TypeRepas, number>(types.map((t) => [
     t, menu ? recettesParDefaut(demande.repas[t]!) : parType.get(t)!,
   ]));
-  while (!menu && !essai.planning.tientDansLeTemps) {
+  while (!menu && !essai.tientDansLeTemps) {
     const aReduire = [...parType.entries()].filter(([, k]) => k > 1).sort((a, b) => b[1] - a[1])[0];
     if (!aReduire) break;
     parType.set(aReduire[0], aReduire[1] - 1);
@@ -89,11 +91,11 @@ export function genererSession(demande: DemandeSession, catalogue: Catalogue): S
   }
   const reduits = [...parType].filter(([t, k]) => k < variteDemandee.get(t)!)
     .map(([t, k]) => `${k} ${LIBELLE_TYPE[t]}${k > 1 ? 's' : ''} au lieu de ${variteDemandee.get(t)}`);
-  if (reduits.length) {
+  if (reduits.length && !essai.pas) {
     avertissements.push(`Pour tenir en ${dureeEnMots(demande.dureeMaxMin)}, certains repas se répètent : ${reduits.join(', ')}.`);
   }
-  if (!essai.planning.tientDansLeTemps) {
-    avertissements.push(`Comptez ${dureeEnMots(essai.planning.dureeTotaleMin)} au lieu de ${dureeEnMots(demande.dureeMaxMin)}. Pour aller plus vite : moins de repas, un appareil de plus ou une deuxième personne.`);
+  if (!essai.tientDansLeTemps) {
+    avertissements.push(`Comptez ${dureeEnMots(essai.dureeMin)} au lieu de ${dureeEnMots(demande.dureeMaxMin)}. Pour aller plus vite : moins de repas, un appareil de plus ou une deuxième personne.`);
   }
 
   return { ...essai, avertissements: [...avertissements, ...essai.avertissements] };
@@ -218,6 +220,16 @@ function construire(
     r.appareil = c.appareil;
   }
   const rangements = rangement(affectations, jours, recettes, profils, avertissements);
+  // Tous les plats sont décrits geste par geste : la session se cuisine pas à pas, seul, et c'est elle qui fait foi.
+  const pas = (demande.cuisiniers ?? 1) === 1 ? gestesDeLaSession(recettes, rangements, ctx) : null;
+  if (pas) {
+    for (const r of recettes) {
+      const methode = pas.methodes[r.recette.id];
+      const v = variantesPossibles(r.recette, ctx.equipement).find((x) => x.variante.methode === methode);
+      if (v) { r.variante = v.variante; r.appareil = v.appareils[0] ?? null; }
+    }
+  }
+  const dureeMin = pas ? prevoir(pas).dureeMin : planning.dureeTotaleMin;
   detaillerTaches(planning.taches, recettes, misesEnPlace, rangements, ctx);
 
   return {
@@ -227,6 +239,9 @@ function construire(
     planning,
     rangement: rangements,
     avertissements,
+    pas,
+    dureeMin,
+    tientDansLeTemps: dureeMin <= demande.dureeMaxMin,
   };
 }
 

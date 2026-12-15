@@ -1,5 +1,7 @@
 // Modèle de données du catalogue et des sessions de batchcooking.
 
+import type { FicheGestes, PlanPas } from './gestes.ts';
+
 // ---------- Référentiels ----------
 
 export const TRANCHES = ['m4-6', 'm6-8', 'm8-12', 'm12-24', 'm24-36', 'm36+'] as const;
@@ -76,9 +78,24 @@ export interface Ingredient {
   miseEnPlace?: MiseEnPlace | false;
   /** Produit de placard présent dans la plupart des cuisines : compte peu dans les recoupements. */
   placard?: boolean;
+  /** Comment on le compte en cuisine (« 5 carottes », « ½ verre de riz »). Absent : on le pèse. */
+  mesure?: Mesure;
   /** Porc, viande : utilisé par les régimes. */
   viande?: boolean;
   porc?: boolean;
+}
+
+export interface Mesure {
+  /** Poids brut d'une unité, en grammes. */
+  g: number;
+  un: string;
+  des: string;
+  /** Plus petite fraction utile. Défaut : 1. */
+  pas?: number;
+  /** Ce que contient l'unité : « verre » de « riz ». */
+  de?: string;
+  /** Rappeler les grammes entre parenthèses. */
+  poids?: boolean;
 }
 
 export interface MiseEnPlace {
@@ -140,6 +157,8 @@ export interface Recette {
 export interface Catalogue {
   ingredients: Map<string, Ingredient>;
   recettes: Recette[];
+  /** Recettes décrites geste par geste, pour la cuisine pas à pas. */
+  fiches: Map<string, FicheGestes>;
 }
 
 // ---------- Demande ----------
@@ -294,4 +313,9 @@ export interface Session {
   planning: Planning;
   rangement: Rangement[];
   avertissements: string[];
+  /** La session geste par geste, si tous ses plats sont décrits ainsi. Elle remplace alors le déroulé minuté. */
+  pas: PlanPas | null;
+  /** Durée annoncée : celle du pas à pas s'il existe, sinon celle du planning. */
+  dureeMin: number;
+  tientDansLeTemps: boolean;
 }

@@ -4,6 +4,7 @@ import { render } from 'preact';
 import { RAYONS, type Session } from '@batchcooking/engine';
 import { LIBELLE_RAYON, LIBELLE_TEXTURE, nomCourt } from './donnees.ts';
 import { Deroule } from './ecrans/Cuisine.tsx';
+import { GestesPapier } from './ecrans/PasAPas.tsx';
 import { Etiquettes, Tableau } from './ecrans/Semaine.tsx';
 import type { Config } from './etat.ts';
 import { duree, grammes, quantite } from './format.ts';
@@ -49,8 +50,8 @@ function Feuilles({ session, config, cle, quoi }: Props & { quoi: Quoi }) {
         })}
       </section>
       <section>
-        <h1>Le déroulé, {duree(session.planning.dureeTotaleMin)}</h1>
-        <Deroule session={session} config={config} cle={cle} />
+        <h1>Le déroulé, {duree(session.dureeMin)}</h1>
+        {session.pas ? <GestesPapier plan={session.pas} /> : <Deroule session={session} config={config} cle={cle} />}
       </section>
       {etiquettes}
     </ReperesDesPlats>

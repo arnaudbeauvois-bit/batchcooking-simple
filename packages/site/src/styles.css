@@ -324,6 +324,141 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
 .couloir.personne-1 .couloir-nom { color: #5a2ca0; }
 .gestes { margin: 8px 0 0 40px; padding-left: 18px; display: grid; gap: 5px; }
 
+/* ---------- Cuisine pas à pas ---------- */
+.jaune { color: #ffc21a; }
+.gras { font-weight: 700; }
+.discret { color: #c9c9c9; }
+.invitation { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #1d4fd8; color: #fff; padding: 16px 18px; text-decoration: none; }
+.invitation .moyen { display: block; }
+.heure-geante { font-stretch: 64%; font-weight: 900; font-size: clamp(3.4rem, 18vw, 4.6rem); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+.interrupteurs { display: grid; gap: 12px; }
+.interrupteur { width: 100%; min-height: 80px; border-top: 2px solid #4a4a4a; padding: 10px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.interrupteur .moyen { display: block; }
+.interrupteur .detail { color: #d6d6d6; }
+.interrupteur .etat { flex: none; min-width: 62px; padding: 8px 0; text-align: center; border: 2px solid #ffc21a; color: #ffc21a; font-weight: 800; }
+.interrupteur[aria-checked='true'] .etat { background: #ffc21a; color: #141414; }
+.groupe-sortir { border-top: 4px solid currentColor; padding-top: 8px; }
+.pas-sortir .corps { gap: 10px; }
+.pas-sortir .mot { min-height: 44px; }
+.pas-sortir .mot-nom { font-size: 1.35rem; }
+.encart { background: #141414; color: #fff; padding: 12px 14px; font-weight: 700; }
+.encart-clair { background: #fff; color: #141414; padding: 12px 14px; font-weight: 700; }
+.plats-essai { list-style: none; margin: 10px 0 0; padding: 0; }
+.plats-essai li { border-top: 3px solid currentColor; padding: 10px 0 12px; }
+.plats-essai .moyen { display: block; font-size: 1.35rem; }
+
+.pas-plan .corps { padding-left: 0; padding-right: 0; padding-bottom: 0; max-width: none; }
+.pas-plan header { padding: 0 24px; display: grid; gap: 10px; }
+.pas-plan ol { flex: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pas-plan li { flex: 1 0 auto; min-height: 76px; padding: 8px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pas-plan li > .moyen { flex: none; white-space: nowrap; }
+.pas-plan .grand { display: block; }
+
+/* Un geste : l'écran se lit à un mètre, les mains mouillées. */
+.pas .corps { padding-top: max(16px, env(safe-area-inset-top)); padding-left: 20px; padding-right: 20px; padding-bottom: 12px; gap: 12px; }
+.pas-tete { display: grid; gap: 8px; }
+.temps { display: flex; gap: 5px; }
+.temps span { flex: 1; height: 7px; position: relative; }
+.temps span::before { content: ''; position: absolute; inset: 0; background: currentColor; opacity: 0.28; }
+.temps i, .cuisson i { position: absolute; left: 0; bottom: 0; display: block; transition: width 0.4s; }
+.temps i { height: 7px; background: currentColor; }
+.ou { display: flex; justify-content: space-between; gap: 10px; font-size: 0.94rem; font-weight: 700; }
+.ou span + span { font-variant-numeric: tabular-nums; }
+.cuissons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+.cuissons.seule { grid-template-columns: 1fr 1fr; }
+.cuisson { position: relative; min-height: 52px; padding: 5px 8px 10px; background: #141414; color: #fff; border: 1px solid #5a5a5a; line-height: 1.15; overflow: hidden; }
+.cuisson > span { display: block; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.cuisson strong { font-stretch: 75%; font-weight: 800; font-size: 1.15rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cuisson i { height: 6px; background: var(--teinte, #ffe7ad); }
+.cuisson.prete { background: #fff; color: #141414; border-color: #141414; }
+.cuissons.appel .prete, .bandeau svg, .alarme svg { animation: appel 0.9s linear infinite; }
+@keyframes appel { 50% { opacity: 0.3; } }
+/* Mode sieste : tout l'écran bat lentement, sans jamais dépasser un éclair par seconde. */
+.eclair { position: fixed; inset: 0; z-index: 9; pointer-events: none; border: 18px solid #fff; background: rgb(255 255 255 / 55%); animation: eclair 1.2s ease-in-out 4 both; }
+@keyframes eclair { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+.geste { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.geste-tete { display: grid; gap: 10px; }
+.pas h1:not(.enorme) { font-size: clamp(2.3rem, 12vw, 2.9rem); }
+.reglages { display: flex; flex-wrap: wrap; gap: 6px; }
+.reglages span { background: var(--encre); color: var(--fond); padding: 5px 11px; font-stretch: 75%; font-weight: 800; font-size: 1.35rem; line-height: 1.15; }
+.geste-image { flex: 1 1 120px; min-height: 110px; max-height: 320px; margin: 6px -20px 8px 0; display: flex; justify-content: flex-end; }
+.geste-image svg { height: 100%; width: auto; max-width: 100%; }
+.geste-texte { display: grid; gap: 10px; }
+.quoi { font-size: 1.32rem; line-height: 1.24; font-weight: 600; font-stretch: 92%; }
+.bon { display: flex; gap: 9px; align-items: flex-start; font-size: 1.08rem; font-weight: 700; line-height: 1.26; }
+.bon svg { width: 23px; height: 23px; stroke-width: 3.5; }
+/* Un centimètre à peu près : 60 px sur un téléphone ordinaire. */
+.cube { flex: none; width: 60px; height: 60px; margin: -14px 0 -10px 2px; background: #ef8a3a; border: 3px solid currentColor; }
+.geste-plus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; }
+.aide-enfant { background: #f4b6c8; color: #141414; padding: 7px 12px; font-weight: 700; font-size: 0.96rem; }
+.bandeau { margin: 0 -20px; padding: 12px 20px; background: var(--teinte, #ffe7ad); color: var(--sur-teinte, #141414); display: flex; align-items: center; gap: 12px; font-stretch: 75%; font-weight: 800; font-size: 1.45rem; line-height: 1.05; }
+.alarme { margin: 0 -20px; padding: 12px 12px 12px 20px; background: #141414; color: #fff; border-top: 8px solid var(--teinte, #ffe7ad); border-bottom: 2px solid #fff; display: flex; align-items: center; gap: 12px; }
+.alarme p { flex: 1; min-width: 0; font-stretch: 80%; font-weight: 800; font-size: 1.2rem; line-height: 1.1; }
+.alarme button { flex: none; min-height: 56px; padding: 8px 16px; background: #fff; color: #141414; font-stretch: 75%; font-weight: 800; font-size: 1.3rem; }
+.attend { padding: 10px 14px; background: #fff; color: #141414; font-weight: 700; line-height: 1.3; }
+.pied-pas .bouton-sommaire { background: #2b2b2b; }
+.pas.ton-noir .pied-pas { border-top: 1px solid #4a4a4a; }
+.panneau { position: absolute; left: 0; right: 0; bottom: 100%; background: #fff; color: #141414; padding: 12px 20px 20px; border-top: 5px solid #141414; font-size: 1.1rem; font-weight: 600; animation: monter 0.18s ease-out; }
+.panneau-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.panneau .lien { align-self: center; font-size: 1rem; }
+.deux-choix { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 14px; }
+.deux-choix button { min-height: 60px; padding: 8px 12px; border: 3px solid #141414; text-align: center; font-stretch: 75%; font-weight: 800; font-size: 1.25rem; line-height: 1.05; }
+
+.pas-remplir .corps { padding-bottom: 0; }
+.parts { flex: 1; display: flex; flex-direction: column; margin: 0 -20px; }
+.part { flex: 1 0 auto; min-height: 96px; padding: 10px 20px; border-top: 4px solid var(--encre); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.part-g { display: block; font-stretch: 66%; font-weight: 900; font-size: clamp(2.5rem, 13.4vw, 3.3rem); line-height: 1; white-space: nowrap; }
+.part-qui { display: block; margin-top: 4px; font-size: 1.12rem; font-weight: 700; line-height: 1.2; }
+.part.remplie { background: #141414; color: #fff; }
+.case { flex: none; width: 46px; height: 46px; border: 4px solid currentColor; display: grid; place-items: center; }
+.case svg { width: 28px; height: 28px; }
+
+.consignes { list-style: none; margin: 6px 0 0; padding: 0; }
+.consignes li { background: none; color: inherit; border-top: 2px solid #4a4a4a; padding: 10px 0; display: grid; grid-template-columns: 14px 1fr; gap: 12px; }
+.consignes li::before { content: ''; background: var(--teinte, #ffc21a); }
+.consignes .moyen { display: block; }
+.consignes span span + span { font-weight: 600; }
+.pas-arret .rang-lien { min-height: 60px; border-top: 2px solid #4a4a4a; }
+.pas-arret .rang-lien .moyen { font-size: 1.3rem; }
+
+.tous-gestes h2 { border-bottom: 4px solid #141414; padding-bottom: 5px; }
+.tous-gestes ul { list-style: none; margin: 0; padding: 0; }
+.tous-gestes li { border-bottom: 1px solid #cfcfcf; }
+.tous-gestes li button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; font-weight: 600; }
+.tous-gestes .pastille { height: 26px; background: var(--teinte, #ffe7ad); }
+.tous-gestes .fait .nom { text-decoration: line-through; color: #5c5c5c; }
+.tous-gestes .courant { background: #ffe7ad; }
+.relire { padding: 2px 0 14px 22px; display: grid; gap: 4px; }
+.temps-a-copier { height: 160px; margin-top: 10px; padding: 12px 14px; }
+.temps-reels { list-style: none; margin: 8px 0 0; padding: 0; }
+.temps-reels li { display: grid; grid-template-columns: 1fr auto 92px; gap: 10px; border-top: 1px solid currentColor; padding: 7px 0; }
+.ecran summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.cuisine summary { text-decoration: none; }
+
+@media (max-height: 700px) and (max-width: 959px) {
+  .pas .corps { gap: 8px; }
+  .geste-image { flex-basis: 110px; min-height: 96px; }
+  .quoi { font-size: 1.2rem; }
+}
+/* Tablette à l'horizontale, ordinateur : le texte à gauche, le dessin en grand à droite. */
+@media (min-width: 960px) {
+  .pas .corps { padding: 28px 48px 20px; }
+  .geste { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 24px 48px; align-items: start; }
+  .geste-image { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-height: none; height: 62vh; align-self: center; }
+  .geste-image svg { width: 100%; }
+  .pas h1:not(.enorme) { font-size: clamp(3.2rem, 5.2vw, 5rem); }
+  .quoi { font-size: 1.7rem; }
+  .bon { font-size: 1.3rem; }
+  .bandeau, .alarme { margin: 0 -48px; padding-left: 48px; padding-right: 48px; }
+  .parts { margin: 0 -48px; }
+  .part { padding-left: 48px; padding-right: 48px; }
+  .panneau { padding: 16px 48px 28px; }
+  .cuissons, .cuissons.seule { justify-content: start; grid-auto-columns: 180px; grid-template-columns: none; }
+  .pas-plan header, .pas-plan li { padding-left: 48px; padding-right: 48px; }
+  .ecran.ton-noir > .corps > .interrupteurs { max-width: 620px; }
+}
+
 /* ---------- Semaine ---------- */
 .froid { display: flex; flex-wrap: wrap; gap: 8px 44px; margin-top: 18px; font-weight: 700; font-size: 1.15rem; }
 .feuille { background: #fff; color: #141414; padding: 20px; }
@@ -374,5 +509,7 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
   .tache.faite .titre { text-decoration: none; }
   .tache.faite .gestes { display: grid; }
   .etiquettes { grid-template-columns: repeat(3, 1fr); }
+  .papier-gestes li { break-inside: avoid; margin-bottom: 5px; }
+  .papier-part { display: block; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

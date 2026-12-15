@@ -114,3 +114,40 @@ Indiquez ce que le plat supporte. Le moteur applique ensuite les limites officie
 
 - `frigoJours` : 1 pour le poisson et les fruits crus, 2 pour la plupart des plats, 3 pour les compotes et les biscuits.
 - `congelMois` : 2 à 3. Mettre `0` pour ce qui supporte mal la congélation (yaourt, fromage blanc, flans).
+
+## Décrire une recette geste par geste
+
+Une fiche dans `catalogue/gestes/` permet de cuisiner la recette pas à pas. Elle porte l'identifiant de la recette. `npm run valider` vérifie qu'aucun ingrédient n'est oublié, et `npm run pas -- <recette>` déroule le résultat.
+
+Mettez-vous à la place de la personne : seule, les mains mouillées, l'écran à un mètre. **Un geste = un écran = un verbe.**
+
+```yaml
+compote-pomme-carotte:
+  court: Compote                  # dans les minuteurs
+  pour: la compote                # « 5 carottes pour la compote »
+  plat: Compote pomme-carotte     # titre de l'écran de remplissage
+  facultatifs: [cannelle]         # ingrédients secondaires dont les textes peuvent se passer
+  remplir: { textures: { ecrase: écrasée } }
+  variantes:                      # la première que la cuisine permet (d'après `sur`)
+    - ustensiles: [Presse-purée]
+      gestes:
+        - id: pommes
+          genre: couper           # lancer | raper | couper | viande | facon | suite
+          apres: [rondelles]      # gestes de la fiche à faire avant
+          min: { fixe: 1, parKg: { pomme: 8 } }    # ou un nombre de minutes
+          court: Pommes en dés
+          titre: "{pomme} en dés"                  # « 6 pommes en dés »
+          reglages: [Feu doux, "{min} min"]
+          quoi: Épluchées, sans le cœur. Jetez-les dans la casserole au fur et à mesure.
+          bon: La compote est lancée.              # à quoi on voit que c'est bon
+          pourquoi: Pas de bol entre les deux.
+          lance: [{ id: compote, nom: Compote, sur: feu, min: 15, patience: 10, cuit: true }]
+```
+
+- **Genres.** `lancer` met à cuire sans rien couper. `suite` répond à une cuisson finie (`quand: <cuisson>`). `viande` ne donne que `ingredient` et `vers` (où on la met) : la découpe est commune à tous les plats. `facon` : mélanger, rouler, les mains prises.
+- **L'épluchage** des ingrédients cités dans `epluche` est commun à tous les plats : ne pas le redemander.
+- **Les quantités** s'écrivent `{carotte}` et se règlent seules. `{liste a b c}` énumère les ingrédients présents. Un passage sur un ingrédient facultatif se met entre crochets : `[ et {cumin}]`. Si l'ingrédient se compte (pièces, verres, cuillères), ajoutez-lui une `mesure` dans `ingredients.yaml`.
+- **`patience`** : minutes pendant lesquelles la cuisson finie peut attendre sans dommage. 1 pour des pâtes, 10 pour une compote à feu doux, 30 au micro-ondes. C'est elle qui évite deux urgences à la fois.
+- **`cuit: true`** sur la dernière cuisson du plat : le délai de deux heures avant le froid commence là.
+- Un geste de coupe dit toujours **dans quoi** tombent les morceaux : la casserole, le panier, le plat. Jamais un bol intermédiaire.
+- Le geste s'arrête à ce qui se voit : « une rondelle s'écrase entre deux doigts », pas « cuire suffisamment ».

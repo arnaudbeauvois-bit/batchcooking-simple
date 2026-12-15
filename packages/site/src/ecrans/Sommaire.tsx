@@ -15,7 +15,7 @@ export function Sommaire({ session, config, reste, courses }: { session: Session
     ['phrase', 'La famille', famille, 'rose'],
     ['menu', 'Les plats', vide ? 'aucun' : pluriel(session.recettes.length, 'choisi'), 'jaune'],
     [courses, 'Les courses', reste ? `${reste} à prendre` : 'tout est pris', 'vert'],
-    ['cuisine', 'La cuisine', duree(session.planning.dureeTotaleMin), 'orange'],
+    ['cuisine', 'La cuisine', session.pas ? 'pas à pas' : duree(session.dureeMin), 'orange'],
     ['semaine', 'La semaine', pluriel(nombreDeBoites(session), 'boîte'), 'bleu'],
     ['partager', 'Partager', 'ou imprimer', 'violet'],
   ];

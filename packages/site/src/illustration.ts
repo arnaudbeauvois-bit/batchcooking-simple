@@ -6,9 +6,9 @@ import type { Catalogue, Recette } from '@batchcooking/engine';
 
 // ---------- Outils ----------
 
-type Hasard = () => number;
+export type Hasard = () => number;
 const graineDe = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-function alea(graine: number): Hasard {
+export function alea(graine: number): Hasard {
   let a = graine;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -18,14 +18,14 @@ function alea(graine: number): Hasard {
   };
 }
 /** Arrondi au dixième, pour des tracés compacts. */
-const n = (x: number) => Math.round(x * 10) / 10;
+export const n = (x: number) => Math.round(x * 10) / 10;
 const rvb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-function melange(a: string, b: string, t: number): string {
+export function melange(a: string, b: string, t: number): string {
   const [x, y] = [rvb(a), rvb(b)];
   return `#${x!.map((v, i) => Math.round(v + (y![i]! - v) * t).toString(16).padStart(2, '0')).join('')}`;
 }
 const clair = (c: string, t = 0.3) => melange(c, '#fff6e0', t);
-const fonce = (c: string, t = 0.25) => melange(c, '#3a1c08', t);
+export const fonce = (c: string, t = 0.25) => melange(c, '#3a1c08', t);
 const sansAccents = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').toLowerCase();
 
 // ---------- Ingrédients ----------
@@ -34,9 +34,9 @@ type Forme = 'rondelle' | 'demilune' | 'cube' | 'fleurette' | 'pois' | 'feuille'
   | 'morceau' | 'emiette' | 'oeuf' | 'champignon' | 'haricot' | 'lentille' | 'rape' | 'quartier' | 'agrume' | 'mais'
   | 'anneau' | 'fraise' | 'kiwi';
 /** Couleur de chair, forme du morceau, couleur de peau. */
-type Aspect = [c: string, f: Forme, peau?: string];
+export type Aspect = [c: string, f: Forme, peau?: string];
 
-const ASPECTS: Record<string, Aspect> = {
+export const ASPECTS: Record<string, Aspect> = {
   carotte: ['#f08a24', 'rondelle'], panais: ['#f0dfae', 'rondelle'], navet: ['#f4ecdd', 'cube', '#c98fb5'],
   'celeri-rave': ['#efe3bd', 'cube'], betterave: ['#a3204f', 'cube'], topinambour: ['#ead7ac', 'rondelle'],
   potiron: ['#f2922b', 'cube'], butternut: ['#f4a53c', 'cube'], potimarron: ['#ec7a21', 'cube'],
@@ -69,15 +69,15 @@ const ASPECTS: Record<string, Aspect> = {
 
 // ---------- Morceaux ----------
 
-const ellipse = (x: number, y: number, rx: number, ry: number, fill: string, plus = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}" ${plus}/>`;
-const rect = (x: number, y: number, l: number, ht: number, rx: number, fill: string, plus = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(l)}" height="${n(ht)}" rx="${n(rx)}" fill="${fill}" ${plus}/>`;
-const trait = (d: string, c: string, l: number, plus = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(l)}" stroke-linecap="round" ${plus}/>`;
-const OMBRE = '#3a1c08';
-const ombre = (x: number, y: number, r: number) => ellipse(x + r * 0.1, y + r * 0.28, r * 1.02, r * 0.9, OMBRE, 'opacity=".2"');
-const eclat = (x: number, y: number, r: number, o = 0.5) => ellipse(x - r * 0.3, y - r * 0.38, r * 0.32, r * 0.17, '#fff', `opacity="${o}" transform="rotate(-28 ${n(x - r * 0.3)} ${n(y - r * 0.38)})"`);
+export const ellipse = (x: number, y: number, rx: number, ry: number, fill: string, plus = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${fill}" ${plus}/>`;
+export const rect = (x: number, y: number, l: number, ht: number, rx: number, fill: string, plus = '') => `<rect x="${n(x)}" y="${n(y)}" width="${n(l)}" height="${n(ht)}" rx="${n(rx)}" fill="${fill}" ${plus}/>`;
+export const trait = (d: string, c: string, l: number, plus = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${n(l)}" stroke-linecap="round" ${plus}/>`;
+export const OMBRE = '#3a1c08';
+export const ombre = (x: number, y: number, r: number) => ellipse(x + r * 0.1, y + r * 0.28, r * 1.02, r * 0.9, OMBRE, 'opacity=".2"');
+export const eclat = (x: number, y: number, r: number, o = 0.5) => ellipse(x - r * 0.3, y - r * 0.38, r * 0.32, r * 0.17, '#fff', `opacity="${o}" transform="rotate(-28 ${n(x - r * 0.3)} ${n(y - r * 0.38)})"`);
 
 /** Contour irrégulier et arrondi, pour que rien n'ait l'air découpé à la règle. */
-function galet(x: number, y: number, rx: number, ry: number, h: Hasard, bosses = 7, jeu = 0.16): string {
+export function galet(x: number, y: number, rx: number, ry: number, h: Hasard, bosses = 7, jeu = 0.16): string {
   const p = Array.from({ length: bosses }, (_, i) => {
     const t = (i / bosses) * Math.PI * 2;
     const k = 1 - jeu / 2 + h() * jeu;
@@ -87,7 +87,7 @@ function galet(x: number, y: number, rx: number, ry: number, h: Hasard, bosses =
   return `M${milieu(0)}${p.map((_, i) => `Q${n(p[(i + 1) % bosses]![0])} ${n(p[(i + 1) % bosses]![1])} ${milieu(i + 1)}`).join('')}Z`;
 }
 
-function morceau([chair, forme, peau]: Aspect, x: number, y: number, r: number, h: Hasard, dore = 0): string {
+export function morceau([chair, forme, peau]: Aspect, x: number, y: number, r: number, h: Hasard, dore = 0): string {
   const c = dore ? melange(chair, '#b9651d', dore) : melange(chair, h() > 0.5 ? '#ffffff' : '#7a3a10', h() * 0.1);
   const rot = Math.round(h() * 360);
   const tourne = (s: string, t = rot) => `<g transform="rotate(${t} ${n(x)} ${n(y)})">${s}</g>`;
@@ -178,7 +178,7 @@ function morceau([chair, forme, peau]: Aspect, x: number, y: number, r: number, 
 }
 
 /** Positions bien réparties dans une ellipse, du fond vers l'avant. */
-function semer(nb: number, cx: number, cy: number, rx: number, ry: number, ecart: number, h: Hasard): [number, number][] {
+export function semer(nb: number, cx: number, cy: number, rx: number, ry: number, ecart: number, h: Hasard): [number, number][] {
   const pts: [number, number][] = [];
   for (let essais = 0; pts.length < nb && essais < nb * 40; essais++) {
     const t = h() * Math.PI * 2; const k = Math.sqrt(h());

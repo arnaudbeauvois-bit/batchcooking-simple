@@ -1,0 +1,386 @@
+# Les recettes décrites geste par geste, pour la cuisine pas à pas. Format et règles d'écriture : CONTRIBUER.md.
+# Les durées des gestes (min) sont des ESTIMATIONS, à corriger avec de vrais essais en cuisine.
+
+boulettes-lentilles-corail-tomate:
+  court: Boulettes
+  pour: les boulettes
+  plat: Boulettes et pâtes
+  facultatifs: [cumin, huile-olive]
+  pieces: { un: boulette, des: boulettes, g: 21, parPlaque: 42, poids: { lentilles-corail: 2.4, carotte: 1, flocons-avoine: 1 } }
+  eau: { de: lentilles-corail, fois: 2 }
+  remplir:
+    textures: { morceaux: avec les pâtes, morceaux-fondants: coupées en deux, ecrase: tout écrasé ensemble }
+  variantes:
+    - ustensiles: [Grand saladier, Râpe, Plaque du four]
+      gestes:
+        - id: lentilles
+          genre: lancer
+          min: 3
+          court: Lentilles au feu
+          titre: Lancez les lentilles
+          reglages: [Feu moyen, "{min} min"]
+          quoi: Rincez {lentilles-corail}. Dans une casserole, avec {eau}.
+          bon: Elles auront bu toute l'eau.
+          pourquoi: Elles cuisent sans vous et doivent tiédir avant de devenir des boulettes. Alors on commence par elles.
+          bouton: C'est lancé
+          lance: [{ id: lentilles, nom: Lentilles, sur: feu, min: 12, patience: 2, reflexe: Coupez le feu sous les lentilles. }]
+        - id: raper
+          genre: raper
+          epluche: [carotte]
+          min: { fixe: 1, parKg: { carotte: 13 } }
+          court: Râper {carotte}
+          titre: Râpez {carotte}
+          quoi: "Finement, directement dans le grand saladier : ce sera celui des boulettes."
+          bon: Des fils fins, sans gros morceau.
+          pourquoi: "On râpe là où on mélangera : un bol de moins à laver."
+        - id: verser
+          genre: suite
+          quand: lentilles
+          apres: [raper]
+          min: 1
+          libere: [lentilles]
+          court: Verser les lentilles
+          titre: Les lentilles sont cuites
+          urgent: Coupez le feu
+          quoi: Versez-les sur les carottes râpées, dans le saladier, et étalez.
+          bon: Étalées, elles tiédissent toutes seules.
+          pourquoi: "Tout à l'heure, vous les mélangerez à la main : il faut qu'elles soient tièdes."
+          bouton: C'est versé
+          lance: [{ id: tiedir, nom: Lentilles, sur: null, min: 12, muette: true }]
+        - id: four
+          genre: lancer
+          pour: former
+          min: 1
+          court: Allumer le four
+          titre: Allumez le four
+          reglages: [190 °C]
+          quoi: Il sera chaud juste quand vos boulettes seront prêtes.
+          bon: "Pendant que vous y êtes : sortez la plaque[ et huilez-la avec {huile-olive}]."
+          pourquoi: Allumé dès le début, il aurait chauffé pour rien.
+          bouton: C'est allumé
+          lance: [{ id: prechauffe, nom: Four, sur: four, min: 12, vide: true, muette: true }]
+        - id: melanger
+          genre: facon
+          apres: [verser]
+          quand: tiedir
+          min: 3
+          court: Mélanger
+          titre: Mélangez à la main
+          quoi: "Dans le saladier, ajoutez {flocons-avoine}[ et {cumin}]."
+          bon: La pâte colle un peu et se tient.
+          pourquoi: "Les flocons boivent l'humidité : ce sont eux qui tiennent les boulettes."
+          aide: À faire avec {enfant}
+          bouton: C'est mélangé
+        - id: former
+          genre: facon
+          apres: [melanger]
+          min: { fixe: 1, parPiece: 0.25 }
+          court: Rouler {pieces}
+          titre: Roulez {pieces}
+          reglages: [190 °C, "{min} min"]
+          quoi: Grosses comme une noix, sur {plaque}. Puis au four.
+          bon: "{alignees}"
+          pourquoi: "Mouillez-vous les mains : la pâte collera moins."
+          aide: À faire avec {enfant}
+          bouton: Elles sont au four
+          lance: [{ id: boulettes, nom: Boulettes, sur: four, min: 20, patience: 2, prolonge: prechauffe, cuit: true }]
+        - id: eau
+          genre: lancer
+          apres: [former]
+          min: 2
+          court: Eau et sauce tomate
+          titre: Deux casseroles sur le feu
+          reglages: ["Eau : fort", "Sauce : doux"]
+          quoi: Dans l'une, l'eau des pâtes. Dans l'autre, {pulpe-tomate}.
+          bon: "La sauce frémit à peine : elle n'éclabousse pas."
+          pourquoi: L'eau met du temps à bouillir. Autant qu'elle le fasse pendant que vous soufflez.
+          bouton: C'est lancé
+          lance:
+            - { id: eau, nom: Eau, sur: feu, min: 8, patience: 15, refroidit: true }
+            - { id: sauce, nom: Sauce, sur: feu, min: 10, patience: 5 }
+        - id: pates
+          genre: suite
+          quand: eau
+          min: 1
+          court: Plonger les pâtes
+          titre: Plongez les pâtes
+          urgent: L'eau bout
+          reglages: [Feu vif, "{min} min"]
+          quoi: "{pates}, dans l'eau bouillante. Le temps du paquet fait foi."
+          bon: Un tour de cuillère pour qu'elles ne collent pas.
+          pourquoi: Elles seront prêtes à peu près en même temps que les boulettes.
+          bouton: C'est lancé
+          lance: [{ id: pates, nom: Pâtes, sur: feu, min: 8, patience: 1, pot: eau }]
+        - id: sauce
+          genre: suite
+          quand: sauce
+          reflexe: true
+          min: 1
+          court: Couper la sauce
+          titre: La sauce est prête
+          urgent: Coupez le feu
+          quoi: Laissez-la dans sa casserole.
+          bon: Elle attend les pâtes.
+          pourquoi: Les pâtes égouttées iront droit dedans.
+          bouton: C'est coupé
+        - id: sortir
+          genre: suite
+          quand: boulettes
+          min: 1
+          court: Sortir les boulettes
+          titre: Les boulettes sont dorées
+          urgent: Sortez la plaque
+          quoi: Posez la plaque sur du bois et éteignez le four.
+          bon: Elles sont fermes quand on appuie dessus.
+          pourquoi: Elles finissent de se tenir en refroidissant un peu.
+          bouton: C'est sorti
+        - id: egoutter
+          genre: suite
+          quand: pates
+          apres: [sauce]
+          min: 1
+          libere: [eau]
+          court: Égoutter les pâtes
+          titre: Égouttez les pâtes
+          urgent: Elles sont cuites
+          quoi: Puis versez-les dans la sauce tomate et mélangez.
+          bon: Bien tendres, elles s'écrasent entre deux doigts.
+          pourquoi: Une seule casserole à servir.
+          bouton: C'est mélangé
+
+carotte-poulet-riz:
+  court: Poulet, riz
+  pour: le poulet
+  plat: Poulet, carotte et riz
+  remplir:
+    textures: { morceaux: en petits dés, morceaux-fondants: en petits dés, ecrase: écrasé à la fourchette }
+  variantes:
+    - ustensiles: [Cuiseur vapeur et son bol à riz]
+      gestes:
+        - id: rondelles
+          genre: couper
+          epluche: [carotte]
+          min: { fixe: 1, parKg: { carotte: 5 } }
+          court: Rondelles vapeur
+          titre: "{carotte} en rondelles"
+          quoi: Directement dans le panier vapeur.
+          bon: "Un peu plus épaisses : elles resteront entières."
+          pourquoi: "Le panier est presque prêt : il ne manque que le poulet."
+        - id: viande
+          genre: viande
+          ingredient: poulet
+          vers: sur les carottes du panier
+        - id: vapeur
+          genre: lancer
+          apres: [rondelles, viande]
+          min: 2
+          court: Riz et vapeur
+          titre: Lancez la vapeur
+          reglages: [Vapeur, "{min} min"]
+          quoi: "{riz} et de l'eau dans le bol à riz, avec le panier carottes et poulet."
+          bon: Un plat entier vient de partir d'un coup.
+          pourquoi: Tout cuit ensemble, sans vous.
+          bouton: C'est lancé
+          lance: [{ id: riz, nom: "Poulet, riz", sur: vapeur, min: 25, patience: 40, cuit: true }]
+    - ustensiles: []
+      gestes:
+        - id: rondelles
+          genre: couper
+          epluche: [carotte]
+          min: { fixe: 2, parKg: { carotte: 6 } }
+          court: Carottes et riz au feu
+          titre: "{carotte} en rondelles"
+          reglages: [Feu doux, "{min} min"]
+          quoi: "Dans une casserole, avec {riz} et de l'eau : deux doigts au-dessus. Un couvercle."
+          bon: Les carottes sont couvertes d'eau.
+          pourquoi: "Le riz et les carottes cuisent plus longtemps que le poulet : on leur donne de l'avance."
+          bouton: C'est lancé
+          lance: [{ id: riz-1, nom: "Riz, carottes", sur: feu, min: 13, patience: 5, pot: riz }]
+        - id: viande
+          genre: viande
+          ingredient: poulet
+          vers: dans une assiette pour le riz
+        - id: poulet
+          genre: suite
+          quand: riz-1
+          apres: [viande]
+          min: 1
+          court: Poulet dans le riz
+          titre: Ajoutez le poulet au riz
+          urgent: Sans éteindre
+          reglages: [Feu doux, "{min} min"]
+          quoi: Faites-le glisser de l'assiette et remuez. S'il n'y a plus d'eau, ajoutez un demi-verre.
+          bon: Sans toucher la viande. L'assiette file à l'évier.
+          pourquoi: "En petits dés, il cuit vite : ajouté au début, il serait sec."
+          bouton: C'est ajouté
+          lance: [{ id: riz, nom: "Poulet, riz", sur: feu, min: 12, patience: 5, pot: riz, cuit: true }]
+        - id: verif
+          genre: suite
+          quand: riz
+          min: 1
+          court: Vérifier le poulet
+          titre: Regardez le poulet
+          urgent: C'est l'heure
+          quoi: Coupez un dé en deux. S'il est cuit, coupez le feu et laissez le couvercle.
+          bon: Il est blanc jusqu'au centre.
+          pourquoi: La viande des petits se mange cuite à cœur, toujours.
+          bouton: Il est cuit
+
+curry-coco-poulet-patate-douce:
+  court: Curry
+  pour: le curry
+  plat: Curry de poulet au coco
+  facultatifs: [carotte, oignon, curcuma]
+  remplir:
+    textures: { morceaux: en morceaux, morceaux-fondants: en petits morceaux, ecrase: écrasé à la fourchette }
+  variantes:
+    - ustensiles: [Plat à micro-ondes et son couvercle]
+      gestes:
+        - id: cubes
+          genre: couper
+          epluche: [carotte]
+          min: { fixe: 1, parKg: { patate-douce: 12, carotte: 9 } }
+          court: Cubes du curry
+          titre: Le curry, en petits cubes
+          reglages: [800 W, "{min} min"]
+          quoi: "{liste patate-douce carotte oignon}. Dans le plat du micro-ondes, 3 cuillères à soupe d'eau, un couvercle."
+          bon: "Des cubes de cette taille :"
+          taille: true
+          pourquoi: Petits et réguliers, ils cuisent tous en même temps.
+          bouton: C'est lancé
+          lance: [{ id: curry-1, nom: Curry, sur: micro-ondes, min: 8, patience: 30 }]
+        - id: viande
+          genre: viande
+          ingredient: poulet
+          vers: dans une assiette pour le curry
+        - id: suite
+          genre: suite
+          quand: curry-1
+          apres: [viande]
+          min: 1
+          court: Poulet dans le curry
+          titre: Ajoutez le poulet au curry
+          urgent: Le micro-ondes a fini
+          reglages: [800 W, "{min} min"]
+          quoi: "Faites-le glisser de l'assiette. Puis {epinards}, {lait-coco}[ et {curcuma}]."
+          bon: Sans toucher la viande. L'assiette file à l'évier.
+          pourquoi: Les légumes durs ont pris de l'avance. Le poulet, lui, cuit vite.
+          bouton: C'est relancé
+          lance: [{ id: curry-2, nom: Curry, sur: micro-ondes, min: 3, patience: 30 }]
+        - id: remuer
+          genre: suite
+          quand: curry-2
+          min: 1
+          court: Remuer le curry
+          titre: Remuez le curry
+          urgent: Le micro-ondes a fini
+          reglages: [800 W, "{min} min"]
+          quoi: Un bon tour de cuillère, puis on relance.
+          bon: La chaleur se répartit partout.
+          pourquoi: Le micro-ondes chauffe moins bien au centre du plat.
+          bouton: C'est relancé
+          lance: [{ id: curry-3, nom: Curry, sur: micro-ondes, min: 3, patience: 30, cuit: true }]
+        - id: verif
+          genre: suite
+          quand: curry-3
+          min: 1
+          court: Vérifier le curry
+          titre: Regardez le curry
+          urgent: Quand vous voulez
+          quoi: Coupez un dé de poulet en deux. Encore rose ? Remettez-le un peu.
+          bon: Il est blanc jusqu'au centre.
+          pourquoi: La viande des petits se mange cuite à cœur, toujours.
+          bouton: Il est cuit
+    - ustensiles: []
+      gestes:
+        - id: cubes
+          genre: couper
+          epluche: [carotte]
+          min: { fixe: 1, parKg: { patate-douce: 12, carotte: 9 } }
+          court: Cubes du curry
+          titre: Le curry, en petits cubes
+          reglages: [Feu moyen, "{min} min"]
+          quoi: "{liste patate-douce carotte oignon}. Dans une casserole, avec un fond d'eau[ et {curcuma}], un couvercle."
+          bon: "Des cubes de cette taille :"
+          taille: true
+          pourquoi: Petits et réguliers, ils cuisent tous en même temps.
+          bouton: C'est lancé
+          lance: [{ id: curry-1, nom: Curry, sur: feu, min: 15, patience: 5, pot: curry }]
+        - id: viande
+          genre: viande
+          ingredient: poulet
+          vers: dans une assiette pour le curry
+        - id: suite
+          genre: suite
+          quand: curry-1
+          apres: [viande]
+          min: 1
+          court: Poulet dans le curry
+          titre: Ajoutez le poulet au curry
+          urgent: Baissez le feu
+          reglages: [Feu doux, "{min} min"]
+          quoi: Faites-le glisser de l'assiette. Puis {epinards} et {lait-coco}. Remuez.
+          bon: Sans toucher la viande. L'assiette file à l'évier.
+          pourquoi: Les légumes durs ont pris de l'avance. Le poulet, lui, cuit vite.
+          bouton: C'est ajouté
+          lance: [{ id: curry-2, nom: Curry, sur: feu, min: 10, patience: 5, pot: curry, cuit: true }]
+        - id: verif
+          genre: suite
+          quand: curry-2
+          min: 1
+          court: Vérifier le curry
+          titre: Regardez le curry
+          urgent: C'est l'heure
+          quoi: Coupez un dé de poulet en deux. S'il est cuit, coupez le feu et laissez le couvercle.
+          bon: Il est blanc jusqu'au centre.
+          pourquoi: La viande des petits se mange cuite à cœur, toujours.
+          bouton: Il est cuit
+
+compote-pomme-carotte:
+  court: Compote
+  pour: la compote
+  plat: Compote pomme-carotte
+  remplir:
+    titre: Écrasez la compote
+    sous: À la fourchette, dans sa casserole. Puis dans les petits pots.
+    contenant: { un: pot, des: pots }
+    textures: { ecrase: écrasée, mixe-epais: mixée épaisse, lisse: bien lisse }
+  variantes:
+    - ustensiles: []
+      gestes:
+        - id: rondelles
+          genre: couper
+          epluche: [carotte]
+          min: { fixe: 1, parKg: { carotte: 6 } }
+          court: Rondelles fines
+          titre: "{carotte} en fines rondelles"
+          reglages: [Feu moyen]
+          quoi: Fines comme une pièce de monnaie. Dans une casserole, un fond d'eau, un couvercle.
+          bon: "Pas besoin d'être régulier : tout sera écrasé."
+          pourquoi: Les carottes cuisent plus lentement que les pommes. On leur donne un peu d'avance.
+          bouton: C'est lancé
+          lance: [{ id: compote-1, nom: Compote, sur: feu, min: 5, muette: true, pot: compote }]
+        - id: pommes
+          genre: couper
+          apres: [rondelles]
+          min: { fixe: 1, parKg: { pomme: 8 } }
+          court: Pommes en dés
+          titre: "{pomme} en dés"
+          reglages: [Feu doux, "{min} min"]
+          quoi: Épluchées, sans le cœur. Jetez-les dans la casserole au fur et à mesure, puis couvrez.
+          bon: "La compote est lancée : on ne s'en occupe plus."
+          pourquoi: "Les dés vont droit dans la casserole : pas de bol entre les deux."
+          bouton: C'est lancé
+          lance: [{ id: compote, nom: Compote, sur: feu, min: 15, patience: 10, prolonge: compote-1, pot: compote, cuit: true }]
+        - id: couper
+          genre: suite
+          quand: compote
+          reflexe: true
+          min: 1
+          court: Couper la compote
+          titre: La compote est cuite
+          urgent: Coupez le feu
+          quoi: Laissez le couvercle. On l'écrasera à la fin.
+          bon: Une rondelle s'écrase entre deux doigts.
+          pourquoi: "Elle peut attendre : elle finit de fondre toute seule."
+          bouton: C'est coupé

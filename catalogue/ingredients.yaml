@@ -1,6 +1,8 @@
 # Référentiel des ingrédients.
 # saisons : mois de pleine saison en France (1 = janvier). Absent = toute l'année.
 # rendement : poids net / poids brut (épluchage, parures). Défaut 1.
+# mesure : comment on le compte en cuisine. g = poids brut d'une unité, pas = plus petite fraction (défaut 1),
+#   de = ce que contient le verre ou la cuillère, poids = rappeler les grammes. Un verre = 25 cl.
 # ageMinMois : défaut 4. viande : chair animale (viande ou poisson). porc : pour le régime sans porc.
 
 # ---------- Légumes ----------
@@ -11,6 +13,7 @@ carotte:
   rayon: fruits-legumes
   rendement: 0.85
   substituts: [panais, patate-douce, potiron]
+  mesure: { g: 120, un: carotte, des: carottes }
 panais:
   nom: Panais
   categorie: legume
@@ -173,6 +176,7 @@ oignon:
   rendement: 0.9
   placard: true
   substituts: [poireau]
+  mesure: { g: 100, pas: 0.25, un: oignon, des: oignons }
 pulpe-tomate:
   nom: Pulpe de tomate (boîte, sans sel ajouté)
   categorie: legume
@@ -362,6 +366,7 @@ pomme:
   rayon: fruits-legumes
   rendement: 0.8
   substituts: [poire]
+  mesure: { g: 145, un: pomme, des: pommes }
 poire:
   nom: Poire
   categorie: fruit
@@ -464,6 +469,7 @@ patate-douce:
   rayon: fruits-legumes
   rendement: 0.85
   substituts: [pomme-de-terre]
+  mesure: { g: 250, pas: 0.5, un: patate douce, des: patates douces }
 riz:
   nom: Riz rond
   categorie: feculent
@@ -471,6 +477,7 @@ riz:
   rayon: epicerie
   placard: true
   substituts: [quinoa]
+  mesure: { g: 210, pas: 0.25, un: verre, des: verres, de: riz, poids: true }
 petites-pates:
   nom: Petites pâtes
   categorie: feculent
@@ -557,6 +564,7 @@ flocons-avoine:
   rayon: epicerie
   allergenes: [gluten]
   placard: true
+  mesure: { g: 9, un: cuillère à soupe, des: cuillères à soupe, de: flocons d'avoine, poids: true }
 farine:
   nom: Farine de blé
   categorie: feculent
@@ -586,6 +594,7 @@ poulet:
   rayon: boucherie-poisson
   viande: true
   substituts: [dinde]
+  mesure: { g: 150, pas: 0.5, un: blanc de poulet, des: blancs de poulet }
 dinde:
   nom: Escalope de dinde
   categorie: proteine
@@ -714,6 +723,7 @@ lentilles-corail:
   rayon: epicerie
   placard: true
   substituts: [pois-chiches]
+  mesure: { g: 210, pas: 0.25, un: verre, des: verres, de: lentilles corail, poids: true }
 pois-chiches:
   nom: Pois chiches (bocal)
   categorie: proteine
@@ -868,6 +878,7 @@ huile-olive:
   unite: ml
   placard: true
   substituts: [huile-colza]
+  mesure: { g: 14, pas: 0.5, un: cuillère à soupe, des: cuillères à soupe, de: huile d'olive }
 beurre:
   nom: Beurre doux
   categorie: matiere-grasse
@@ -912,6 +923,7 @@ cumin:
   rayon: epicerie
   placard: true
   ageMinMois: 8
+  mesure: { g: 2.5, pas: 0.25, un: cuillère à café, des: cuillères à café, de: cumin }
 persil:
   nom: Persil
   categorie: autre
@@ -945,6 +957,7 @@ lait-coco:
   placard: true
   ageMinMois: 6
   substituts: [creme-fraiche]
+  mesure: { g: 14, un: cuillère à soupe, des: cuillères à soupe, de: lait de coco }
 thym:
   nom: Thym
   categorie: autre
@@ -981,6 +994,7 @@ curcuma:
   rayon: epicerie
   placard: true
   ageMinMois: 6
+  mesure: { g: 2.5, pas: 0.25, un: cuillère à café, des: cuillères à café, de: curcuma }
 paprika:
   nom: Paprika doux
   categorie: autre

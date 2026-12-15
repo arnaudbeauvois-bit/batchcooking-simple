@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { catalogueDepuisDonnees } from './catalogue.ts';
+import { validerFiches, type FicheGestes } from './gestes.ts';
 import type { Catalogue, Recette } from './types.ts';
 import { validerCatalogue } from './validation.ts';
 
@@ -13,10 +14,10 @@ export const DOSSIER_CATALOGUE = new URL('../../../catalogue/', import.meta.url)
 
 /** Fichiers source du catalogue (pour recharger en développement). */
 export function fichiersDuCatalogue(dossier: URL = DOSSIER_CATALOGUE): URL[] {
-  const recettes = new URL('recettes/', dossier);
   return [
     new URL('ingredients.yaml', dossier),
-    ...readdirSync(recettes).filter((f) => f.endsWith('.yaml')).map((f) => new URL(f, recettes)),
+    ...['recettes/', 'gestes/'].map((d) => new URL(d, dossier))
+      .flatMap((d) => readdirSync(d).filter((f) => f.endsWith('.yaml')).map((f) => new URL(f, d))),
   ];
 }
 
@@ -31,8 +32,13 @@ export function chargerCatalogue(dossier: string | URL = DOSSIER_CATALOGUE): Cat
     if (!Array.isArray(contenu)) throw new Error(`${join('recettes', fichier)} : une liste de recettes est attendue`);
     recettes.push(...contenu);
   }
-  const catalogue = catalogueDepuisDonnees(ingredients, recettes);
-  const erreurs = validerCatalogue(catalogue);
+  const dossierGestes = new URL('gestes/', racine);
+  const gestes: Record<string, FicheGestes> = {};
+  for (const fichier of readdirSync(dossierGestes).filter((f) => f.endsWith('.yaml')).sort()) {
+    Object.assign(gestes, parse(readFileSync(new URL(fichier, dossierGestes), 'utf8')));
+  }
+  const catalogue = catalogueDepuisDonnees(ingredients, recettes, gestes);
+  const erreurs = [...validerCatalogue(catalogue), ...validerFiches(catalogue)];
   if (erreurs.length) throw new Error(`Catalogue invalide :\n- ${erreurs.join('\n- ')}`);
   return catalogue;
 }

@@ -14,6 +14,7 @@ Chaque envoi sur la branche `main` relance les tests et la validation du catalog
 |---|---|
 | `catalogue/ingredients.yaml` | Le référentiel des ingrédients : saisons, allergènes, âge minimum, substituts, rayon |
 | `catalogue/recettes/*.yaml` | Les 419 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
+| `catalogue/gestes/*.yaml` | Les recettes décrites geste par geste, pour la cuisine pas à pas. Quatre pour l'instant (pilote) |
 | `packages/site` | Le site (Vite + Preact), sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
 | `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le futur site et le futur serveur MCP |
 
@@ -29,6 +30,7 @@ npm test            # tests du moteur
 npm run typecheck   # vérification des types
 npm run valider     # valide le catalogue et liste les points de sécurité à relire
 npm run demo        # génère une session d'exemple (2 enfants, 3 h, décembre)
+npm run pas         # déroule la session pas à pas d'essai, geste par geste
 npm run relire      # cherche les aliments cités mais non déclarés (allergies) et les doublons
 npm run couverture  # simule 3 000 familles et signale les manques du catalogue
 npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'une session
@@ -47,6 +49,28 @@ npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'un
 4. **La mise en place groupée** (`session.ts`). Un ingrédient frais utilisé dans plusieurs recettes est épluché et coupé une seule fois, juste avant la première recette qui en a besoin. Le temps gagné est déduit du planning.
 5. **Les quantités** (`session.ts`). Les portions sont calculées selon l'âge. La viande, le poisson et l'œuf suivent un barème à part. Pour les moins de 2 ans, de la matière grasse est ajoutée au service. La liste de courses est calculée en poids brut, et le rangement est réparti entre le frigo et le congélateur selon le jour où chaque repas sera mangé.
 
+## La cuisine pas à pas
+
+Quand **tous** les plats d'un menu ont une fiche de gestes et qu'une seule personne cuisine, la session se joue un geste à la fois, avec des minuteurs. Sinon, le site garde le déroulé minuté.
+
+- `gestes.ts` transforme les fiches en gestes, avec les quantités de la famille. Ce qui sert à plusieurs plats (éplucher, couper la viande, laver, étiqueter) n'apparaît qu'une fois.
+- `pas.ts` choisit le geste suivant. La même règle, `choisir`, prévoit la session et la conduit en vrai : le plan n'est pas un horaire, c'est une file d'attente recalculée à chaque geste fini.
+- `mesures.ts` compte comme en cuisine : « 13 carottes », « ½ verre de riz (105 g) ».
+
+Sept règles, vérifiées par `test/pas.test.ts` sur toutes les combinaisons de plats, de familles et de cuisines :
+
+1. Ce qui cuit seul part d'abord. Le four s'allume juste à temps.
+2. Un aliment, une seule fois.
+3. On coupe là où ça cuira, sans bol intermédiaire.
+4. La viande crue en dernier, puis on lave.
+5. Jamais deux urgences à la fois : pas de mains dans la pâte quand une cuisson pressée va finir.
+6. Les temps morts sont pour la personne : on étiquette, puis on souffle.
+7. On remplit du plus grand au plus petit, le mixeur en dernier (ou au réveil).
+
+Côté site : `ecrans/PasAPas.tsx` (les écrans), `ecrans/Essai.tsx` (le menu d'essai), `pas/suivi.ts` (la session en cours, gardée sur l'appareil), `pas/veille.ts` (écran allumé, sonnerie), `pas/dessins.ts` (les gestes dessinés). Adresse directe de l'essai : `#e=cuisine/essai`.
+
+⚠️ Les durées des gestes sont des estimations. L'écran de fin permet de copier les temps réels pour les corriger dans les fiches (`min`).
+
 ## Le site, écran par écran
 
 Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton « sommaire » toujours en bas à gauche.
@@ -58,7 +82,8 @@ Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton �
 | `ecrans/Phrase.tsx`, `Reglages.tsx` | La phrase de départ et un écran par partie soulignée |
 | `ecrans/Plats.tsx` | Un plat par écran, la recette, le menu complet |
 | `ecrans/Courses.tsx` | Le magasin, un rayon par écran, le placard |
-| `ecrans/Cuisine.tsx`, `Semaine.tsx` | Le déroulé minuté, la semaine et les étiquettes |
+| `ecrans/Cuisine.tsx`, `PasAPas.tsx` | Le déroulé minuté, ou la cuisine pas à pas |
+| `ecrans/Semaine.tsx` | La semaine et les étiquettes |
 | `Impression.tsx` | La version papier, préparée seulement au moment d'imprimer |
 | `vue.ts` | La mise en mots : jours, énumérations, « jamais d'arachide ni de poivron » |
 

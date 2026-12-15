@@ -15,7 +15,8 @@
     "relire": "node scripts/relire.ts",
     "mutualisation": "node scripts/mutualisation.ts",
     "couverture": "node scripts/couverture.ts",
-    "demo": "node scripts/demo.ts"
+    "demo": "node scripts/demo.ts",
+    "pas": "node scripts/pas.ts"
   },
   "dependencies": {
     "yaml": "^2.6.0"

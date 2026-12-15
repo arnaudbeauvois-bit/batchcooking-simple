@@ -11,6 +11,7 @@
     "mutualisation": "npm run mutualisation -w @batchcooking/engine",
     "couverture": "npm run couverture -w @batchcooking/engine",
     "demo": "npm run demo -w @batchcooking/engine",
+    "pas": "npm run pas -w @batchcooking/engine --",
     "dev": "npm run dev -w @batchcooking/site",
     "build": "npm run build -w @batchcooking/site"
   }

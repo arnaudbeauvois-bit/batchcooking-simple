@@ -25,6 +25,7 @@ export function validerCatalogue(catalogue: Catalogue): string[] {
     if (ing.miseEnPlace && (!ing.miseEnPlace.consigne || !(ing.miseEnPlace.minParKg >= 0))) {
       erreurs.push(`${ou} : miseEnPlace incomplète (consigne, minParKg)`);
     }
+    if (ing.mesure && (!(ing.mesure.g > 0) || !ing.mesure.un || !ing.mesure.des)) erreurs.push(`${ou} : mesure incomplète (g, un, des)`);
     if (ing.unite === 'piece' && !ing.gParPiece) erreurs.push(`${ou} : unité « piece » sans gParPiece`);
     if (ing.rendement !== undefined && (ing.rendement <= 0 || ing.rendement > 1)) {
       erreurs.push(`${ou} : rendement hors de ]0, 1]`);

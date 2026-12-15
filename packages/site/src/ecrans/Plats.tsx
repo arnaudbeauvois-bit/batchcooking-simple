@@ -189,7 +189,7 @@ export function Menu({ session, config, modifier, grand, courses }: Props & { gr
     <Ecran ton="noir" classe="menu" pied={<Pied><Action vers={courses} icone="fleche">Faire les courses</Action></Pied>}>
       <header>
         <h1 tabIndex={-1} class="t2">{enLettres(plats.length)} {plats.length > 1 ? 'plats' : 'plat'}, {pluriel(nombreDeBoites(session), 'boîte')}</h1>
-        <p class={planning.tientDansLeTemps ? '' : 'trop-long'}>{duree(planning.dureeTotaleMin)}<br />{planning.cuisiniers > 1 ? 'à deux' : 'en cuisine'}</p>
+        <p class={session.tientDansLeTemps ? '' : 'trop-long'}>{duree(session.dureeMin)}<br />{planning.cuisiniers > 1 ? 'à deux' : 'en cuisine'}</p>
       </header>
       <Remarques liste={avertissements} />
       {!grand && <Bandes plats={plats} />}
