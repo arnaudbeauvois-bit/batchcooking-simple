@@ -39,8 +39,10 @@
 
       if (q.get('quoi') === 'icone') {
         const t = Number(q.get('taille') ?? 512);
-        // L'assiette remplit le carré : à 180 px, on reconnaît encore le plat.
-        rendu.innerHTML = `<div class="icone" style="width:${t}px;height:${t}px">${assiette('boulettes-lentilles-corail-tomate', '', `width:${t * 1.02}px;left:${-t * 0.02}px;top:${t * 0.01}px`)}</div>`;
+        // L'assiette remplit le carré : à 180 px, on reconnaît encore le plat. Variante « masque » (Android) :
+        // l'assiette tient dans le cercle central, que le téléphone peut découper en rond ou en goutte.
+        const k = q.get('masque') ? 0.7 : 1.02;
+        rendu.innerHTML = `<div class="icone" style="width:${t}px;height:${t}px">${assiette('boulettes-lentilles-corail-tomate', '', `width:${t * k}px;left:${t * (1 - k) / 2}px;top:${t * (q.get('masque') ? (1 - k) / 2 : 0.01)}px`)}</div>`;
       } else {
         rendu.innerHTML = `<div class="carte">
           ${assiette('boulettes-lentilles-corail-tomate', 'grande')}

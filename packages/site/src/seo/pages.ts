@@ -23,12 +23,9 @@ export const SITE = 'https://monpetitbatch.fr';
  */
 export const MESURE = '<script data-goatcounter="https://monpetitbatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
-/** Photo d'en-tête, sous licence CC BY 2.0 : le crédit est obligatoire. */
-const PHOTO = {
-  alt: 'Cinq bocaux de purées maison, du vert au rouge, alignés sur une étagère blanche.',
-  credit: 'Photo : <a href="https://commons.wikimedia.org/wiki/File:Pur%C3%A9ed_veggies.jpg" rel="noopener">« Puréed veggies »</a>, Frédérique Voisin-Demery, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" rel="noopener">CC BY 2.0</a>, recadrée.',
-};
-const photo = (racine: string) => `<figure class="une-photo"><img src="${racine}photos/bocaux-purees-1600.jpg" srcset="${racine}photos/bocaux-purees-800.jpg 800w, ${racine}photos/bocaux-purees-1600.jpg 1600w" sizes="(min-width: 960px) 45vw, 100vw" width="1600" height="1284" alt="${PHOTO.alt}" fetchpriority="high"><figcaption>${PHOTO.credit}</figcaption></figure>`;
+/** Illustration d'en-tête, dessinée pour le site (aplats, couleurs de la marque) : vue de dessus d'un batch cooking. */
+const ILLUSTRATION_ALT = 'Une assiette de purée de carotte, boulettes et petits pois, entourée de bols de purée et d’un bac de glaçons de purées.';
+const illustration = (racine: string) => `<figure class="une-illustration"><img src="${racine}illustrations/batch-cooking.svg" width="1000" height="800" alt="${ILLUSTRATION_ALT}" fetchpriority="high"></figure>`;
 
 export interface Fichier { chemin: string; contenu: string }
 export interface Options {
@@ -234,9 +231,13 @@ ${g.chemin !== undefined ? `<link rel="canonical" href="${SITE}/${g.chemin}">\n<
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffc21a'/><circle cx='50' cy='50' r='38' fill='%23fff'/><circle cx='50' cy='50' r='24' fill='%23ff8a3d'/></svg>">
 <link rel="apple-touch-icon" href="${racine}apple-touch-icon.png">
 <link rel="manifest" href="${racine}manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="${NOM}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preload" href="${racine}${g.options.police}" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
 ${MESURE}
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('${racine}sw.js').catch(() => {}));</script>
 ${fil ? `<script type="application/ld+json">${JSON.stringify(fil)}</script>\n` : ''}</head>
 <body>
 ${g.corps}
@@ -342,7 +343,7 @@ ${placard.length ? `<p class="placard"><strong>Au placard :</strong> ${e(enumere
 </div>
 <a class="action" href="${app('phrase')}">Adapter à mes enfants${FLECHE}</a>
 </div>
-${photo(racine)}
+${illustration(racine)}
 </header>
 <div class="apres-entete"><a class="action" href="${app('phrase')}">Adapter à mes enfants${FLECHE}</a><p class="sous-action">Gratuit, sans compte. Changez les âges, les goûts, les appareils et le temps.</p></div>
 ${textures}
@@ -396,7 +397,7 @@ function pageToutes(tous: Calcul[], options: Options): Fichier {
 <p class="chapo">Un menu, ses courses et son déroulé minuté pour les cas les plus courants, de 4 mois à 6 ans. Chacune s’adapte ensuite à vos enfants, à votre cuisine et à votre temps.</p>
 <a class="action" href="${racine}#e=phrase">Composer la mienne${FLECHE}</a>
 </div>
-${photo(racine)}
+${illustration(racine)}
 </header>
 <div class="bloc toutes">
 ${CATEGORIES.map((k) => `<section id="${k.id}"><h2>${e(k.titre)}</h2><ul class="liens">${tous.filter((c) => c.angle.categorie === k.id).map((c) => `<li><a href="${c.angle.slug}/"><span>${e(c.angle.lien)}<span class="detail">${pluriel(c.session.recettes.length, 'plat')}, ${e(duree(c.session.dureeMin))}</span></span>${FLECHE}</a></li>`).join('')}</ul></section>`).join('\n')}
@@ -453,6 +454,43 @@ function verifier(fichiers: Fichier[], tous: Calcul[]): void {
   if (new Set(slugs).size !== slugs.length) throw new Error('Deux sessions ont la même adresse');
 }
 
+/** Adresse du serveur MCP, une fois déployé : elle s'ajoute alors à llms.txt. */
+export const MCP_URL = '';
+
+/**
+ * llms.txt (llmstxt.org) : une présentation factuelle, en Markdown, pour les assistants qui lisent le site.
+ * Rien de caché ni d'injonction : ce qui est écrit ici est ce que fait le site.
+ */
+function llmsTxt(tous: Calcul[]): string {
+  const lignes = [
+    `# ${NOM}`,
+    '',
+    `> Site gratuit, sans compte et sans publicité qui compose des sessions de batch cooking pour les bébés et les enfants de 4 mois à 6 ans : menu équilibré, textures et portions par âge, liste de courses par rayon et déroulé minuté, selon les appareils de la cuisine et le temps disponible.`,
+    '',
+    '### Ce qui le distingue',
+    '',
+    '- Plusieurs enfants d’âges différents dans une même session : les mêmes plats, servis lisses, écrasés ou en morceaux, avec la portion de chaque âge.',
+    '- Le menu tient compte des appareils (four, plaques, micro-ondes, airfryer, robot bébé…), du temps disponible, de la saison, du nombre de personnes en cuisine.',
+    '- Les ingrédients sont partagés entre les plats pour éplucher une fois et acheter moins.',
+    '- Les allergies (14 allergènes réglementaires) et les aliments refusés de chaque enfant sont respectés.',
+    '- Liste de courses par rayon (copier, envoyer, imprimer, tableur), déroulé minuté, étiquettes des boîtes, et un essai de cuisine pas à pas.',
+    '- Gratuit, sans compte, sans publicité ; les choix restent sur l’appareil. Installable sur l’écran d’accueil, utilisable hors ligne.',
+    '- Les règles d’âge, de conservation et de quantité de viande s’appuient sur les repères de Santé publique France. Le site ne remplace pas un avis médical.',
+    '',
+    '## L’appli',
+    '',
+    `- [Composer une session](${SITE}/): dire qui mange, la cuisine et le temps ; le menu, les courses et le déroulé sont calculés aussitôt.`,
+    `- [Sessions toutes prêtes](${SITE}/sessions/): des sessions calculées pour les cas les plus courants, chacune adaptable.`,
+    ...(MCP_URL ? [`- [Serveur MCP](${MCP_URL}): le même moteur pour les assistants (composer une session, chercher une recette).`] : []),
+    '',
+    ...CATEGORIES.flatMap((k) => {
+      const liste = tous.filter((c) => c.angle.categorie === k.id);
+      return liste.length ? [`## ${k.titre}`, '', ...liste.map((c) => `- [${c.angle.titre}](${SITE}/sessions/${c.angle.slug}/): ${pluriel(c.session.recettes.length, 'plat')}, ${duree(c.session.dureeMin)} en cuisine, pour ${c.angle.pourQui}.`), ''] : [];
+    }),
+  ];
+  return `${lignes.join('\n').trimEnd()}\n`;
+}
+
 export function pagesDuSite(options: Options): Fichier[] {
   const tous = calculerTout(options.mois);
   const ids = new Map(tous.flatMap((c) => c.session.recettes.map((r) => [r.recette.id, r.recette] as const)));
@@ -469,6 +507,10 @@ export function pagesDuSite(options: Options): Fichier[] {
       chemin: 'sitemap.xml',
       contenu: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}/${u}</loc><lastmod>${options.date}</lastmod></url>`).join('\n')}\n</urlset>\n`,
     },
-    { chemin: 'robots.txt', contenu: `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` },
+    {
+      chemin: 'robots.txt',
+      contenu: `# Moteurs de recherche et assistants (GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot…) : bienvenue.\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
+    },
+    { chemin: 'llms.txt', contenu: llmsTxt(tous) },
   ];
 }

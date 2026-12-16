@@ -1,15 +1,20 @@
 {
+  "id": "./",
   "name": "Mon Petit Batch",
   "short_name": "Mon Petit Batch",
-  "description": "Le batch cooking des bébés et des enfants. Gratuit, sans compte.",
+  "description": "Le batch cooking des bébés et des enfants, de 4 mois à 6 ans : menu, liste de courses et déroulé minuté. Gratuit, sans compte.",
   "lang": "fr",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffc21a",
   "theme_color": "#ffc21a",
+  "categories": ["food", "lifestyle"],
   "icons": [
-    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

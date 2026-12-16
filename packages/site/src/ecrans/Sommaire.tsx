@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { useInstallation } from '../installer.ts';
 import type { Session } from '@batchcooking/engine';
 import { lienDePartage, type Config } from '../etat.ts';
 import { duree, pluriel } from '../format.ts';
@@ -9,6 +10,8 @@ import { NOM } from './Accueil.tsx';
 
 export function Sommaire({ session, config, reste, courses }: { session: Session; config: Config; reste: number; courses: NomEcran }) {
   const nav = useNav();
+  const installation = useInstallation();
+  const [consigne, setConsigne] = useState(false);
   const vide = session.recettes.length === 0;
   const famille = config.enfants.length > 2 ? pluriel(config.enfants.length, 'enfant') : config.enfants.map((_, i) => prenomDe(config, i)).join(', ');
   const lignes: [NomEcran, string, string, Ton][] = [
@@ -27,6 +30,15 @@ export function Sommaire({ session, config, reste, courses }: { session: Session
         {lignes.map(([vers, nom, detail, ton]) => (
           <Lien key={nom} vers={vers} class={`ton-${ton}`}><span class="grand">{nom}</span><span>{detail}</span></Lien>
         ))}
+        {installation.mode && (
+          <button
+            type="button" class="installer ton-ciel" aria-expanded={installation.mode === 'apple' ? consigne : undefined}
+            onClick={() => (installation.mode === 'invite' ? installation.installer() : setConsigne(!consigne))}
+          >
+            <span class="grand">Installer</span>
+            <span>{installation.mode === 'apple' && consigne ? 'Touchez Partager, puis « Sur l’écran d’accueil »' : 'l’appli, sur l’écran d’accueil'}</span>
+          </button>
+        )}
       </nav>
       <button type="button" class="fermer" onClick={() => (peutReculer() ? history.back() : nav.aller('phrase'))}><span>Fermer</span><Croix /></button>
     </section>

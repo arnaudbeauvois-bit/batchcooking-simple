@@ -20,16 +20,54 @@
     <meta property="og:image:alt" content="Mon Petit Batch, le batch cooking des bébés et des enfants : une assiette de boulettes et une de carottes, poulet et riz." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="apple-mobile-web-app-title" content="Mon Petit Batch" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <!-- Mesure d'audience sans cookie : n'envoie que l'adresse canonique, jamais le fragment #… (prénoms, allergies). Même balise : MESURE dans src/seo/pages.ts. -->
     <script data-goatcounter="https://monpetitbatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ffc21a'/><circle cx='50' cy='50' r='38' fill='%23fff'/><circle cx='50' cy='50' r='24' fill='%23ff8a3d'/></svg>" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Mon Petit Batch",
+        "url": "https://monpetitbatch.fr/",
+        "description": "Le batch cooking des bébés et des enfants, de 4 mois à 6 ans : menu équilibré, textures et portions par âge, liste de courses et déroulé minuté, pour plusieurs enfants dans une même session.",
+        "inLanguage": "fr",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Tous, dans un navigateur",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EUR" },
+        "featureList": [
+          "Plusieurs enfants d'âges différents dans une même session",
+          "Textures et portions selon l'âge, de 4 mois à 6 ans",
+          "Menu selon les appareils, le temps disponible et la saison",
+          "Liste de courses par rayon, à copier, imprimer ou exporter",
+          "Déroulé minuté, seul ou à deux",
+          "Allergies et aliments refusés respectés",
+          "Sans compte, sans publicité, utilisable hors ligne"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <!-- Texte lu par les moteurs et les assistants qui n'exécutent pas JavaScript ; l'appli le remplace à l'affichage. -->
     <div id="app">
       <h1>Mon Petit Batch, le batch cooking des bébés et des enfants</h1>
       <p>De 4 mois à 6 ans : le menu, les courses et le déroulé minuté de votre session. Gratuit, sans compte.</p>
+      <h2>Ce que fait Mon Petit Batch</h2>
+      <ul>
+        <li>Une seule session pour plusieurs enfants d'âges différents : les mêmes plats, avec la texture et la portion de chaque âge (lisse, écrasé, morceaux).</li>
+        <li>Un menu équilibré de déjeuners, desserts et goûters, composé selon vos appareils (four, plaques, micro-ondes, airfryer, robot bébé…), le temps dont vous disposez et la saison.</li>
+        <li>Des ingrédients partagés entre les plats : on épluche une fois pour plusieurs recettes.</li>
+        <li>La liste de courses par rayon, à copier, envoyer, imprimer ou ouvrir dans un tableur.</li>
+        <li>Le déroulé minuté de la session, seul ou à deux, et les étiquettes des boîtes pour le frigo et le congélateur.</li>
+        <li>Les allergies et les aliments refusés de chaque enfant sont respectés.</li>
+        <li>Gratuit, sans compte, sans publicité. Vos choix restent sur votre appareil. L'appli s'installe sur l'écran d'accueil et fonctionne hors ligne.</li>
+      </ul>
+      <p>Les règles d'âge, de conservation et de quantité de viande s'appuient sur les repères de Santé publique France. Ce site ne remplace pas un avis médical.</p>
+      <p><a href="sessions/">Voir des sessions toutes prêtes</a> : par âge, par fratrie, selon la cuisine ou la saison.</p>
     </div>
     <div id="papier"></div>
     <script type="module" src="/src/main.tsx"></script>
