@@ -1,8 +1,7 @@
 import { catalogue } from '../donnees.ts';
-import { Action, Assiette, Ecran } from '../ui.tsx';
+import { Action, Ecran } from '../ui.tsx';
 
 export const NOM = 'Mon Petit Batch';
-const recette = (id: string) => catalogue.recettes.find((r) => r.id === id) ?? catalogue.recettes[0]!;
 
 export function Accueil({ connu }: { connu: boolean }) {
   return (
@@ -24,10 +23,8 @@ export function Accueil({ connu }: { connu: boolean }) {
           <h1>Le batch cooking des bébés et des enfants</h1>
           <p>De 4 mois à 6 ans. Gratuit, sans compte.</p>
         </div>
-        <div class="une-assiettes">
-          <Assiette recette={recette('boulettes-lentilles-corail-tomate')} decor />
-          <Assiette recette={recette('carotte-poulet-riz')} decor />
-        </div>
+        {/* Illustration en aplats, la même que les sessions toutes prêtes. Décorative : le texte dit tout. */}
+        <img class="une-illustration" src="illustrations/batch-cooking.svg" alt="" width={1000} height={800} />
       </div>
       <APropos />
     </Ecran>

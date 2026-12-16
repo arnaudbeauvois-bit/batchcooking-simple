@@ -103,9 +103,7 @@ h1, .t1 { font-size: clamp(2.6rem, 13.2vw, 3.3rem); }
 .marque { font-stretch: 66%; font-weight: 900; font-size: clamp(3.6rem, 21vw, 5.2rem); line-height: 0.88; letter-spacing: -0.02em; }
 .une h1 { font-stretch: 75%; font-weight: 800; font-size: 1.75rem; line-height: 1.08; }
 .une p:not(.marque) { font-weight: 600; }
-.une-assiettes .assiette { position: absolute; overflow: visible; }
-.une-assiettes .assiette:first-child { width: 92vw; max-width: 400px; right: -13%; bottom: 12%; }
-.une-assiettes .assiette:last-child { width: 68vw; max-width: 290px; left: -27%; bottom: -5%; }
+.une-illustration { position: absolute; left: 50%; bottom: -3%; width: min(120vw, 600px); height: auto; transform: translateX(-50%); }
 .a-propos { background: var(--blanc); color: var(--noir); padding: 44px 24px 40px; display: grid; gap: 10px; }
 .a-propos h2:not(:first-child) { margin-top: 22px; }
 .a-propos > * { max-width: 660px; }
@@ -116,8 +114,7 @@ h1, .t1 { font-size: clamp(2.6rem, 13.2vw, 3.3rem); }
   .marque { font-size: clamp(6rem, 13.4vw, 12rem); }
   .une h1 { font-size: 2.7rem; }
   .une p:not(.marque) { font-size: 1.3rem; }
-  .une-assiettes .assiette:first-child { width: 46vw; max-width: 680px; right: -4%; top: 6%; bottom: auto; }
-  .une-assiettes .assiette:last-child { width: 27vw; max-width: 400px; left: auto; right: 35%; bottom: -14%; }
+  .une-illustration { left: auto; right: 2%; top: 50%; bottom: auto; width: 44vw; max-width: 780px; transform: translateY(-50%); }
   .a-propos { padding: 72px 64px; }
 }
 .pied.sans-sommaire .action + .action { flex-grow: 1.9; }

@@ -455,7 +455,7 @@ function verifier(fichiers: Fichier[], tous: Calcul[]): void {
 }
 
 /** Adresse du serveur MCP, une fois déployé : elle s'ajoute alors à llms.txt. */
-export const MCP_URL = '';
+export const MCP_URL = 'https://mon-petit-batch-mcp.programmetvsimple.workers.dev/mcp';
 
 /**
  * llms.txt (llmstxt.org) : une présentation factuelle, en Markdown, pour les assistants qui lisent le site.
