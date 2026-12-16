@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# Généré à partir du catalogue YAML (npm run catalogue -w @batchcooking/mcp)
+packages/mcp/src/donnees.json
+.wrangler/

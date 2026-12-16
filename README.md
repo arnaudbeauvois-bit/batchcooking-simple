@@ -16,7 +16,8 @@ Chaque envoi sur la branche `main` relance les tests et la validation du catalog
 | `catalogue/recettes/*.yaml` | Les 419 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
 | `catalogue/gestes/*.yaml` | Les recettes décrites geste par geste, pour la cuisine pas à pas. Quatre pour l'instant (pilote) |
 | `packages/site` | Le site (Vite + Preact), sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
-| `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le futur site et le futur serveur MCP |
+| `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le site et le serveur MCP |
+| `packages/mcp` | Le serveur MCP (Cloudflare Workers) : les assistants (Claude, ChatGPT…) y composent une session avec le même moteur et le même catalogue |
 
 ## Commandes
 
@@ -109,7 +110,31 @@ L'appli tient dans une seule page dont l'adresse change après le `#` : Google n
 - **« Adapter à mes enfants »** ouvre l'appli avec la même famille et le même menu, dans le fragment de l'adresse.
 - **Fraîcheur** : les sessions sans saison imposée suivent le mois de construction. Le site est reconstruit le 1er de chaque mois (`.github/workflows/publier.yml`).
 - **Adresse du site** : `SITE` dans `src/seo/pages.ts`, et les balises `canonical` et `og:` de `index.html`.
-- **Photo d'en-tête** : `public/photos/bocaux-purees-*.jpg`, « Puréed veggies » de Frédérique Voisin-Demery (Wikimedia Commons), sous licence CC BY 2.0 : le crédit affiché sous la photo est obligatoire.
+- **Illustration d'en-tête** : `public/illustrations/batch-cooking.svg`, dessinée pour le site en aplats, dans les couleurs de la marque (vue de dessus : assiette, bols de purée, bac de glaçons de purées).
+
+## Appli installable, hors ligne
+
+- `public/manifest.webmanifest` : mode « appli » (sans barre du navigateur), icônes, dont une version « masque » pour les formes rondes d'Android (`apercu.html?quoi=icone&taille=512&masque=1`).
+- `dist/sw.js` est écrit à la construction par `scripts/hors-ligne.ts`. L'appli (page, scripts, styles, police, icônes) est gardée dès la première visite ; les pages passent par le réseau, puis par la mémoire si la connexion manque. Rien d'un autre site n'est gardé (mesure d'audience comprise). La version suit le contenu : chaque mise en ligne remplace l'ancienne mémoire.
+- « Installer » dans le sommaire : l'invite du navigateur (Android, Chrome et Edge sur ordinateur), ou la consigne pour iPhone et iPad (Partager, puis « Sur l'écran d'accueil »). La ligne disparaît une fois l'appli installée.
+
+## Pour les moteurs et les assistants
+
+- La page d'accueil contient, avant que l'appli ne s'affiche, un texte qui décrit le site : la plupart des robots n'exécutent pas JavaScript. Elle déclare aussi une `WebApplication` gratuite (schema.org), sans note : on n'en invente pas.
+- `/llms.txt` (format llmstxt.org) est généré avec les sessions toutes prêtes : une présentation factuelle, sans instruction cachée. Il ajoute le serveur MCP dès que `MCP_URL` (dans `src/seo/pages.ts`) est renseignée.
+- `robots.txt` laisse passer tous les robots, assistants compris.
+
+## Le serveur MCP
+
+Quatre outils, en lecture seule, sans compte : `composer_session` (menu, portions par âge, courses, temps forts, lien pour ouvrir la session sur le site), `chercher_recettes`, `recette` et `sessions_toutes_pretes`. La logique est dans `packages/mcp/src/outils.ts`, testée par `npm test` ; `src/index.ts` l'expose en MCP (Streamable HTTP, `createMcpHandler` de Cloudflare, sans état).
+
+```sh
+npm run dev -w @batchcooking/mcp          # http://127.0.0.1:8787/mcp
+npx wrangler login                        # une fois, avec le compte Cloudflare
+npm run deploy -w @batchcooking/mcp       # https://mon-petit-batch-mcp.<compte>.workers.dev/mcp
+```
+
+Le catalogue est compilé dans `src/donnees.json` (non versionné) à chaque lancement. Le lien vers le site reprend le format des liens partagés de `src/etat.ts` ; il ne contient aucun prénom.
 
 ## Illustrations
 

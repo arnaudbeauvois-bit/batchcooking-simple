@@ -4,8 +4,8 @@
   "type": "module",
   "workspaces": ["packages/*"],
   "scripts": {
-    "test": "npm test -w @batchcooking/engine",
-    "typecheck": "npm run typecheck -w @batchcooking/engine",
+    "test": "npm test -w @batchcooking/engine && npm test -w @batchcooking/mcp",
+    "typecheck": "npm run typecheck -w @batchcooking/engine && npm run typecheck -w @batchcooking/mcp",
     "valider": "npm run valider -w @batchcooking/engine",
     "relire": "npm run relire -w @batchcooking/engine",
     "mutualisation": "npm run mutualisation -w @batchcooking/engine",

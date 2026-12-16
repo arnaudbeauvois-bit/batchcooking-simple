@@ -1,0 +1,10 @@
+// Serveur MCP de Mon Petit Batch sur Cloudflare Workers (offre gratuite).
+// Déploiement : npm run deploy -w @batchcooking/mcp, après « npx wrangler login ».
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mon-petit-batch-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}

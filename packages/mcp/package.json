@@ -1,0 +1,24 @@
+{
+  "name": "@batchcooking/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "catalogue": "node scripts/catalogue.ts",
+    "dev": "node scripts/catalogue.ts && wrangler dev",
+    "deploy": "node scripts/catalogue.ts && wrangler deploy",
+    "typecheck": "node scripts/catalogue.ts && tsc --noEmit",
+    "test": "node scripts/catalogue.ts && node --test \"test/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@batchcooking/engine": "0.1.0",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "^0.37.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.174.0"
+  }
+}
