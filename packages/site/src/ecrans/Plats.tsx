@@ -1,9 +1,9 @@
 // Choisir les plats : un par écran, la recette complète, et le menu d'un seul coup d'œil.
 
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { conservationPour, genreDe, menuDeLaSession, type Genre, type Methode, type RecetteRetenue, type Session } from '@batchcooking/engine';
+import { conservationPour, genreDe, menuDeLaSession, platsAEcarter, type Genre, type Methode, type RecetteRetenue, type Session } from '@batchcooking/engine';
 import { catalogue, LIBELLE_RESSOURCE, LIBELLE_TEXTURE, nomCourt } from '../donnees.ts';
-import type { Config } from '../etat.ts';
+import { versDemande, type Config } from '../etat.ts';
 import { duree, grammes, pluriel } from '../format.ts';
 import { Lien, useNav, type Ecran as NomEcran } from '../navigation.tsx';
 import { useReperes } from '../Plat.tsx';
@@ -201,7 +201,11 @@ export function Menu({ session, config, modifier, grand, courses }: Props & { gr
             {gain >= 2 ? ` Environ ${duree(gain)} de gagnées.` : ''}
           </p>
         )}
-        <button type="button" class="rang-lien" onClick={() => modifier((c) => ({ ...c, graine: c.graine + 1, menu: null }))}>
+        <button type="button" class="rang-lien" onClick={() => modifier((c) => ({
+            ...c, graine: c.graine + 1, menu: null,
+            // Les plats affichés sont mis de côté : « Reproposer les plats écartés » les fait revenir.
+            exclues: [...c.exclues, ...platsAEcarter(versDemande(c), session, catalogue)],
+          }))}>
           <span><span class="moyen">Tout changer</span><span class="detail">un autre menu, avec les mêmes envies</span></span><Fleche />
         </button>
         {config.exclues.length > 0 && (

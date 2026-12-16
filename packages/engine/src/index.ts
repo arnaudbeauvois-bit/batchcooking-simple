@@ -8,6 +8,7 @@ export {
 } from './eligibilite.ts';
 export { candidats } from './selection.ts';
 export { genererSession, menuDeLaSession } from './session.ts';
+export { platsAEcarter } from './changer.ts';
 export { etapesParPhase, phrases, type EtapesParPhase } from './etapes.ts';
 export { quantiteIngredient } from './deroule.ts';
 export {

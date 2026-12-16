@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import { chargerCatalogue } from '../src/charger.ts';
 import { type Contexte, resoudreIngredients } from '../src/eligibilite.ts';
 import { empreinte, formeDe } from '../src/selection.ts';
+import { platsAEcarter } from '../src/changer.ts';
 import {
   CAPACITE_APPAREIL, genererSession, genreDe, menuDeLaSession, profilsDesEnfants, raisonInadaptee, trancheDeLAge, type Appareil, type DemandeSession, type Recette, type Session,
 } from '../src/index.ts';
@@ -258,6 +259,29 @@ describe('genererSession', () => {
         }
       }
     }
+  });
+
+  it('« Tout changer » compose un autre menu, aussi complet', () => {
+    let identiques = 0;
+    let change = 0;
+    let total = 0;
+    for (const ageMois of [8, 18, 30]) {
+      for (const mois of [1, 4, 7, 10, 12]) {
+        for (const graine of [1, 2, 3]) {
+          const d = demande({ enfants: [{ ageMois }], repas: { dejeuner: 4, dessert: 4, gouter: 0 }, mois, graine, dureeMaxMin: 150 });
+          const avant = genererSession(d, catalogue);
+          const apres = genererSession({ ...d, graine: graine + 1, recettesExclues: platsAEcarter(d, avant, catalogue) }, catalogue);
+          const vus = new Set(avant.recettes.map((r) => r.recette.id));
+          const communs = apres.recettes.filter((r) => vus.has(r.recette.id)).length;
+          assert.ok(apres.recettes.length >= avant.recettes.length, `${ageMois} mois, mois ${mois}, graine ${graine}`);
+          total++;
+          if (communs === vus.size) identiques++;
+          change += 1 - communs / vus.size;
+        }
+      }
+    }
+    assert.equal(identiques, 0);
+    assert.ok(change / total >= 0.5, `seulement ${Math.round((100 * change) / total)} % des plats changent`);
   });
 
   it('ne retient pas de recette non congelable qui serait périmée', () => {
