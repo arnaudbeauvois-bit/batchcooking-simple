@@ -41,7 +41,8 @@ function APropos() {
       <p>
         Dites qui mange, ce qu'il y a dans votre cuisine et le temps que vous avez. {NOM} compose un menu équilibré
         parmi {catalogue.recettes.length} recettes, choisies pour partager les mêmes légumes : on épluche une fois, on
-        cuisine plusieurs plats. Vous obtenez la liste de courses et le déroulé minuté, seul ou à deux.
+        cuisine plusieurs plats. Vous obtenez la liste de courses et le déroulé minuté, seul ou à deux.{' '}
+        <a href="sessions/">Voir des sessions toutes prêtes</a>, par âge, par fratrie ou selon votre cuisine.
       </p>
       <h2>Une recette, plusieurs âges</h2>
       <p>

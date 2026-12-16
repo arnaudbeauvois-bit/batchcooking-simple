@@ -87,10 +87,28 @@ Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton �
 | `ecrans/Semaine.tsx` | La semaine et les étiquettes |
 | `Impression.tsx` | La version papier, préparée seulement au moment d'imprimer |
 | `vue.ts` | La mise en mots : jours, énumérations, « jamais d'arachide ni de poivron » |
+| `seo/angles.ts`, `seo/pages.ts` | Les sessions toutes prêtes : la liste des angles et leurs pages statiques |
 
 Chaque plat a sa couleur (`.teinte-1` à `.teinte-8` dans `styles.css`), toujours accompagnée de son nom ou de son numéro. La police Archivo est servie par le site lui-même : aucune requête vers Google.
 
 Les réglages vivent dans le fragment de l'adresse (`#c=…`) et sur l'appareil. Ils ne sont jamais envoyés à l'hébergeur.
+
+## Sessions toutes prêtes (pages publiques)
+
+L'appli tient dans une seule page dont l'adresse change après le `#` : Google n'en voit que l'accueil. Les sessions toutes prêtes sont donc de vraies pages HTML, une par recherche courante des parents (« batch cooking bébé 8 mois », « jumeaux », « sans four »…), lisibles sans JavaScript.
+
+| Adresse | Contenu |
+|---|---|
+| `/sessions/` | Toutes les sessions, par catégorie : fratries, âges, cuisine, organisation, régime, saison |
+| `/sessions/<angle>/` | Une session calculée par le moteur : menu, portions par âge, courses, temps forts du déroulé, questions |
+| `/sitemap.xml`, `/robots.txt`, `/404.html` | Le plan du site pour les moteurs, et la page d'erreur |
+
+- **Ajouter un angle** : une entrée dans `packages/site/src/seo/angles.ts` (âges, cuisine, temps, régime ou mois). Le texte d'accroche ne doit promettre que ce que le moteur garantit.
+- **Construction** : `npm run build` lance `vite build`, puis `packages/site/scripts/seo.ts`, qui charge le code du site par Vite et écrit les pages dans `dist`. Il s'arrête si une page contient un trou (`undefined`), si deux sessions ont le même menu, ou si une session n'utilise pas l'appareil qu'elle annonce.
+- **Des menus différents** : quand une session ressemble trop à une page déjà faite (plus de la moitié des plats en commun), le générateur écarte une partie des plats communs et recompose.
+- **« Adapter à mes enfants »** ouvre l'appli avec la même famille et le même menu, dans le fragment de l'adresse.
+- **Fraîcheur** : les sessions sans saison imposée suivent le mois de construction. Le site est reconstruit le 1er de chaque mois (`.github/workflows/publier.yml`).
+- **Adresse du site** : `SITE` dans `src/seo/pages.ts`, et les balises `canonical` et `og:` de `index.html`.
 
 ## Illustrations
 

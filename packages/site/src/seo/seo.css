@@ -1,0 +1,138 @@
+/* Pages publiques « sessions toutes prêtes » : HTML statique, sans JavaScript, lisible par les moteurs. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('__POLICE__') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 17px; line-height: 1.35; color: #141414; background: #fff; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.fleche { flex: none; width: 1.1em; height: 1.1em; }
+.large { font-stretch: 75%; font-weight: 800; }
+.chiffre { display: block; font-stretch: 70%; font-weight: 900; line-height: 1; white-space: nowrap; }
+
+/* En-tête */
+.entete { position: relative; overflow: hidden; background: #ffc21a; padding: 36px 24px 0; }
+.marque { display: inline-block; text-decoration: none; font-stretch: 66%; font-weight: 900; font-size: 30px; line-height: 1; }
+.ariane { margin-top: 14px; font-size: 15px; font-weight: 600; }
+.ariane ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.ariane li + li::before { content: '›'; margin-right: 4px; }
+h1 { margin-top: 18px; font-stretch: 70%; font-weight: 900; font-size: 44px; line-height: 0.95; letter-spacing: -0.01em; }
+.chapo { margin-top: 14px; font-weight: 600; max-width: 640px; }
+.chiffres { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.chiffres .chiffre { font-size: 34px; }
+.chiffres span:last-child { font-size: 15px; font-weight: 600; }
+.une-assiettes { position: relative; height: 170px; margin: 8px -24px 0; }
+.une-assiettes img { position: absolute; }
+.une-assiettes img:first-child { width: 240px; height: 228px; right: -36px; top: 0; }
+.une-assiettes img:last-child { width: 150px; height: 143px; left: 30px; top: 40px; }
+
+/* Grandes actions */
+.action { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 100px; padding: 0 24px; background: #141414; color: #fff; text-decoration: none; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1.1; }
+.sous-action { padding: 0 24px 22px; background: #141414; color: #d6d6d6; font-size: 15px; font-weight: 600; }
+.entete .action { display: none; }
+.bouton { margin-top: 22px; min-height: 60px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; font-stretch: 75%; font-weight: 800; font-size: 23px; line-height: 1.1; }
+.bouton.cadre { border: 2px solid currentColor; }
+.bouton.plein { background: #fff; color: #141414; }
+
+/* Blocs */
+.bloc { padding: 34px 24px 36px; }
+.noir { background: #141414; color: #fff; }
+.noir .discret { color: #d6d6d6; }
+h2 { font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1.1; }
+h2 + p { margin-top: 8px; }
+h3 { margin: 18px 0 4px; font-stretch: 75%; font-weight: 800; font-size: 22px; line-height: 1.1; }
+
+/* Une base, plusieurs textures */
+.recette-exemple { margin-top: 22px; font-size: 15px; font-weight: 700; }
+.parts { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+.parts > div { border-top: 2px solid #141414; padding-top: 10px; }
+.parts .chiffre { margin-top: 4px; font-size: 30px; }
+.parts span { font-weight: 600; }
+.parts .qui { font-size: 15px; }
+.parts .comment { display: block; margin-top: 6px; }
+
+/* Menu */
+.menu-titre { padding: 34px 24px 20px; }
+.bande { position: relative; overflow: hidden; min-height: 116px; display: flex; flex-direction: column; justify-content: center; padding: 12px 118px 12px 24px; background: var(--teinte); color: var(--sur-teinte); }
+.bande .repas { font-size: 15px; font-weight: 600; line-height: 1.2; }
+.bande .nom { font-stretch: 75%; font-weight: 800; font-size: 24px; line-height: 1.02; }
+.bande img { position: absolute; right: -26px; top: 50%; margin-top: -62px; width: 130px; height: 124px; }
+.teinte-1 { --teinte: #1d4fd8; --sur-teinte: #fff; }
+.teinte-2 { --teinte: #ffc21a; --sur-teinte: #141414; }
+.teinte-3 { --teinte: #c22f1c; --sur-teinte: #fff; }
+.teinte-4 { --teinte: #8fb4ff; --sur-teinte: #141414; }
+.teinte-5 { --teinte: #0d6e5a; --sur-teinte: #fff; }
+.teinte-6 { --teinte: #f4b6c8; --sur-teinte: #141414; }
+.teinte-7 { --teinte: #5a2ca0; --sur-teinte: #fff; }
+.teinte-8 { --teinte: #ff8a3d; --sur-teinte: #141414; }
+
+/* Courses */
+.courses { list-style: none; padding: 0; margin-top: 16px; border-bottom: 2px solid #141414; }
+.courses li { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; gap: 10px; border-top: 2px solid #141414; padding: 7px 0; }
+.courses .chiffre { font-size: 30px; }
+.courses span { font-weight: 600; }
+.placard { margin-top: 16px; }
+
+/* Déroulé */
+.deroule { list-style: none; padding: 0; margin-top: 18px; border-bottom: 2px solid #4a4a4a; }
+.deroule li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; align-items: baseline; border-top: 2px solid #4a4a4a; padding: 12px 0; }
+.deroule .chiffre { font-size: 30px; color: #ffc21a; }
+
+/* Questions, prudence */
+.alerte { margin-top: 18px; padding: 14px 16px; background: #ffe7ad; font-weight: 600; }
+.prudence { margin-top: 26px; padding-top: 14px; border-top: 2px solid #141414; font-size: 15px; }
+
+/* Autres sessions */
+.autres { background: #ffc21a; }
+.autres h2 { margin-bottom: 14px; }
+.liens { list-style: none; padding: 0; border-bottom: 2px solid #141414; }
+.liens a { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 2px solid #141414; padding: 8px 0; text-decoration: none; font-stretch: 75%; font-weight: 800; font-size: 22px; line-height: 1.1; }
+.liens .detail { display: block; font-stretch: 100%; font-weight: 600; font-size: 15px; }
+
+/* Page qui rassemble les sessions */
+.toutes h2 { margin: 28px 0 8px; font-size: 26px; }
+.toutes h2:first-child { margin-top: 0; }
+
+/* Pied */
+.pied { padding: 28px 24px 40px; background: #141414; color: #d6d6d6; font-size: 15px; }
+.pied a { color: #fff; }
+.pied p + p { margin-top: 8px; }
+
+@media (min-width: 960px) {
+  .entete { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); padding: 52px 48px 0; }
+  .entete > div:first-child { padding-bottom: 56px; }
+  .marque { font-size: 34px; }
+  h1 { font-size: 72px; line-height: 0.93; }
+  .chapo { font-size: 21px; }
+  .chiffres { gap: 14px 40px; }
+  .chiffres .chiffre { font-size: 44px; }
+  .une-assiettes { height: auto; min-height: 480px; margin: 0 -48px 0 0; }
+  .une-assiettes img:first-child { width: 500px; height: 475px; right: -60px; top: 20px; }
+  .une-assiettes img:last-child { width: 250px; height: 238px; left: 0; top: auto; bottom: -30px; }
+  .entete .action { display: inline-flex; gap: 28px; min-height: 84px; margin-top: 32px; padding: 0 32px; font-size: 32px; }
+  .apres-entete { display: none; }
+  .bloc, .menu-titre { padding-left: 48px; padding-right: 48px; }
+  h2 { font-size: 40px; }
+  .textures { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px 64px; }
+  .textures .recette-exemple { margin-top: 0; }
+  .parts .chiffre { font-size: 44px; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trio > * { min-width: 0; }
+  .trio .bloc { padding-left: 36px; padding-right: 36px; }
+  .trio .menu-titre { padding-left: 36px; }
+  .bande { min-height: 112px; padding-left: 36px; padding-right: 150px; }
+  .bande .nom { font-size: 26px; }
+  .bande img { width: 152px; height: 144px; right: -20px; margin-top: -72px; }
+  .fin { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .questions-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 36px; }
+  .toutes { columns: 2; column-gap: 64px; }
+  .toutes section { break-inside: avoid; }
+  .pied { padding-left: 48px; padding-right: 48px; }
+}

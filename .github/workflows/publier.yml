@@ -3,6 +3,9 @@ name: Publier le site
 on:
   push:
     branches: [main]
+  # Le 1er de chaque mois : les sessions toutes prêtes suivent la saison (menus, plan du site).
+  schedule:
+    - cron: '0 5 1 * *'
   workflow_dispatch:
 
 permissions:
