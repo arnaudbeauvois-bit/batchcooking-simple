@@ -2,7 +2,9 @@
   "name": "batchcooking-simple",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "test": "npm test -w @batchcooking/engine && npm test -w @batchcooking/mcp",
     "typecheck": "npm run typecheck -w @batchcooking/engine && npm run typecheck -w @batchcooking/mcp",
@@ -14,5 +16,8 @@
     "pas": "npm run pas -w @batchcooking/engine --",
     "dev": "npm run dev -w @batchcooking/site",
     "build": "npm run build -w @batchcooking/site"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
   }
 }
