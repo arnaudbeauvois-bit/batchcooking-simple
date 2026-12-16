@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.arnaudbeauvois-bit/mon-petit-batch",
+  "title": "Mon Petit Batch",
+  "description": "Batch cooking bébés et enfants : menu par âge, courses, déroulé minuté. Gratuit, sans compte.",
+  "websiteUrl": "https://monpetitbatch.fr",
+  "repository": {
+    "url": "https://github.com/arnaudbeauvois-bit/batchcooking-simple",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mon-petit-batch-mcp.programmetvsimple.workers.dev/mcp"
+    }
+  ]
+}

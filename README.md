@@ -134,7 +134,9 @@ npx wrangler login                        # une fois, avec le compte Cloudflare
 npm run deploy -w @batchcooking/mcp       # https://mon-petit-batch-mcp.<compte>.workers.dev/mcp
 ```
 
-En ligne : `https://mon-petit-batch-mcp.programmetvsimple.workers.dev/mcp` (à ajouter comme connecteur dans Claude). Le catalogue est compilé dans `src/donnees.json` (non versionné) à chaque lancement : redéployer après un changement de recettes. Le lien vers le site reprend le format des liens partagés de `src/etat.ts` ; il ne contient aucun prénom.
+En ligne : `https://mon-petit-batch-mcp.programmetvsimple.workers.dev/mcp` (à ajouter comme connecteur dans Claude). Le catalogue est compilé dans `src/donnees.json` (non versionné) à chaque lancement : redéployer après un changement de recettes.
+
+Inscrit au registre officiel des serveurs MCP sous `io.github.arnaudbeauvois-bit/mon-petit-batch` (description : `packages/mcp/server.json`). Pour une nouvelle version : augmenter `version` dans `server.json`, puis, avec l'outil officiel `mcp-publisher` (version Windows sur la page des versions de github.com/modelcontextprotocol/registry, pas le paquet npm du même nom) : `mcp-publisher validate`, `mcp-publisher login github`, `mcp-publisher publish`. Le lien vers le site reprend le format des liens partagés de `src/etat.ts` ; il ne contient aucun prénom.
 
 ## Illustrations
 
