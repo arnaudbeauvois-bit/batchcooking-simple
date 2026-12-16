@@ -42,9 +42,10 @@ npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'un
 2. **La sélection** (`selection.ts`). C'est un algorithme glouton qui favorise :
    - les recettes partagées entre enfants ;
    - les ingrédients déjà achetés pour d'autres recettes ;
-   - la variété des protéines et des légumes.
+   - la variété des protéines et des légumes ;
+   - pour les desserts et les goûters, la variété des formes (fruits seuls, avec un laitage, avec une céréale) et des fruits, de saison de préférence.
 
-   Il pénalise les aliments « à réessayer ». Le résultat est reproductible grâce à une `graine`.
+   Il écarte deux desserts presque identiques (même forme, mêmes fruits et légumes) et pénalise les aliments « à réessayer ». Le résultat est reproductible grâce à une `graine`.
 3. **Le planning** (`planning.ts`). Une seule personne cuisine, et chaque appareil a une capacité (le four a 2 niveaux, les plaques 4 feux, etc.). Les cuissons longues sont lancées en premier, et la poêle mobilise la personne pendant toute la cuisson. Si la session dépasse la durée demandée, le moteur réduit le nombre de recettes différentes.
 4. **La mise en place groupée** (`session.ts`). Un ingrédient frais utilisé dans plusieurs recettes est épluché et coupé une seule fois, juste avant la première recette qui en a besoin. Le temps gagné est déduit du planning.
 5. **Les quantités** (`session.ts`). Les portions sont calculées selon l'âge. La viande, le poisson et l'œuf suivent un barème à part. Pour les moins de 2 ans, de la matière grasse est ajoutée au service. La liste de courses est calculée en poids brut, et le rangement est réparti entre le frigo et le congélateur selon le jour où chaque repas sera mangé.
@@ -94,6 +95,8 @@ Les réglages vivent dans le fragment de l'adresse (`#c=…`) et sur l'appareil.
 ## Illustrations
 
 Chaque plat est dessiné en SVG dans le navigateur par `packages/site/src/illustration.ts`, à partir de son nom (forme du plat) et de ses ingrédients (couleurs et morceaux). Un nouvel ingrédient visible dans l'assiette s'ajoute à `ASPECTS`. Pour tout voir d'un coup : `npm run dev`, puis http://localhost:5173/galerie.html (page non publiée).
+
+L'image d'aperçu des liens partagés (`public/apercu.png`) et les icônes d'écran d'accueil sont dessinées par http://localhost:5173/apercu.html (page non publiée, mode d'emploi en tête du fichier). Elles sont à refaire si le nom, le slogan ou l'adresse du site change : l'adresse complète de l'image figure dans `index.html`.
 
 ## Bouton « Ajouter à mon Drive »
 

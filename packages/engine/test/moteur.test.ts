@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { chargerCatalogue } from '../src/charger.ts';
-import { resoudreIngredients } from '../src/eligibilite.ts';
+import { type Contexte, resoudreIngredients } from '../src/eligibilite.ts';
+import { empreinte, formeDe } from '../src/selection.ts';
 import {
-  CAPACITE_APPAREIL, genererSession, genreDe, menuDeLaSession, profilsDesEnfants, raisonInadaptee, trancheDeLAge, type Appareil, type DemandeSession, type Session,
+  CAPACITE_APPAREIL, genererSession, genreDe, menuDeLaSession, profilsDesEnfants, raisonInadaptee, trancheDeLAge, type Appareil, type DemandeSession, type Recette, type Session,
 } from '../src/index.ts';
 
 const catalogue = chargerCatalogue();
@@ -238,6 +239,25 @@ describe('genererSession', () => {
     const court = genererSession(demande({ dureeMaxMin: 90 }), catalogue);
     assert.ok(court.recettes.length < large.recettes.length);
     assert.ok(court.avertissements.length > 0);
+  });
+
+  it('varie les desserts : pas de quasi-doublon, pas trois fois la même forme ni le même fruit', () => {
+    const ctx = { catalogue } as Contexte;
+    const fruitPrincipal = (r: Recette) =>
+      r.ingredients.find((l) => !l.secondaire && catalogue.ingredients.get(l.id)?.categorie === 'fruit')?.id;
+    for (let mois = 1; mois <= 12; mois++) {
+      for (const graine of [1, 2, 3]) {
+        const s = genererSession(demande({ enfants: [{ ageMois: 30 }], repas: { dejeuner: 4, dessert: 4, gouter: 0 }, mois, graine }), catalogue);
+        const desserts = s.recettes.filter((r) => r.type === 'dessert').map((r) => r.recette);
+        const cas = `mois ${mois}, graine ${graine} : ${desserts.map((r) => r.id).join(', ')}`;
+        assert.equal(new Set(desserts.map((r) => empreinte(r, ctx))).size, desserts.length, cas);
+        for (const compter of [(r: Recette) => formeDe(r, ctx), fruitPrincipal]) {
+          const n = new Map<string | undefined, number>();
+          for (const r of desserts) n.set(compter(r), (n.get(compter(r)) ?? 0) + 1);
+          assert.ok(Math.max(...[...n].filter(([k]) => k).map(([, v]) => v), 0) <= 2, cas);
+        }
+      }
+    }
   });
 
   it('ne retient pas de recette non congelable qui serait périmée', () => {

@@ -1,0 +1,15 @@
+{
+  "name": "Mon Petit Batch",
+  "short_name": "Mon Petit Batch",
+  "description": "Le batch cooking des bébés et des enfants. Gratuit, sans compte.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffc21a",
+  "theme_color": "#ffc21a",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

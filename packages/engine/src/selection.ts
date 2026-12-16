@@ -49,8 +49,41 @@ function familleDominante(recette: Recette, ctx: Contexte, categorie: string): s
   return undefined;
 }
 
+/**
+ * Ce qui lasse quand il revient : la famille du légume dominant d'un déjeuner,
+ * le fruit dominant d'un dessert ou d'un goûter (quatre desserts à la pomme, même sous quatre formes).
+ */
+function vegetalDominant(recette: Recette, ctx: Contexte, type: TypeRepas): string | undefined {
+  if (type === 'dejeuner') return familleDominante(recette, ctx, 'legume') ?? familleDominante(recette, ctx, 'fruit');
+  const fruit = recette.ingredients.find((l) => !l.secondaire && ctx.catalogue.ingredients.get(l.id)?.categorie === 'fruit');
+  return fruit?.id ?? familleDominante(recette, ctx, 'legume');
+}
+
 const contientPoisson = (recette: Recette, ctx: Contexte) =>
   recette.ingredients.some((l) => ctx.catalogue.ingredients.get(l.id)?.famille.startsWith('poisson'));
+
+/**
+ * Forme d'un dessert ou d'un goûter : avec une céréale (gâteau, crumble, porridge, riz au lait),
+ * avec un laitage (yaourt, fromage blanc, crème) ou fruits seuls (compote, purée, fruits rôtis).
+ */
+export function formeDe(recette: Recette, ctx: Contexte): 'cereale' | 'laitage' | 'fruits' {
+  const categories = new Set(
+    recette.ingredients.filter((l) => !l.secondaire).map((l) => ctx.catalogue.ingredients.get(l.id)?.categorie),
+  );
+  return categories.has('feculent') ? 'cereale' : categories.has('laitage') ? 'laitage' : 'fruits';
+}
+
+/**
+ * Deux desserts de même forme faits des mêmes fruits et légumes sont presque le même plat
+ * (« compote pomme-pruneau » et sa version « à la cannelle ») : épices et sucrants n'y changent rien.
+ */
+export function empreinte(recette: Recette, ctx: Contexte): string {
+  const vegetaux = recette.ingredients.filter((l) => {
+    const categorie = ctx.catalogue.ingredients.get(l.id)?.categorie;
+    return categorie === 'fruit' || categorie === 'legume';
+  });
+  return `${formeDe(recette, ctx)}:${[...new Set(vegetaux.map((l) => l.id))].sort().join('+')}`;
+}
 
 export const POIDS = {
   partage: 10,
@@ -58,14 +91,22 @@ export const POIDS = {
   nouvelIngredient: -2,
   proteineRepetee: -3,
   legumeRepete: -2,
+  /** Même fruit principal dans un autre dessert : une fois passe, trois fois lasse. */
+  fruitRepete: -4,
   evitement: -8,
   feculentRecommande: 2,
   surgeleHorsSaison: -2,
+  /** Un dessert se fait avec les fruits du moment : l'abricot surgelé en décembre reste l'exception. */
+  dessertHorsSaison: -6,
   /** Recette non congelable qui serait mangée au-delà de sa durée au frigo. */
   perime: -40,
   /** Poisson au-delà de deux repas par semaine. */
   poissonEnTrop: -60,
   typeSecondaire: -4,
+  /** Dessert ou goûter de la même forme qu'un autre (trois compotes sur quatre desserts). */
+  formeRepetee: -4,
+  /** Dessert ou goûter presque identique à un autre du menu. */
+  quasiDoublon: -40,
   hasard: 2,
 };
 
@@ -94,6 +135,8 @@ export function selectionnerType(
   const ingredientsRetenus = new Set<string>();
   const proteines = new Map<string, number>();
   const legumes = new Map<string, number>();
+  const formes = new Map<string, number>();
+  const empreintes = new Set<string>();
   const poissons = profils.map(() => 0);
   // Les recettes non congelables sont mangées en premier (jours 1, 2…) : on n'en retient
   // pas plus que leur durée au frigo ne le permet, et aucune si les repas se répètent.
@@ -104,10 +147,16 @@ export function selectionnerType(
     }
     if (a.type === type) {
       const p = familleDominante(a.recette, ctx, 'proteine');
-      const g = familleDominante(a.recette, ctx, 'legume') ?? familleDominante(a.recette, ctx, 'fruit');
+      const g = vegetalDominant(a.recette, ctx, type);
       if (p) proteines.set(p, (proteines.get(p) ?? 0) + 1);
       if (g) legumes.set(g, (legumes.get(g) ?? 0) + 1);
+      if (type !== 'dejeuner') {
+        const f = formeDe(a.recette, ctx);
+        formes.set(f, (formes.get(f) ?? 0) + 1);
+      }
     }
+    // Un goûter presque identique à un dessert du menu lasse autant qu'un second dessert.
+    if (a.type !== 'dejeuner') empreintes.add(empreinte(a.recette, ctx));
   };
   dejaRetenues.forEach(retenir);
 
@@ -141,14 +190,14 @@ export function selectionnerType(
       for (const { ingredient } of resolution.lignes) {
         if (ingredient.placard) continue;
         score += ingredientsRetenus.has(ingredient.id) ? POIDS.recoupement : POIDS.nouvelIngredient;
-        if (horsSaison(ingredient, ctx.mois)) score += POIDS.surgeleHorsSaison;
+        if (horsSaison(ingredient, ctx.mois)) score += type === 'dejeuner' ? POIDS.surgeleHorsSaison : POIDS.dessertHorsSaison;
         for (const p of groupe) if (p.evitements.has(ingredient.id)) score += POIDS.evitement;
       }
       const p = familleDominante(recette, ctx, 'proteine');
-      const g = familleDominante(recette, ctx, 'legume') ?? familleDominante(recette, ctx, 'fruit');
+      const g = vegetalDominant(recette, ctx, type);
       // Répéter une fois coûte peu, deux fois beaucoup : on partage les ingrédients sans lasser l'enfant.
       if (p) score += POIDS.proteineRepetee * (proteines.get(p) ?? 0) ** 2;
-      if (g) score += POIDS.legumeRepete * (legumes.get(g) ?? 0) ** 2;
+      if (g) score += (type === 'dejeuner' ? POIDS.legumeRepete : POIDS.fruitRepete) * (legumes.get(g) ?? 0) ** 2;
       if (type === 'dejeuner') {
         const composantes = composantesDe(resolution.lignes);
         for (const enfant of groupe) {
@@ -156,6 +205,9 @@ export function selectionnerType(
             if (composantes.has(c)) score += POIDS.feculentRecommande;
           }
         }
+      } else {
+        score += POIDS.formeRepetee * (formes.get(formeDe(recette, ctx)) ?? 0) ** 2;
+        if (empreintes.has(empreinte(recette, ctx))) score += POIDS.quasiDoublon;
       }
       if (recette.type !== type) score += POIDS.typeSecondaire;
       const frigoJours = Math.min(...groupe.map((x) => conservationPour(recette, x.ageMois).frigoJours));
