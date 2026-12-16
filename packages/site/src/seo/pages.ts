@@ -234,7 +234,7 @@ ${g.corps}
 `;
 }
 
-const PRUDENCE = `<p class="prudence"><strong>Ce site ne remplace pas un avis médical.</strong> Les recettes ont été rédigées avec l’aide d’une IA : elles n’ont été ni testées en cuisine, ni relues par un professionnel de santé. Les règles d’âge, de conservation et de quantité de viande s’appuient sur les repères officiels, dont le guide <a href="https://www.mangerbouger.fr/content/show/1500/file/Brochure-SPF-Mangerbougerfr.pdf" rel="noopener">« Pas à pas, votre enfant mange comme un grand »</a> de Santé publique France. En cas d’allergie, vérifiez toujours les étiquettes.</p>`;
+const PRUDENCE = `<p class="prudence"><strong>Ce site ne remplace pas un avis médical.</strong> Les règles d’âge, de conservation et de quantité de viande s’appuient sur les repères officiels, dont le guide <a href="https://www.mangerbouger.fr/content/show/1500/file/Brochure-SPF-Mangerbougerfr.pdf" rel="noopener">« Pas à pas, votre enfant mange comme un grand »</a> de Santé publique France. Les tailles de portion sont des estimations. En cas d’allergie, vérifiez toujours les étiquettes ; en cas de prématurité ou de doute, demandez conseil à votre médecin.</p>`;
 
 const assiette = (r: RecetteRetenue, racine: string, taille: [number, number], paresseux = true) =>
   `<img src="${racine}assiettes/${r.recette.id}.svg" alt="" width="${taille[0]}" height="${taille[1]}"${paresseux ? ' loading="lazy"' : ''} decoding="async">`;

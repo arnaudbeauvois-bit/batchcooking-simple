@@ -13,6 +13,7 @@ export const CATEGORIES: Categorie[] = [
   { id: 'organisation', titre: 'Selon le temps et l’organisation' },
   { id: 'regimes', titre: 'Sans viande' },
   { id: 'saisons', titre: 'Selon la saison' },
+  { id: 'pratique', titre: 'Gratuit et pratique' },
 ];
 
 export interface Angle {
@@ -202,5 +203,37 @@ export const ANGLES: Angle[] = [
     titre: 'Batch cooking bébé en hiver', lien: 'En hiver',
     pourQui: 'un bébé d’1 an, en hiver',
     intro: 'Les légumes et les fruits de l’hiver, préparés en une fois pour la semaine.',
+  },
+
+  // ---------- Gratuit et pratique ----------
+  {
+    slug: 'gratuit-sans-compte', categorie: 'pratique', ages: [12],
+    titre: 'Batch cooking bébé gratuit et sans compte', lien: 'Gratuit et sans compte',
+    pourQui: 'un bébé d’1 an, gratuitement et sans compte',
+    intro: 'Pas d’abonnement ni d’inscription : le menu, la liste de courses et le déroulé minuté sont gratuits, sans créer de compte. Vos choix restent sur votre appareil.',
+  },
+  {
+    slug: 'sans-application', categorie: 'pratique', ages: [10, 48],
+    titre: 'Batch cooking bébé sans application à installer', lien: 'Sans appli à installer',
+    pourQui: 'un bébé de 10 mois et un enfant de 4 ans, sans rien installer',
+    intro: 'Rien à télécharger : tout se passe dans le navigateur du téléphone ou de l’ordinateur. Pour le retrouver d’un geste, ajoutez-le à l’écran d’accueil.',
+  },
+  {
+    slug: 'sans-publicite', categorie: 'pratique', ages: [24],
+    titre: 'Batch cooking enfant sans publicité', lien: 'Sans publicité',
+    pourQui: 'un enfant de 2 ans, sans publicité',
+    intro: 'Pas de publicité ni de produit mis en avant : les menus ne servent aucune marque. Des plats faits maison, calculés pour l’âge de l’enfant.',
+  },
+  {
+    slug: 'a-imprimer', categorie: 'pratique', ages: [18],
+    titre: 'Batch cooking bébé à imprimer', lien: 'À imprimer',
+    pourQui: 'un enfant de 18 mois, sur papier',
+    intro: 'Le menu, les recettes, la liste de courses à cocher, le déroulé et les étiquettes des boîtes s’impriment, ou s’enregistrent en PDF pour la cuisine.',
+  },
+  {
+    slug: 'planning-minute', categorie: 'pratique', ages: [6, 30],
+    titre: 'Planning de batch cooking bébé, minute par minute', lien: 'Le planning minute par minute',
+    pourQui: 'un bébé de 6 mois et un enfant de 2 ans ½',
+    intro: 'Le déroulé dit quoi lancer et quand : quel appareil démarrer, quoi éplucher pendant que ça cuit. Il se suit sur le téléphone ou sur papier.',
   },
 ];
