@@ -16,6 +16,20 @@ import feuille from './seo.css?raw';
 /** Adresse publique du site : liens canoniques, plan du site, aperçus. */
 export const SITE = 'https://monpetitbatch.fr';
 
+/**
+ * Mesure d'audience GoatCounter : sans cookie, sans adresse IP conservée, hébergée en Europe.
+ * Elle n'envoie que le chemin de la page (l'adresse canonique), jamais le fragment `#…` où l'appli range
+ * prénoms et allergies. Même balise dans `index.html`.
+ */
+export const MESURE = '<script data-goatcounter="https://monpetitbatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+
+/** Photo d'en-tête, sous licence CC BY 2.0 : le crédit est obligatoire. */
+const PHOTO = {
+  alt: 'Cinq bocaux de purées maison, du vert au rouge, alignés sur une étagère blanche.',
+  credit: 'Photo : <a href="https://commons.wikimedia.org/wiki/File:Pur%C3%A9ed_veggies.jpg" rel="noopener">« Puréed veggies »</a>, Frédérique Voisin-Demery, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr" rel="noopener">CC BY 2.0</a>, recadrée.',
+};
+const photo = (racine: string) => `<figure class="une-photo"><img src="${racine}photos/bocaux-purees-1600.jpg" srcset="${racine}photos/bocaux-purees-800.jpg 800w, ${racine}photos/bocaux-purees-1600.jpg 1600w" sizes="(min-width: 960px) 45vw, 100vw" width="1600" height="1284" alt="${PHOTO.alt}" fetchpriority="high"><figcaption>${PHOTO.credit}</figcaption></figure>`;
+
 export interface Fichier { chemin: string; contenu: string }
 export interface Options {
   /** Chemin de la police dans `dist`, depuis la racine du site. */
@@ -222,11 +236,13 @@ ${g.chemin !== undefined ? `<link rel="canonical" href="${SITE}/${g.chemin}">\n<
 <link rel="manifest" href="${racine}manifest.webmanifest">
 <link rel="preload" href="${racine}${g.options.police}" as="font" type="font/woff2" crossorigin>
 <style>${css}</style>
+${MESURE}
 ${fil ? `<script type="application/ld+json">${JSON.stringify(fil)}</script>\n` : ''}</head>
 <body>
 ${g.corps}
 <footer class="pied">
 <p><a href="${racine === '/' ? '/' : racine}">${NOM}</a>, le batch cooking des bébés et des enfants. Gratuit, sans compte, sans publicité. · <a href="${racine}sessions/">Toutes les sessions</a></p>
+<p>Visites comptées sans cookie avec GoatCounter, hébergé en Europe : aucune adresse IP conservée, aucun réglage transmis.</p>
 <p>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 </footer>
 </body>
@@ -326,7 +342,7 @@ ${placard.length ? `<p class="placard"><strong>Au placard :</strong> ${e(enumere
 </div>
 <a class="action" href="${app('phrase')}">Adapter à mes enfants${FLECHE}</a>
 </div>
-<div class="une-assiettes">${assiette(dejeuner, racine, [500, 475], false)}${assiette(sucre, racine, [250, 238], false)}</div>
+${photo(racine)}
 </header>
 <div class="apres-entete"><a class="action" href="${app('phrase')}">Adapter à mes enfants${FLECHE}</a><p class="sous-action">Gratuit, sans compte. Changez les âges, les goûts, les appareils et le temps.</p></div>
 ${textures}
@@ -380,7 +396,7 @@ function pageToutes(tous: Calcul[], options: Options): Fichier {
 <p class="chapo">Un menu, ses courses et son déroulé minuté pour les cas les plus courants, de 4 mois à 6 ans. Chacune s’adapte ensuite à vos enfants, à votre cuisine et à votre temps.</p>
 <a class="action" href="${racine}#e=phrase">Composer la mienne${FLECHE}</a>
 </div>
-<div class="une-assiettes">${assiette(tous[0]!.session.recettes[0]!, racine, [500, 475], false)}${assiette(tous[0]!.session.recettes.at(-1)!, racine, [250, 238], false)}</div>
+${photo(racine)}
 </header>
 <div class="bloc toutes">
 ${CATEGORIES.map((k) => `<section id="${k.id}"><h2>${e(k.titre)}</h2><ul class="liens">${tous.filter((c) => c.angle.categorie === k.id).map((c) => `<li><a href="${c.angle.slug}/"><span>${e(c.angle.lien)}<span class="detail">${pluriel(c.session.recettes.length, 'plat')}, ${e(duree(c.session.dureeMin))}</span></span>${FLECHE}</a></li>`).join('')}</ul></section>`).join('\n')}

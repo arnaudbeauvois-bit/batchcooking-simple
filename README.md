@@ -91,7 +91,7 @@ Le principe : un écran, une décision. Pas de barre d'onglets, mais un bouton �
 
 Chaque plat a sa couleur (`.teinte-1` à `.teinte-8` dans `styles.css`), toujours accompagnée de son nom ou de son numéro. La police Archivo est servie par le site lui-même : aucune requête vers Google.
 
-Les réglages vivent dans le fragment de l'adresse (`#c=…`) et sur l'appareil. Ils ne sont jamais envoyés à l'hébergeur.
+Les réglages vivent dans le fragment de l'adresse (`#c=…`) et sur l'appareil. Ils ne sont jamais envoyés à l'hébergeur. La mesure d'audience (GoatCounter, sans cookie, hébergée en Europe) ne reçoit que l'adresse canonique de la page, jamais le fragment : la balise est dans `index.html` et dans `MESURE` de `src/seo/pages.ts`.
 
 ## Sessions toutes prêtes (pages publiques)
 
@@ -109,6 +109,7 @@ L'appli tient dans une seule page dont l'adresse change après le `#` : Google n
 - **« Adapter à mes enfants »** ouvre l'appli avec la même famille et le même menu, dans le fragment de l'adresse.
 - **Fraîcheur** : les sessions sans saison imposée suivent le mois de construction. Le site est reconstruit le 1er de chaque mois (`.github/workflows/publier.yml`).
 - **Adresse du site** : `SITE` dans `src/seo/pages.ts`, et les balises `canonical` et `og:` de `index.html`.
+- **Photo d'en-tête** : `public/photos/bocaux-purees-*.jpg`, « Puréed veggies » de Frédérique Voisin-Demery (Wikimedia Commons), sous licence CC BY 2.0 : le crédit affiché sous la photo est obligatoire.
 
 ## Illustrations
 

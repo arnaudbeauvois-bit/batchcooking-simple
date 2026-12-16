@@ -63,7 +63,8 @@ function APropos() {
       <h2>Vos données</h2>
       <p>
         Pas de compte, pas de publicité. Vos choix restent sur votre appareil. Un lien partagé contient les prénoms, âges
-        et allergies saisis : envoyez-le seulement à quelqu'un de confiance.
+        et allergies saisis : envoyez-le seulement à quelqu'un de confiance. Les visites sont comptées sans cookie avec
+        GoatCounter, hébergé en Europe : il ne conserve aucune adresse IP et ne reçoit ni prénom, ni âge, ni réglage.
       </p>
       <p class="petit">
         <a href="https://github.com/arnaudbeauvois-bit/batchcooking-simple/issues" rel="noopener">Signaler une erreur dans une recette</a>.
