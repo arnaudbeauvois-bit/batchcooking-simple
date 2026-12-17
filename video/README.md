@@ -9,8 +9,8 @@ Le storyboard est dans la maquette Claude Design, page « La vidéo ». Les chif
 Le seul son, le « ding » du micro-ondes, est fabriqué par `scripts/preparer.mjs`.
 
 ```sh
+# à la racine du dépôt d'abord : npm run build -w @batchcooking/site (les assiettes du menu en sortent)
 npm install
-npm run build -w @batchcooking/site --prefix ..   # les assiettes du menu sortent de la construction du site
 npm run preparer    # police, illustration, assiettes, dessins du pas à pas, ding → public/
 npm run studio      # aperçu dans le navigateur
 npm run rendre      # out/mon-petit-batch.mp4
