@@ -21,6 +21,9 @@ export const SITE = 'https://monpetitbatch.fr';
  * Elle n'envoie que le chemin de la page (l'adresse canonique), jamais le fragment `#…` où l'appli range
  * prénoms et allergies. Même balise dans `index.html`.
  */
+/** Adresse publique de contact (redirigée vers la boîte de l'éditeur). */
+export const CONTACT = 'contact@monpetitbatch.fr';
+
 export const MESURE = '<script data-goatcounter="https://monpetitbatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
 /** Illustration d'en-tête, dessinée pour le site (aplats, couleurs de la marque) : vue de dessus d'un batch cooking. */
@@ -244,7 +247,7 @@ ${g.corps}
 <footer class="pied">
 <p><a href="${racine === '/' ? '/' : racine}">${NOM}</a>, le batch cooking des bébés et des enfants. Gratuit, sans compte, sans publicité. · <a href="${racine}sessions/">Toutes les sessions</a></p>
 <p>Visites comptées sans cookie avec GoatCounter, hébergé en Europe : aucune adresse IP conservée, aucun réglage transmis.</p>
-<p>Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<p><a href="mailto:${CONTACT}">${CONTACT}</a> · <a href="${racine}mentions-legales/">Mentions légales</a></p>
 </footer>
 </body>
 </html>
@@ -416,6 +419,49 @@ ${CATEGORIES.map((k) => `<section id="${k.id}"><h2>${e(k.titre)}</h2><ul class="
   };
 }
 
+function pageMentions(options: Options): Fichier {
+  const racine = '../';
+  const corps = `<main>
+<header class="entete"><div>
+<a class="marque" href="${racine}">${NOM}</a>
+<nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="${racine}">Accueil</a></li><li>Mentions légales</li></ol></nav>
+<h1>Mentions légales</h1>
+<p class="chapo">Qui publie ce site, qui l’héberge, et ce qu’il fait de vos données.</p>
+</div></header>
+<section class="bloc">
+<h2>Éditeur</h2>
+<p>${NOM} est édité par un particulier, à titre non professionnel. Comme la loi pour la confiance dans l’économie numérique (n°&nbsp;2004-575 du 21&nbsp;juin&nbsp;2004) le permet à un particulier, son nom et son adresse ne sont pas publiés ici. Pour le joindre : l’adresse de contact ci-dessous.</p>
+</section>
+<section class="bloc">
+<h2>Contact</h2>
+<p>Une erreur dans une recette, une question, une remarque : <a href="mailto:${CONTACT}">${CONTACT}</a>. Les messages reçus servent seulement à vous répondre.</p>
+</section>
+<section class="bloc">
+<h2>Hébergement</h2>
+<p>Le site : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<p>Le serveur pour les assistants (MCP) : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
+</section>
+<section class="bloc">
+<h2>Vos données</h2>
+<p>Pas de compte, pas de publicité, pas de cookie. Vos réglages (prénoms, âges, allergies, menu) restent dans votre navigateur. Un lien partagé les contient : envoyez-le seulement à quelqu’un de confiance.</p>
+<p>Les visites sont comptées avec GoatCounter, hébergé en Europe : il reçoit l’adresse de la page vue, jamais vos réglages, et ne conserve aucune adresse IP.</p>
+</section>
+<section class="bloc">
+<h2>Santé</h2>
+${PRUDENCE}
+</section>
+</main>`;
+  return {
+    chemin: 'mentions-legales/index.html',
+    contenu: gabarit({
+      chemin: 'mentions-legales/', racine, corps, options,
+      titre: `Mentions légales | ${NOM}`,
+      description: `Éditeur, hébergement, contact et données personnelles de ${NOM}.`,
+      ariane: [{ nom: 'Accueil', chemin: '' }, { nom: 'Mentions légales', chemin: 'mentions-legales/' }],
+    }),
+  };
+}
+
 function page404(options: Options): Fichier {
   // Servie pour toute adresse inconnue, à n'importe quelle profondeur : liens absolus.
   const corps = `<main>
@@ -482,6 +528,7 @@ function llmsTxt(tous: Calcul[]): string {
     `- [Composer une session](${SITE}/): dire qui mange, la cuisine et le temps ; le menu, les courses et le déroulé sont calculés aussitôt.`,
     `- [Sessions toutes prêtes](${SITE}/sessions/): des sessions calculées pour les cas les plus courants, chacune adaptable.`,
     ...(MCP_URL ? [`- [Serveur MCP](${MCP_URL}): le même moteur pour les assistants (composer une session, chercher une recette).`] : []),
+    `- [Mentions légales](${SITE}/mentions-legales/): éditeur, hébergement, données. Contact : ${CONTACT}.`,
     '',
     ...CATEGORIES.flatMap((k) => {
       const liste = tous.filter((c) => c.angle.categorie === k.id);
@@ -494,9 +541,9 @@ function llmsTxt(tous: Calcul[]): string {
 export function pagesDuSite(options: Options): Fichier[] {
   const tous = calculerTout(options.mois);
   const ids = new Map(tous.flatMap((c) => c.session.recettes.map((r) => [r.recette.id, r.recette] as const)));
-  const pages = [...tous.map((c) => pageSession(c, tous, options)), pageToutes(tous, options), page404(options)];
+  const pages = [...tous.map((c) => pageSession(c, tous, options)), pageToutes(tous, options), pageMentions(options), page404(options)];
   verifier(pages, tous);
-  const urls = ['', 'sessions/', ...tous.map((c) => `sessions/${c.angle.slug}/`)];
+  const urls = ['', 'sessions/', ...tous.map((c) => `sessions/${c.angle.slug}/`), 'mentions-legales/'];
   return [
     ...pages,
     ...[...ids.values()].map((r) => ({

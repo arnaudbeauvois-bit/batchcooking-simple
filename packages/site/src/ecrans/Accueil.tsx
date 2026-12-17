@@ -63,8 +63,8 @@ function APropos() {
         GoatCounter, hébergé en Europe : il ne conserve aucune adresse IP et ne reçoit ni prénom, ni âge, ni réglage.
       </p>
       <p class="petit">
-        <a href="https://github.com/arnaudbeauvois-bit/batchcooking-simple/issues" rel="noopener">Signaler une erreur dans une recette</a>.
-        Hébergement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+        Une erreur dans une recette, une question : <a href="mailto:contact@monpetitbatch.fr">contact@monpetitbatch.fr</a>.{' '}
+        <a href="mentions-legales/">Mentions légales</a>.
       </p>
     </div>
   );
