@@ -1,0 +1,23 @@
+{
+  "name": "mon-petit-batch-video",
+  "private": true,
+  "type": "module",
+  "description": "La vidéo de présentation de Mon Petit Batch, en motion design (Remotion). Hors des workspaces du site.",
+  "scripts": {
+    "preparer": "node scripts/preparer.mjs",
+    "studio": "remotion studio src/index.ts",
+    "image": "remotion still src/index.ts Promo out/image.png",
+    "rendre": "remotion render src/index.ts Promo out/mon-petit-batch.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "5.9.3"
+  }
+}

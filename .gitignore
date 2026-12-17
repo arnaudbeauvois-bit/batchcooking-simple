@@ -3,3 +3,7 @@ dist/
 # Généré à partir du catalogue YAML (npm run catalogue -w @batchcooking/mcp)
 packages/mcp/src/donnees.json
 .wrangler/
+
+# Vidéo : rendus et fichiers repris du site (npm run preparer)
+video/out/
+video/public/
