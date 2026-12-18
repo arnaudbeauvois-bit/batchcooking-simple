@@ -106,7 +106,43 @@ const mousse = () => semer(15, 205, 92, 150, 54, 34, h).map(([x, y]) => {
   return ellipse(x, y, k, k, '#fff', 'opacity=".78"') + ellipse(x, y, k, k, 'none', 'stroke="#9fd0e6" stroke-width="2"') + ellipse(x - k * 0.3, y - k * 0.35, k * 0.25, k * 0.18, '#fff');
 }).join('');
 
-export interface Details { nombre?: number; parts?: number; boites?: string[] }
+export interface Details {
+  nombre?: number; parts?: number; boites?: string[];
+  /** Pour les gestes rédigés par le moteur : le genre du geste et les ingrédients du plat, dans l'ordre de la recette. */
+  genre?: string; ingredients?: string[];
+}
+
+// ---------- Gestes rédigés par le moteur : un récipient par cuisson, les vrais morceaux du plat ----------
+const plat = () => rect(36, 44, 336, 228, 26, OMBRE, 'opacity=".2"') + rect(30, 30, 340, 230, 26, '#e59a4c')
+  + reflet((g) => rect(30, 30, 340, 230, 26, g)) + rect(46, 46, 308, 198, 16, '#c9772f') + rect(50, 50, 300, 190, 14, '#f3d3a2');
+const poele = () => `<g transform="rotate(-22 ${X} ${Y})">${rect(X + 118, Y - 15, 140, 30, 14, OMBRE, 'opacity=".2"')}${rect(X + 116, Y - 18, 140, 28, 13, '#2d2f33')}</g>`
+  + ellipse(X + 5, Y + 15, 136, 123, OMBRE, 'opacity=".2"') + ellipse(X, Y, 134, 121, '#3a3d42') + reflet((g) => ellipse(X, Y, 134, 121, g)) + ellipse(X, Y + 2, 118, 106, '#55595f');
+const panierNoir = () => rect(X + 128, Y - 16, 90, 32, 12, '#2d2f33') + ellipse(X + 5, Y + 15, 140, 127, OMBRE, 'opacity=".2"') + ellipse(X, Y, 138, 125, '#2d2f33')
+  + ellipse(X, Y + 3, 122, 110, '#45494f') + Array.from({ length: 70 }, (_, i) => { const t = i * 2.4; const k = Math.sqrt(i / 70) * 104; return ellipse(X + Math.cos(t) * k, Y + 3 + Math.sin(t) * k * 0.9, 3.4, 3, '#2a2c30'); }).join('');
+const cuve = () => [-1, 1].map((s) => rect(X + s * 152 - 24, Y - 14, 48, 28, 12, '#2d2f33')).join('') + casserole(1.04, X, Y, false);
+/** Ce qu'on reconnaît d'un plat : jusqu'à trois de ses ingrédients dessinables. */
+function morceaux(ingredients: string[] = [], total = 24): Sac {
+  const aspects = [...new Set(ingredients)].flatMap((i) => (ASPECTS[i] ? [ASPECTS[i]!] : [])).slice(0, 3);
+  if (!aspects.length) return [[DE_CAROTTE, Math.round(total / 2)], [POMME, Math.round(total / 2)]];
+  return aspects.map((a) => [a, Math.max(5, Math.round(total / aspects.length))]);
+}
+const RECIPIENT: Record<string, () => string> = {
+  casserole: () => casserole() + eau(), four: plat, 'micro-ondes': verre, vapeur: panier, airfryer: panierNoir, autocuiseur: () => cuve() + eau(),
+  poele, 'sans-cuisson': saladier,
+};
+function generique(genre: string, methode: string | undefined, ingredients: string[] | undefined): string | null {
+  const sac = morceaux(ingredients);
+  if (genre === 'couper') return planche() + etaler(sac, 250, 150, 17, 1.45, 186, 140) + couteau(318, 236, -18);
+  if (genre === 'facon') return saladier() + jeter(sac, 100, 88, 15, 1.45) + cuillere();
+  if (genre === 'remplir') return saladier() + mare(fonce(sac[0]![0][0], 0.05), 104, 92);
+  if (genre !== 'lancer' && genre !== 'suite') return null;
+  const m = methode ?? 'casserole';
+  const fond = (RECIPIENT[m] ?? RECIPIENT.casserole!)();
+  const rectangle = m === 'four' || m === 'micro-ondes';
+  return fond + (rectangle ? etaler(sac, 250, 150, 16, 1.45) : jeter(sac, 96, 84, 16, 1.4));
+}
+/** Un légume qui n'est pas une carotte, à éplucher : ses morceaux sur la planche. */
+const eplucherAutre = (ing: string, nombre = 10) => planche() + etaler([[ASPECTS[ing]!, Math.min(Math.max(nombre, 6), 18)]], 270, 160, 20, 1.5, 200, 145);
 
 const D: Record<string, (d: Details) => string> = {
   'eplucher': ({ nombre = 6 }) => {
@@ -174,14 +210,17 @@ const D: Record<string, (d: Details) => string> = {
   'compote-pomme-carotte/couper': () => casserole() + mare('#f5b65c') + jeter([[ROND, 18], [POMME, 26]], 92, 78, 16, 1.3),
 };
 
-const faits = new Map<string, string>();
+const faits = new Map<string, string | null>();
 
 /** Dessin d'un geste, ou null s'il n'en a pas. `methode` distingue une même étape au cuiseur et à la casserole. */
 export function dessinDuGeste(cle: string, methode: string | undefined, details: Details): string | null {
-  const [plat, id] = cle.split('/');
+  const [platDuGeste, id] = cle.split('/');
   // Les deux plaques d'une grande fournée partagent le dessin ; éplucher et couper la viande aussi.
   const nom = id?.replace(/-1$/, '');
-  const dessiner = (methode && D[`${plat}/${methode}/${nom}`]) || D[`${plat}/${nom}`] || D[plat!];
+  const autreLegume = platDuGeste === 'eplucher' && nom && nom !== 'carotte' && ASPECTS[nom];
+  const dessiner: ((d: Details) => string | null) | undefined = autreLegume ? (d) => eplucherAutre(nom!, d.nombre)
+    : (methode && D[`${platDuGeste}/${methode}/${nom}`]) || D[`${platDuGeste}/${nom}`] || D[platDuGeste!]
+      || (details.genre ? (d) => generique(d.genre!, methode, d.ingredients) : undefined);
   if (!dessiner) return null;
   const memoire = `${cle}|${methode}|${JSON.stringify(details)}`;
   let svg = faits.get(memoire);

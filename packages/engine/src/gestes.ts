@@ -3,6 +3,7 @@
 // n'apparaît qu'une fois. L'ordre des gestes se décide dans pas.ts.
 
 import type { Contexte } from './eligibilite.ts';
+import { ficheAuto } from './fiches-auto.ts';
 import { compter, de, enumerer, nomCourt, partEnMots, poids, quantiteEnCuisine, rediger, trousCites, unites } from './mesures.ts';
 import { TEXTURES_MIXEES } from './regles.ts';
 import type {
@@ -15,10 +16,12 @@ export const GENRES_GESTE = ['lancer', 'raper', 'couper', 'viande', 'facon', 'su
 /** lancer : met quelque chose à cuire. suite : répond à une cuisson finie. facon : les mains dans le plat. */
 export type GenreFiche = (typeof GENRES_GESTE)[number];
 
-export type Foyer = 'feu' | 'four' | 'vapeur' | 'micro-ondes';
+export type Foyer = 'feu' | 'four' | 'vapeur' | 'micro-ondes' | 'airfryer' | 'autocuiseur';
 export const APPAREIL_DU_FOYER: Record<Foyer, Appareil> = {
-  feu: 'plaques', four: 'four', vapeur: 'cuiseur-vapeur', 'micro-ondes': 'micro-ondes',
+  feu: 'plaques', four: 'four', vapeur: 'cuiseur-vapeur', 'micro-ondes': 'micro-ondes', airfryer: 'airfryer', autocuiseur: 'autocuiseur',
 };
+/** Appareils qui cuisent par fournées : deux fois plus à cuire prend presque deux fois plus de temps. */
+const PAR_FOURNEES = new Set<Foyer | null>(['micro-ondes', 'airfryer']);
 
 export interface CuissonFiche {
   id: string;
@@ -162,6 +165,8 @@ export interface PlanPas {
   frigo: number;
   congelateur: number;
   sortir: ASortir;
+  /** Recettes sans fiche écrite : leurs gestes sont rédigés par le moteur (fiches-auto.ts). */
+  auto: string[];
 }
 
 const ORDRE_TEXTURE: Texture[] = ['morceaux', 'morceaux-fondants', 'ecrase', 'mixe-epais', 'lisse'];
@@ -196,20 +201,20 @@ function nombreDePieces(fiche: FicheGestes, g: (id: string) => number): number {
 }
 
 /**
- * Les gestes de la session, sans ordre. Null si un plat n'est pas décrit geste par geste, si la cuisine ne le
- * permet pas, ou si un ingrédient a été remplacé (la fiche parlerait d'un autre aliment).
+ * Les gestes de la session, sans ordre. Chaque plat suit sa fiche écrite quand elle tient (cuisine, ingrédients
+ * remplacés, nombre de plaques) ; sinon le moteur rédige la sienne à partir de la recette (fiches-auto.ts).
  */
 export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangement[], ctx: Contexte): PlanPas | null {
   if (!recettes.length) return null;
-  const plats = recettes.map((r) => {
+  const presents = recettes.map((r) => {
     const fiche = ctx.catalogue.fiches.get(r.recette.id);
     const variante = fiche && varianteFaisable(fiche, ctx.equipement);
     const pieces = fiche ? nombreDePieces(fiche, (i) => r.ingredients.find((x) => x.id === i)?.g ?? 0) : 0;
     const tient = fiche && variante && substitutionsTenables(fiche, r) && pieces <= 2 * (fiche.pieces?.parPlaque ?? 0);
-    return tient ? { r, fiche, variante, pieces, id: r.recette.id } : null;
+    if (tient) return { r, fiche, variante, pieces, id: r.recette.id, methode: methodeDe(variante), auto: false };
+    const a = ficheAuto(r, ctx);
+    return { r, fiche: a.fiche, variante: a.variante, pieces: 0, id: r.recette.id, methode: a.methode, auto: true };
   });
-  if (plats.some((p) => !p)) return null;
-  const presents = plats as NonNullable<(typeof plats)[number]>[];
   const ing = (id: string) => ctx.catalogue.ingredients.get(id)!;
   const gDe = (r: RecetteRetenue, id: string) => r.ingredients.find((i) => i.id === id)?.g ?? 0;
 
@@ -233,16 +238,19 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
   }
   for (const [i, parts] of epluches) {
     const n = parts.reduce((s, p) => s + p.n, 0);
-    const m = ing(i).mesure!;
-    const kg = parts.reduce((s, p) => s + p.g, 0) / (ing(i).rendement ?? 1) / 1000;
-    const titre = n > 1 ? `Épluchez les ${n} ${m.des}` : `Épluchez la ${m.un}`;
+    const m = ing(i).mesure;
+    const total = parts.reduce((s, p) => s + p.g, 0);
+    const kg = total / (ing(i).rendement ?? 1) / 1000;
+    const nom = nomCourt(ing(i).nom).toLowerCase();
+    // Sans mesure de cuisine, on parle en grammes : « Épluchez 750 g de courgette ».
+    const titre = m ? (n > 1 ? `Épluchez les ${n} ${m.des}` : `Épluchez la ${m.un}`) : `Épluchez ${quantiteEnCuisine(ing(i), total)}`;
     gestes.push(geste({
       cle: `eplucher/${i}`, genre: 'eplucher', plats: parts.map((p) => p.id), min: Math.max(1, Math.round(1 + 4.6 * kg)), titre,
-      court: `Éplucher ${compter(n, m.un, m.des)}`, nombre: n,
+      court: m ? `Éplucher ${compter(n, m.un, m.des)}` : `Éplucher : ${nom}`, ...(m ? { nombre: n } : {}),
       quoi: parts.length > 1
-        ? `D'un seul coup : ${enumerer(parts.map((p) => `${p.n} pour ${p.pour}`))}.`
+        ? `D'un seul coup : ${enumerer(parts.map((p) => `${m ? p.n : poids(p.g)} pour ${p.pour}`))}.`
         : 'D\'un seul coup, avant de sortir le couteau.',
-      bon: `C'est la seule fois aujourd'hui que vous épluchez des ${m.des}.`,
+      bon: m ? `C'est la seule fois aujourd'hui que vous épluchez des ${m.des}.` : `C'est la seule fois aujourd'hui : ${nom}, c'est fait.`,
       pourquoi: parts.length > 1
         ? `Un seul épluchage pour ${CHIFFRES[parts.length]?.toLowerCase() ?? parts.length} plats. C'est l'un des gestes les plus longs : autant le faire une fois.`
         : 'Un geste long se fait d\'une traite : on ne ressort pas l\'économe.',
@@ -256,20 +264,24 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
       const part = k === parts.length - 1 ? 'le reste' : partEnMots(p.g / total) ?? poids(p.g);
       return `${part} ${p.vers}`;
     }).join(', ');
+    const poisson = ing(i).famille.startsWith('poisson');
     gestes.push(geste({
       cle: `viande/${i}`, genre: 'viande', plats: parts.map((p) => p.id), min: Math.max(2, Math.round(2 + (6 * total) / 1000)),
-      titre: `${nom} en petits dés`, court: `${nomCourt(ing(i).nom)} en dés`,
+      titre: poisson ? `${nom} en morceaux` : `${nom} en petits dés`, court: `${nomCourt(ing(i).nom)} en ${poisson ? 'morceaux' : 'dés'}`,
       quoi: parts.length > 1
-        ? `Sortez la viande du frigo. ${repartir.charAt(0).toUpperCase()}${repartir.slice(1)}.`
-        : `Sortez la viande du frigo, coupez-la, puis mettez-la ${parts[0]!.vers}.`,
+        ? `Sortez ${poisson ? 'le poisson' : 'la viande'} du frigo. ${repartir.charAt(0).toUpperCase()}${repartir.slice(1)}.`
+        : poisson
+          ? `Sortez le poisson du frigo. Retirez la peau et les arêtes du bout des doigts, coupez-le, puis mettez-le ${parts[0]!.vers}.`
+          : `Sortez la viande du frigo, coupez-la, puis mettez-la ${parts[0]!.vers}.`,
       bon: parts.length > 1 ? `${CHIFFRES[parts.length] ?? parts.length} plats servis en une seule découpe.` : 'Petits comme un ongle : ils cuiront vite.',
       pourquoi: 'La viande crue passe toujours en dernier, après tous les légumes, et une seule fois.',
     }));
   }
   if (viandes.size) {
+    const poissons = [...viandes.keys()].every((i) => ing(i).famille.startsWith('poisson'));
     gestes.push(geste({
       cle: 'laver', genre: 'laver', plats: [], min: 1, apres: [...viandes.keys()].map((i) => `viande/${i}`),
-      titre: 'Lavez ce que la viande a touché', court: 'Laver', bouton: 'C\'est lavé',
+      titre: `Lavez ce que ${poissons ? 'le poisson' : 'la viande'} a touché`, court: 'Laver', bouton: 'C\'est lavé',
       quoi: 'La planche, le couteau et vos mains. Eau chaude et savon.',
       bon: 'Rangez le couteau : on ne coupe plus rien de cru.',
       pourquoi: 'Après la viande crue, on lave tout de suite. Le plus long est fait.',
@@ -279,13 +291,13 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
   // ---------- Gestes propres à chaque plat ----------
   const methodes: PlanPas['methodes'] = {};
   const enPlus: { g: Geste; parts: PartARemplir[]; quand: string[]; apres: string[]; pour: string }[] = [];
-  for (const { r, fiche, variante, pieces, id } of presents) {
-    methodes[id] = methodeDe(variante);
+  for (const { r, fiche, variante, pieces, id, methode } of presents) {
+    methodes[id] = methode;
     const cle = (x: string) => `${id}/${x}`;
     const reference = r.recette.ingredients.reduce((s, l) => s + l.g, 0);
     const volume = r.ingredients.reduce((s, i) => s + i.g, 0) / (4 * reference);
-    const viande = variante.gestes.find((g) => g.genre === 'viande');
-    const lien = (x: string) => (x === viande?.id ? `viande/${viande.ingredient}` : cle(x));
+    const viandesDuPlat = new Map(variante.gestes.filter((g) => g.genre === 'viande').map((g) => [g.id, g.ingredient!]));
+    const lien = (x: string) => (viandesDuPlat.has(x) ? `viande/${viandesDuPlat.get(x)}` : cle(x));
 
     const p = fiche.pieces;
     const deuxPlaques = !!p && pieces > p.parPlaque;
@@ -297,7 +309,7 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
       const lance = (g.lance ?? []).map((c): Cuisson => ({
         // Un feu se coupe toujours d'une main, même si la suite n'est pas prête.
         ...(c.sur === 'feu' ? { reflexe: `Coupez le feu : ${c.nom.toLowerCase()}.` } : {}), ...c, id: cle(c.id), recetteId: id, patience: c.patience ?? Infinity,
-        min: c.sur === 'micro-ondes' && volume > 1 ? Math.round(c.min * volume) : c.min,
+        min: PAR_FOURNEES.has(c.sur) && volume > 1 ? Math.round(c.min * volume) : c.min,
         ...(c.prolonge ? { prolonge: cle(c.prolonge) } : {}), pot: c.sur === 'feu' ? cle(c.pot ?? c.id) : null,
       }));
       const trous = (x: string): string | null => {
@@ -370,7 +382,17 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
       libere: gestes.filter((x) => x.plats[0] === id).flatMap((x) => x.lance.flatMap((c) => c.pot ?? [])),
     });
     if (autres.length) gestes.push(g);
-    if (mixees.length) enPlus.push({ g, parts: mixees, quand: cuites, apres: autres.length ? [g.cle] : siennes, pour: fiche.pour });
+    // Tout est à mixer : rien à remplir avant la fin. La casserole se vide quand même tout de suite dans un bol,
+    // pour libérer le feu et faire tiédir plus vite.
+    const pots = [...new Set(gestes.filter((x) => x.plats[0] === id).flatMap((x) => x.lance.flatMap((c) => c.pot ?? [])))];
+    const bol = !autres.length && pots.length > 0 ? geste({
+      cle: cle('bol'), genre: 'remplir', plats: [id], min: 1, apres: siennes, quand: cuites,
+      titre: `Versez ${fiche.pour === `« ${fiche.court} »` ? fiche.court.toLowerCase() : fiche.pour} dans un bol`, court: `${fiche.court} dans un bol`,
+      quoi: 'On la mixera à la toute fin. La casserole est libre.', bon: 'Le bol tiédit plus vite que la casserole.', bouton: 'C\'est versé',
+      libere: pots,
+    }) : null;
+    if (bol) gestes.push(bol);
+    if (mixees.length) enPlus.push({ g, parts: mixees, quand: cuites, apres: autres.length ? [g.cle] : bol ? [bol.cle] : siennes, pour: fiche.pour });
   }
 
   // ---------- Le bruit, à la toute fin ----------
@@ -407,7 +429,7 @@ export function gestesDeLaSession(recettes: RecetteRetenue[], rangement: Rangeme
     quoi: 'Posez les couvercles et laissez tiédir un peu.', bouton: 'C\'est rangé',
   }));
 
-  return { gestes, methodes, boites, frigo, congelateur, sortir: aSortir(presents, gestes, boites, ctx) };
+  return { gestes, methodes, boites, frigo, congelateur, sortir: aSortir(presents, gestes, boites, ctx), auto: presents.filter((p) => p.auto).map((p) => p.id) };
 }
 
 function aSortir(
@@ -427,11 +449,11 @@ function aSortir(
   return {
     legumes: liste.filter(({ i }) => i.rayon === 'fruits-legumes').map(({ i, n, g }) => quantiteEnCuisine(i, g, n || null)),
     placard: liste.filter(({ i }) => i.rayon === 'epicerie').map(({ i }) => nomCourt(i.nom)),
-    ustensiles: [
+    ustensiles: [...new Set([
       ...plats.flatMap((p) => p.variante.ustensiles),
       ...(a('couper') || a('viande') ? ['Planche, couteau'] : []), ...(a('eplucher') ? ['Économe'] : []),
       ...(a('mixer') ? ['Mixeur'] : []), compter(boites, 'boîte', 'boîtes'),
-    ],
+    ])],
     auFroid: liste.filter(({ i }) => ['boucherie-poisson', 'cremerie', 'surgeles'].includes(i.rayon)).map(({ i }) => ({
       nom: nomCourt(i.nom).toLowerCase(), ou: i.rayon === 'surgeles' ? 'congelateur' as const : 'frigo' as const,
     })),

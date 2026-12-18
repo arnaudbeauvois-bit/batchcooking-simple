@@ -5,9 +5,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  alertes, limiteFroid, PAUSE_MIN, prevoir, viandeDehors,
+  alertes, bloquants, cuissonsDuGeste, limiteFroid, PAUSE_MIN, prevoir, viandeDehors,
   type Alerte, type CuissonEnCours, type Etape, type Geste, type PlanPas, type Session,
 } from '@batchcooking/engine';
+import { catalogue } from '../donnees.ts';
 import type { Config } from '../etat.ts';
 import { duree, pluriel } from '../format.ts';
 import { Lien, useNav } from '../navigation.tsx';
@@ -118,6 +119,8 @@ function ArreterLaSession({ suivi, arreter }: Pick<Commun, 'suivi' | 'arreter'>)
 
 function Depart({ session, config, plan, suivi, grand, aide, quitterEssai, arreter }: Commun & { grand: { nom: string | null } | null }) {
   const nav = useNav();
+  // La durée du pas à pas : celle de ses gestes, qui se chevauchent mieux que les tâches du déroulé.
+  const prevu = useMemo(() => prevoir(plan).dureeMin, [plan]);
   const { reglages, regler, memoire, finie, courant, finPrevue } = suivi;
   const dormeurs = config.enfants.length - (aide ? 1 : 0);
   const titre = !reglages.sieste || dormeurs < 1 ? 'On y va ?' : dormeurs === 1 ? 'Ça dort. On y va ?' : 'Ils dorment. On y va ?';
@@ -144,8 +147,8 @@ function Depart({ session, config, plan, suivi, grand, aide, quitterEssai, arret
     <Ecran ton="noir" pied={<Pied><Action vers="cuisine" arg="sortir" ton="jaune" icone="fleche">Je sors tout</Action></Pied>}>
       <h1 tabIndex={-1} class="enorme jaune">{titre}</h1>
       <div>
-        <p class="heure-geante">{duree(session.dureeMin)}</p>
-        <p class="moyen">Fini vers {versHeure(new Date(Date.now() + session.dureeMin * 60000))}</p>
+        <p class="heure-geante">{duree(prevu)}</p>
+        <p class="moyen">Fini vers {versHeure(new Date(Date.now() + prevu * 60000))}</p>
       </div>
       <p class="chapo">
         {enLettres(plats)} {plats > 1 ? 'plats' : 'plat'}, {pluriel(plan.boites, 'boîte')}, un geste à la fois. Vous n'avez rien à retenir.
@@ -163,7 +166,8 @@ function Depart({ session, config, plan, suivi, grand, aide, quitterEssai, arret
           />
         )}
         <p class="gras">{bruit ? 'Un seul geste bruyant, le mixeur : à la toute fin, ou au réveil.' : 'Aucun mixeur aujourd\'hui : rien ne réveillera personne.'}</p>
-        <p class="petit discret">Version d'essai : les durées des gestes sont estimées. Les vôtres serviront à les corriger.</p>
+        <p class="petit discret">Les durées des gestes sont estimées : les vôtres serviront à les corriger.</p>
+        <Lien vers="cuisine" arg="deroule" class="lien">Voir plutôt le déroulé minuté</Lien>
         {finie && <Lien vers="cuisine" arg="bilan" class="lien">Revoir mes temps</Lien>}
         {lireAvant() && <button type="button" class="lien" onClick={() => { quitterEssai(); nav.aller('menu'); }}>Revenir à mes autres plats</button>}
       </div>
@@ -250,14 +254,21 @@ const resteEnMots = (min: number) => (min > 1 ? `${Math.ceil(min)} min` : `${Mat
 const IconePause = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="6" height="18" /><rect x="14" y="3" width="6" height="18" /></svg>
 );
+const IconeRetour = () => (
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" /></svg>
+);
 const IconeCloche = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 21h4" /></svg>
 );
 
 function Dessin({ geste, plan, nombre, boites }: { geste: string; plan: PlanPas; nombre?: number; boites?: string[] }) {
   const g = plan.gestes.find((x) => x.cle === geste);
-  const methode = g?.plats.length === 1 ? plan.methodes[g.plats[0]!] : undefined;
-  const svg = dessinDuGeste(geste, methode, { nombre: nombre ?? g?.nombre, parts: g?.plats.length, boites });
+  const id = g?.plats.length === 1 ? g.plats[0]! : undefined;
+  const methode = id ? plan.methodes[id] : undefined;
+  // Gestes rédigés par le moteur : un dessin par récipient, avec les vrais ingrédients du plat.
+  const redige = !!g && !!id && (plan.auto.includes(id) || g.cle.endsWith('/bol'));
+  const ingredients = redige ? catalogue.recettes.find((r) => r.id === id)?.ingredients.map((l) => l.id) : undefined;
+  const svg = dessinDuGeste(geste, methode, { nombre: nombre ?? g?.nombre, parts: g?.plats.length, boites, ...(redige ? { genre: g.genre, ingredients } : {}) });
   return (
     <div class="geste-image" aria-hidden="true">
       {svg && <svg viewBox="12 2 384 304" preserveAspectRatio="xMaxYMid meet" dangerouslySetInnerHTML={{ __html: svg }} />}
@@ -266,7 +277,7 @@ function Dessin({ geste, plan, nombre, boites }: { geste: string; plan: PlanPas;
 }
 
 /** Avancement, heure de fin et cuissons en cours : toujours en haut, toujours au même endroit. */
-function EnTete({ plan, suivi, appel, ouvrir }: { plan: PlanPas; suivi: Suivi; appel: boolean; ouvrir: (id: string) => void }) {
+function EnTete({ plan, suivi, appel, ouvrir, liste }: { plan: PlanPas; suivi: Suivi; appel: boolean; ouvrir: (id: string) => void; liste: () => void }) {
   const { etat, t, finPrevue, heure, reste } = suivi;
   const couleur = useCouleur();
   const barres = [1, 2, 3, 4, 5].flatMap((a) => {
@@ -278,7 +289,7 @@ function EnTete({ plan, suivi, appel, ouvrir }: { plan: PlanPas; suivi: Suivi; a
   const cuissons = [...etat.cuissons.values()].filter((x) => x.c.sur);
   return (
     <header class="pas-tete">
-      <div class="temps" aria-hidden="true">{barres.map(({ a, part }) => <span key={a}><i style={{ width: `${Math.round(part * 100)}%` }} /></span>)}</div>
+      <button type="button" class="temps" aria-label="Tous les gestes" onClick={liste}>{barres.map(({ a, part }) => <span key={a}><i style={{ width: `${Math.round(part * 100)}%` }} /></span>)}</button>
       <p class="ou"><span>{ACTES[(reste[0]?.acte ?? 5) - 1]}</span><span>fini vers {versHeure(heure(finPrevue))}</span></p>
       {cuissons.length > 0 && (
         <div class={`cuissons ${cuissons.length === 1 ? 'seule' : ''} ${appel ? 'appel' : ''}`}>
@@ -313,8 +324,27 @@ function EnCuisine(props: Commun) {
   const { etat, suite, courant, t, reglages } = suivi;
   const tenu = useEcranAllume(true);
   const [panneau, setPanneau] = useState<string | null>(null);
+  const [liste, setListe] = useState(false);
+  /** Geste déjà fait qu'on relit. La cuisine continue derrière : minuteurs et sonneries restent là. */
+  const [revoir, setRevoir] = useState<string | null>(null);
   const cle = courant?.cle ?? 'pause';
-  useEffect(() => setPanneau(null), [cle]);
+  useEffect(() => { setPanneau(null); setListe(false); }, [cle, revoir]);
+  useEffect(() => { if (revoir && !etat.faits.has(revoir)) setRevoir(null); }, [etat]);
+  const faits = [...etat.faits.keys()];
+  const avant = (de: string | null) => { const i = de ? faits.indexOf(de) : faits.length; return i > 0 ? faits[i - 1]! : null; };
+  const apres = (de: string) => faits[faits.indexOf(de) + 1] ?? null;
+  // Glisser vers la droite : le geste d'avant. Vers la gauche, en relisant : on revient vers le présent.
+  const depart = useRef<{ x: number; y: number } | null>(null);
+  const glisser = {
+    onTouchStart: (ev: TouchEvent) => { const p = ev.touches[0]; depart.current = p ? { x: p.clientX, y: p.clientY } : null; },
+    onTouchEnd: (ev: TouchEvent) => {
+      const d = depart.current; const p = ev.changedTouches[0];
+      depart.current = null;
+      if (!d || !p || Math.abs(p.clientY - d.y) > 60) return;
+      if (p.clientX - d.x > 80) { const x = avant(revoir); if (x) setRevoir(x); }
+      if (p.clientX - d.x < -80 && revoir) setRevoir(apres(revoir));
+    },
+  };
   const finies = [
     ...[...etat.cuissons.values()].filter((x) => !x.c.muette && x.reste === undefined && x.fin <= t).map((x) => x.c.id),
     // La pause est finie : on prévient aussi quand rien n'a sonné (le four à allumer).
@@ -324,18 +354,99 @@ function EnCuisine(props: Commun) {
   if (etat.arret !== undefined) return <Arret {...props} />;
 
   const cuisson = panneau ? etat.cuissons.get(panneau) : undefined;
+  const precedent = avant(null);
   const cadre: AvecCadre = {
-    enTete: <EnTete plan={plan} suivi={suivi} appel={appel} ouvrir={setPanneau} />, tenu,
+    enTete: <EnTete plan={plan} suivi={suivi} appel={appel} ouvrir={setPanneau} liste={() => setListe(!liste)} />, tenu,
     pause: () => suivi.noter({ type: 'arret' }),
-    dessus: cuisson && <PanneauCuisson x={cuisson} suivi={suivi} fermer={() => setPanneau(null)} />,
+    retour: precedent ? () => setRevoir(precedent) : undefined,
+    dessus: liste ? <ListeDesGestes plan={plan} suivi={suivi} revoir={setRevoir} fermer={() => setListe(false)} />
+      : cuisson && <PanneauCuisson x={cuisson} suivi={suivi} fermer={() => setPanneau(null)} />,
   };
   return (
-    <>
+    <div class="glisser" {...glisser}>
       {appel && reglages.sieste && <div class="eclair" aria-hidden="true" />}
-      {courant
-        ? <UnGeste key={courant.cle} {...props} {...cadre} geste={courant} depuis={suite.depuis} />
-        : suite.type === 'attendre' && <Attente {...props} {...cadre} jusque={suite.jusque} depuis={suite.depuis} passable={suite.passable} />}
-    </>
+      {revoir
+        ? <GesteRevu key={revoir} {...props} {...cadre} cle={revoir} plusAncien={avant(revoir)} revoir={setRevoir} />
+        : courant
+          ? <UnGeste key={courant.cle} {...props} {...cadre} geste={courant} depuis={suite.depuis} />
+          : suite.type === 'attendre' && <Attente {...props} {...cadre} jusque={suite.jusque} depuis={suite.depuis} passable={suite.passable} />}
+    </div>
+  );
+}
+
+/** Tous les gestes, ouverts depuis la barre d'avancement : les faits (dans l'ordre réel), le geste en cours, la suite. */
+function ListeDesGestes({ plan, suivi, revoir, fermer }: { plan: PlanPas; suivi: Suivi; revoir: (cle: string) => void; fermer: () => void }) {
+  const couleur = useCouleur();
+  const parCle = useMemo(() => new Map(plan.gestes.map((g) => [g.cle, g])), [plan]);
+  const faits = [...suivi.etat.faits.keys()].flatMap((cle) => parCle.get(cle) ?? []);
+  const reste = suivi.reste.filter((e) => e.cle !== 'pause' && e.cle !== suivi.courant?.cle).flatMap((e) => parCle.get(e.cle) ?? []);
+  return (
+    <Panneau titre="Tous les gestes" fermer={fermer}>
+      <ul class="liste-gestes">
+        {faits.map((g) => (
+          <li key={g.cle}><button type="button" class="fait" onClick={() => revoir(g.cle)}><Coche /><span class={`pastille ${couleur(g.plats)}`} /><span class="nom">{g.court}</span></button></li>
+        ))}
+        {suivi.courant && <li class="courant"><span class="point" /><span class={`pastille ${couleur(suivi.courant.plats)}`} /><span class="nom">{suivi.courant.court}</span><span>en cours</span></li>}
+        {reste.map((g) => <li key={g.cle} class="a-venir"><span /><span class={`pastille ${couleur(g.plats)}`} /><span class="nom">{g.court}</span></li>)}
+      </ul>
+    </Panneau>
+  );
+}
+
+/** Un geste déjà fait, relu. « Je ne l'ai pas fait » le défait : il revient en premier. */
+function GesteRevu({ plan, suivi, enTete, dessus, cle, plusAncien, revoir }: Commun & AvecCadre & { cle: string; plusAncien: string | null; revoir: (cle: string | null) => void }) {
+  const couleur = useCouleur();
+  const [question, setQuestion] = useState(false);
+  const { etat, t, noter } = suivi;
+  const g = plan.gestes.find((x) => x.cle === cle);
+  if (!g) return null;
+  const ilYa = Math.max(0, Math.round(t - (etat.faits.get(cle) ?? t)));
+  const bloque = bloquants(plan, etat, cle)[0];
+  const cuissons = cuissonsDuGeste(plan, etat, cle).filter((x) => x.c.sur);
+  const defaire = () => { noter({ type: 'defait', cle }); revoir(null); };
+  const classe = `pas revu ${g.genre === 'suite' ? 'ton-noir' : g.genre === 'fin' ? 'ton-jaune' : couleur(g.plats)}`;
+  const x = cuissons[0];
+  const reponse = !question ? dessus : bloque ? (
+    <Panneau titre="Pas tout de suite" fermer={() => setQuestion(false)}>
+      <p>« {g.court} » sert déjà à « {bloque.court} », qui est fait. Défaites d'abord ce geste-là.</p>
+      <div class="deux-choix"><button type="button" onClick={() => revoir(bloque.cle)}>Voir « {bloque.court} »</button></div>
+    </Panneau>
+  ) : (
+    <Panneau titre={x ? `${x.c.nom} ne cuit pas ?` : 'Défaire ce geste ?'} fermer={() => setQuestion(false)}>
+      <p>{x ? `Le minuteur (encore ${resteEnMots(Math.max(0, x.fin - t))}) s'arrête, et ce geste revient en premier.` : 'Ce geste revient en premier.'}</p>
+      <div class="deux-choix">
+        <button type="button" class="oui" onClick={defaire}>Oui, je défais</button>
+        <button type="button" onClick={() => setQuestion(false)}>{x ? 'Non, ça cuit' : 'Non'}</button>
+      </div>
+    </Panneau>
+  );
+  return (
+    <section class={`ecran ${classe}`}>
+      <div class="corps">
+        {enTete}
+        <p class="deja-fait"><Coche /><span>Déjà fait, {ilYa < 1 ? 'à l\'instant' : `il y a ${pluriel(ilYa, 'minute')}`}. Les minuteurs continuent.</span></p>
+        <div class="geste">
+          <div class="geste-tete">
+            <h1 tabIndex={-1}>{g.titre}</h1>
+            {g.reglages.length > 0 && <p class="reglages">{g.reglages.map((y) => <span key={y}>{y}</span>)}</p>}
+          </div>
+          {g.genre !== 'remplir' && g.genre !== 'mixer' && <Dessin geste={g.cle} plan={plan} />}
+          <div class="geste-texte">
+            {g.quoi && <p class="quoi">{g.quoi}</p>}
+            {signe(g) && <p class="bon"><Coche /><span>{signe(g)}</span></p>}
+            {g.parts.map((p, i) => <p key={i}>{p.prenom ?? `Enfant ${p.enfant + 1}`} : {p.boites} × {p.g} g, {p.texte}.</p>)}
+            {g.genre !== 'fin' && <div class="geste-plus"><button type="button" class="lien" onClick={() => setQuestion(true)}>Je ne l'ai pas fait</button></div>}
+          </div>
+        </div>
+      </div>
+      <div class="pied pied-pas">
+        {reponse}
+        {plusAncien
+          ? <button type="button" class="bouton-sommaire" aria-label="Revoir le geste d'avant" onClick={() => revoir(plusAncien)}><IconeRetour /></button>
+          : <span class="bouton-sommaire" aria-hidden="true" />}
+        <button type="button" class="action avec-icone ton-jaune" onClick={() => revoir(null)}><span>Retour au geste en cours</span><Fleche /></button>
+      </div>
+    </section>
   );
 }
 
@@ -358,22 +469,25 @@ interface AvecCadre {
   /** L'écran reste-t-il allumé tout seul ? */
   tenu: boolean;
   pause: () => void;
+  /** Revoir le geste d'avant, s'il y en a un. */
+  retour?: () => void;
   /** Panneau ouvert par-dessus le geste. */
   dessus: ComponentChildren;
 }
 
-/** Barre du bas pendant la session : la pause, puis le seul bouton qui compte. */
-function PiedGeste({ pause, dessus, children }: { pause: () => void; dessus?: ComponentChildren; children: ComponentChildren }) {
+/** Barre du bas pendant la session : la pause, le geste d'avant, puis le seul bouton qui compte. */
+function PiedGeste({ pause, retour, dessus, children }: { pause: () => void; retour?: () => void; dessus?: ComponentChildren; children: ComponentChildren }) {
   return (
     <div class="pied pied-pas">
       {dessus}
       <button type="button" class="bouton-sommaire" aria-label="Pause : je dois m'arrêter" onClick={pause}><IconePause /></button>
+      {retour && <button type="button" class="bouton-sommaire retour" aria-label="Revoir le geste d'avant" onClick={retour}><IconeRetour /></button>}
       {children}
     </div>
   );
 }
 
-function UnGeste({ plan, suivi, aide, session, config, enTete, tenu, pause, dessus, geste: g, depuis }: Commun & AvecCadre & { geste: Geste; depuis: number }) {
+function UnGeste({ plan, suivi, aide, session, config, enTete, tenu, pause, retour, dessus, geste: g, depuis }: Commun & AvecCadre & { geste: Geste; depuis: number }) {
   const couleur = useCouleur();
   const [pourquoi, setPourquoi] = useState(false);
   const [remplies, setRemplies] = useState<ReadonlySet<number>>(new Set());
@@ -404,13 +518,13 @@ function UnGeste({ plan, suivi, aide, session, config, enTete, tenu, pause, dess
             <p class="filet chapo">Sinon, les parts à mixer attendent au frigo. Je vous le rappelle à la fin.</p>
           </div>
         </div>
-        <PiedGeste pause={pause} dessus={dessus}><button type="button" class="action avec-icone ton-blanc" onClick={plusTard}><span>Au réveil</span><Fleche /></button></PiedGeste>
+        <PiedGeste pause={pause} retour={retour} dessus={dessus}><button type="button" class="action avec-icone ton-blanc" onClick={plusTard}><span>Au réveil</span><Fleche /></button></PiedGeste>
       </section>
     );
   }
 
   const pied = (
-    <PiedGeste pause={pause} dessus={pourquoi ? <Panneau titre="Pourquoi ?" fermer={() => setPourquoi(false)}><p>{g.pourquoi}</p></Panneau> : dessus}>
+    <PiedGeste pause={pause} retour={retour} dessus={pourquoi ? <Panneau titre="Pourquoi ?" fermer={() => setPourquoi(false)}><p>{g.pourquoi}</p></Panneau> : dessus}>
       <button type="button" class={`action avec-icone ${sonne ? teinte : 'ton-noir'}`} onClick={fait}><span>{g.bouton}</span><Coche /></button>
     </PiedGeste>
   );
@@ -499,7 +613,7 @@ function Alarme({ alerte: { x, suite, pressee }, g, suivi }: { alerte: Alerte; g
   );
 }
 
-function Attente({ plan, suivi, enTete, pause, dessus, jusque, depuis, passable }: Commun & AvecCadre & { jusque: number; depuis: number; passable: boolean }) {
+function Attente({ plan, suivi, enTete, pause, retour, dessus, jusque, depuis, passable }: Commun & AvecCadre & { jusque: number; depuis: number; passable: boolean }) {
   const minutes = Math.max(1, Math.round(jusque - depuis));
   const longue = jusque - depuis >= PAUSE_MIN;
   // Ce qu'on attend vraiment : la cuisson qui mettra fin à la pause.
@@ -523,7 +637,7 @@ function Attente({ plan, suivi, enTete, pause, dessus, jusque, depuis, passable 
           </div>
         </div>
       </div>
-      <PiedGeste pause={pause} dessus={dessus}>
+      <PiedGeste pause={pause} retour={retour} dessus={dessus}>
         {passable
           ? <button type="button" class="action avec-icone ton-noir" onClick={() => suivi.noter({ type: 'pasDePause' })}><span>On reprend</span><Fleche /></button>
           : <p class="action ton-noir">Encore {resteEnMots(Math.max(0, jusque - suivi.t))}</p>}
@@ -553,7 +667,8 @@ function Arret({ plan, suivi, arreter }: Commun) {
     if (!retour) {
       if (x.c.sur === 'feu') return x.reste ? 'Coupez le feu. On rallumera.' : 'C\'est cuit : coupez le feu.';
       if (x.c.sur === 'micro-ondes') return 'Il s\'arrête tout seul.';
-      if (x.c.sur === 'vapeur') return 'Laissez-le finir, il s\'arrête seul.';
+      if (x.c.sur === 'vapeur' || x.c.sur === 'autocuiseur') return 'Laissez-le finir, il s\'arrête seul.';
+      if (x.c.sur === 'airfryer') return 'Il s\'arrête tout seul.';
       if (x.c.vide) return 'Éteignez-le, il est encore vide.';
       return reste > 0 ? `Encore ${resteEnMots(reste)}. Si vous en avez pour plus longtemps, éteignez le four.` : 'Sortez la plaque avant de partir.';
     }

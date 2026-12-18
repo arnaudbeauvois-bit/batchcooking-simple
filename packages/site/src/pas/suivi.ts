@@ -2,7 +2,7 @@
 // ou verrouiller le téléphone ne fait rien perdre : l'état se recalcule à partir de cette liste et de l'heure.
 
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { aFaire, rejouer, simuler, type Evenement, type PlanPas } from '@batchcooking/engine';
+import { aFaire, bloquants, rejouer, simuler, type Evenement, type PlanPas } from '@batchcooking/engine';
 
 const CLE = 'batchcooking:pas';
 const CLE_REGLAGES = 'batchcooking:pas:reglages';
@@ -19,7 +19,7 @@ export interface Memoire {
   ev: Evenement[];
 }
 
-const TYPES = new Set<Evenement['type']>(['fait', 'urgence', 'reflexe', 'pret', 'encore', 'pasDePause', 'plusTard', 'arret', 'reprise']);
+const TYPES = new Set<Evenement['type']>(['fait', 'urgence', 'reflexe', 'pret', 'encore', 'pasDePause', 'plusTard', 'arret', 'reprise', 'defait']);
 
 function lire(cle: string): Memoire | null {
   try {
@@ -91,11 +91,11 @@ export function useSuivi(plan: PlanPas, cle: string) {
     noter: (e: Evenement extends infer E ? E extends Evenement ? Omit<E, 'a'> : never : never) => {
       if (memoire) garder({ ...memoire, ev: [...memoire.ev, { ...e, a: minute() } as Evenement] });
     },
-    /** Revient au geste d'avant : on oublie le dernier geste fini et ce qui l'a suivi. */
+    /** Défait le dernier geste fini, s'il ne sert pas déjà à un autre. La pause et les feux coupés restent notés. */
     annuler: () => {
-      if (!memoire) return;
-      const i = memoire.ev.findLastIndex((e) => e.type === 'fait');
-      garder({ ...memoire, ev: memoire.ev.slice(0, Math.max(0, i)) });
+      const derniere = [...etat.faits.keys()].at(-1);
+      if (!memoire || !derniere || bloquants(plan, etat, derniere).length) return;
+      garder({ ...memoire, ev: [...memoire.ev, { type: 'defait', cle: derniere, a: minute() }] });
     },
     /** L'arrêt n'a pas eu lieu : rien n'avait été éteint. */
     annulerArret: () => {

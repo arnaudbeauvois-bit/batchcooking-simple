@@ -519,7 +519,7 @@ function llmsTxt(tous: Calcul[]): string {
     '- Le menu tient compte des appareils (four, plaques, micro-ondes, airfryer, robot bébé…), du temps disponible, de la saison, du nombre de personnes en cuisine.',
     '- Les ingrédients sont partagés entre les plats pour éplucher une fois et acheter moins.',
     '- Les allergies (14 allergènes réglementaires) et les aliments refusés de chaque enfant sont respectés.',
-    '- Liste de courses par rayon (copier, envoyer, imprimer, tableur), déroulé minuté, étiquettes des boîtes, et un essai de cuisine pas à pas.',
+    '- Liste de courses par rayon (copier, envoyer, imprimer, tableur), déroulé minuté, étiquettes des boîtes, et la cuisine pas à pas : un geste à la fois, avec les minuteurs, pour chaque recette.',
     '- Gratuit, sans compte, sans publicité ; les choix restent sur l’appareil. Installable sur l’écran d’accueil, utilisable hors ligne.',
     '- Les règles d’âge, de conservation et de quantité de viande s’appuient sur les repères de Santé publique France. Le site ne remplace pas un avis médical.',
     '',

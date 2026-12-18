@@ -220,16 +220,18 @@ function construire(
     r.appareil = c.appareil;
   }
   const rangements = rangement(affectations, jours, recettes, profils, avertissements);
-  // Tous les plats sont décrits geste par geste : la session se cuisine pas à pas, seul, et c'est elle qui fait foi.
+  // Seul en cuisine, la session se cuisine pas à pas. Quand tous les plats ont leur fiche écrite, c'est elle qui fait
+  // foi (cuissons et durée) ; sinon les gestes suivent les cuissons choisies par le planning, et sa durée.
   const pas = (demande.cuisiniers ?? 1) === 1 ? gestesDeLaSession(recettes, rangements, ctx) : null;
-  if (pas) {
+  const ecrite = !!pas && !pas.auto.length;
+  if (pas && ecrite) {
     for (const r of recettes) {
       const methode = pas.methodes[r.recette.id];
       const v = variantesPossibles(r.recette, ctx.equipement).find((x) => x.variante.methode === methode);
       if (v) { r.variante = v.variante; r.appareil = v.appareils[0] ?? null; }
     }
   }
-  const dureeMin = pas ? prevoir(pas).dureeMin : planning.dureeTotaleMin;
+  const dureeMin = ecrite ? prevoir(pas).dureeMin : planning.dureeTotaleMin;
   detaillerTaches(planning.taches, recettes, misesEnPlace, rangements, ctx);
 
   return {

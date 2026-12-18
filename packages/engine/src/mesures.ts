@@ -42,7 +42,7 @@ export function unites(ing: Ingredient, gNets: number): number | null {
 /** La quantité à lire en cuisinant. `n` impose un nombre d'unités déjà compté ailleurs. */
 export function quantiteEnCuisine(ing: Ingredient, gNets: number, n = unites(ing, gNets)): string {
   const m = ing.mesure;
-  const nom = nomCourt(ing.nom).toLowerCase();
+  const nom = nomCourt(ing.nom).toLowerCase().replace(/\bparis\b/, 'Paris');
   // Moins d'un tiers de la plus petite mesure : on ne sort pas la cuillère.
   if (gNets < 1 || (m?.de && gNets < (m.g * (m.pas ?? 1)) / 3)) return `1 pincée ${de(m?.de ?? nom)}`;
   if (!m || n === null) return `${poids(gNets, ing.unite)} ${de(nom)}`;

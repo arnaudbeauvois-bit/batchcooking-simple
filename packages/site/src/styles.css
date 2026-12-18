@@ -364,7 +364,7 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
 .cuissons { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
 .cuissons.seule { grid-template-columns: 1fr 1fr; }
 .cuisson { position: relative; min-height: 52px; padding: 5px 8px 10px; background: #141414; color: #fff; border: 1px solid #5a5a5a; line-height: 1.15; overflow: hidden; }
-.cuisson > span { display: block; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.cuisson > span { display: block; font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cuisson strong { font-stretch: 75%; font-weight: 800; font-size: 1.15rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cuisson i { height: 6px; background: var(--teinte, #ffe7ad); }
 .cuisson.prete { background: #fff; color: #141414; border-color: #141414; }
@@ -432,6 +432,25 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
 .tous-gestes .pastille { height: 26px; background: var(--teinte, #ffe7ad); }
 .tous-gestes .fait .nom { text-decoration: line-through; color: #5c5c5c; }
 .tous-gestes .courant { background: #ffe7ad; }
+
+/* Revenir sur un geste : la flèche du bas, la barre d'avancement qui ouvre la liste, le geste relu. */
+.pied-pas .bouton-sommaire.retour { background: #3a3a3a; border-left: 1px solid #141414; }
+.pas-tete .temps { width: 100%; padding: 8px 0; margin: -8px 0; cursor: pointer; }
+.deja-fait { margin: 0 -20px; padding: 10px 20px; background: #141414; color: #fff; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
+.deja-fait svg { flex: none; width: 24px; height: 24px; }
+.ton-noir .deja-fait { background: #2b2b2b; }
+.liste-gestes { list-style: none; margin: 6px -20px 0; padding: 0; max-height: min(58vh, 520px); overflow-y: auto; }
+.liste-gestes li { border-top: 1px solid #d4d4d4; }
+.liste-gestes li, .liste-gestes button { display: grid; grid-template-columns: 22px 12px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 48px; padding: 0 20px; font-weight: 700; }
+.liste-gestes li:has(> button) { display: block; padding: 0; }
+.liste-gestes button { width: 100%; }
+.liste-gestes svg { width: 22px; height: 22px; }
+.liste-gestes .pastille { height: 24px; background: #ffe7ad; }
+.liste-gestes .pastille[class*='teinte-'] { background: var(--teinte); }
+.liste-gestes .pastille[class*='ton-'] { background: var(--fond); }
+.liste-gestes .courant { background: #ffc21a; }
+.liste-gestes .point { width: 12px; height: 12px; border-radius: 50%; background: #141414; justify-self: center; }
+.liste-gestes .a-venir { color: #6b6b6b; font-weight: 600; }
 .relire { padding: 2px 0 14px 22px; display: grid; gap: 4px; }
 .temps-a-copier { height: 160px; margin-top: 10px; padding: 12px 14px; }
 .texte-liste { height: 240px; margin-top: 6px; padding: 12px 14px; font-family: inherit; font-size: 0.95rem; font-weight: 500; line-height: 1.35; }
@@ -454,7 +473,9 @@ aside .bande .assiette { width: 186px; height: 177px; right: -12px; top: calc(50
   .pas h1:not(.enorme) { font-size: clamp(3.2rem, 5.2vw, 5rem); }
   .quoi { font-size: 1.7rem; }
   .bon { font-size: 1.3rem; }
-  .bandeau, .alarme { margin: 0 -48px; padding-left: 48px; padding-right: 48px; }
+  .bandeau, .alarme, .deja-fait { margin: 0 -48px; padding-left: 48px; padding-right: 48px; }
+  .liste-gestes { margin: 6px -48px 0; }
+  .liste-gestes li, .liste-gestes button { padding: 0 48px; }
   .parts { margin: 0 -48px; }
   .part { padding-left: 48px; padding-right: 48px; }
   .panneau { padding: 16px 48px 28px; }

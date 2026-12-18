@@ -38,7 +38,9 @@ export type Evenement =
   /** Geste bruyant remis au réveil. */
   | { type: 'plusTard'; cle: string; a: number }
   | { type: 'arret'; a: number }
-  | { type: 'reprise'; a: number };
+  | { type: 'reprise'; a: number }
+  /** « Je ne l'ai pas fait » : le geste n'a jamais eu lieu, ni la cuisson qu'il avait lancée. Il revient en premier. */
+  | { type: 'defait'; cle: string; a: number };
 
 export interface CuissonEnCours {
   c: Cuisson;
@@ -118,6 +120,17 @@ function changerFin(e: EtatPas, id: string, fin: number): void {
 
 /** Rejoue ce qui s'est passé : l'état de la session se déduit toujours de la liste des événements. */
 export function rejouer(plan: PlanPas, evenements: Evenement[]): EtatPas {
+  // Un geste défait n'a jamais été fait : on retire de la liste son dernier « fait », et rien d'autre (une pause
+  // prise entre-temps reste prise, un feu coupé reste coupé).
+  const retires = new Set<number>();
+  evenements.forEach((ev, i) => {
+    if (ev.type !== 'defait') return;
+    for (let j = i - 1; j >= 0; j--) {
+      const x = evenements[j]!;
+      if (x.type === 'fait' && x.cle === ev.cle && !retires.has(j)) { retires.add(j); break; }
+    }
+  });
+  const liste = evenements.filter((_, i) => !retires.has(i));
   const e = etatInitial();
   const geste = new Map(plan.gestes.map((g) => [g.cle, g]));
   /** Ce qui arrive en plein geste ne le fait pas changer : on y revient après. */
@@ -126,11 +139,11 @@ export function rejouer(plan: PlanPas, evenements: Evenement[]): EtatPas {
     if (encours.depuis - e.dernier >= PAUSE_MIN) e.pausePrise = true;
     if (encours.type !== 'geste' || encours.geste.cle === e.force) return;
     const { cle, quand } = encours.geste;
-    if ((ev.type === 'fait' || ev.type === 'urgence' || ev.type === 'plusTard') && ev.cle === cle) return;
+    if ((ev.type === 'fait' || ev.type === 'urgence' || ev.type === 'plusTard' || ev.type === 'defait') && ev.cle === cle) return;
     if (ev.type === 'encore' && quand.includes(ev.cuisson)) return;
     e.interrompu = { cle, depuis: encours.depuis };
   };
-  for (const ev of evenements) {
+  for (const ev of liste) {
     if (ev.type !== 'arret' && ev.type !== 'reprise' && ev.type !== 'pasDePause') garder(ev);
     switch (ev.type) {
       case 'fait': { const g = geste.get(ev.cle); if (g && !fait(e, g.cle)) noter(e, g, ev.a); break; }
@@ -140,6 +153,7 @@ export function rejouer(plan: PlanPas, evenements: Evenement[]): EtatPas {
       case 'encore': changerFin(e, ev.cuisson, ev.a + ev.min); delete e.force; break;
       case 'pasDePause': e.pausePrise = true; break;
       case 'plusTard': e.plusTard.add(ev.cle); break;
+      case 'defait': if (geste.has(ev.cle) && !fait(e, ev.cle)) e.force = ev.cle; break;
       case 'arret':
         e.arret = ev.a;
         for (const x of e.cuissons.values()) if (x.c.sur === 'feu') { x.reste = Math.max(0, x.fin - ev.a); x.calme = true; }
@@ -243,7 +257,8 @@ const disponible = (plan: PlanPas, e: EtatPas, g: Geste, t: number) =>
 /** Une cuisson pressée finirait-elle pendant ce geste, trop tard pour qu'on s'en occupe ? Sauf si elle attend ce geste. */
 const conflit = (plan: PlanPas, e: EtatPas, g: Geste, t: number) => MAINS_PRISES.has(g.genre)
   && [...e.cuissons.values()].some((x) => !x.c.muette && !x.calme && x.fin + x.c.patience < t + g.min
-    && !plan.gestes.some((s) => s.quand.includes(x.c.id) && s.apres.includes(g.cle)));
+    // Sauf si son geste de suite attend celui-ci de toute façon. Le mixage final attend tout : il ne compte pas.
+    && !plan.gestes.some((s) => s.genre === 'suite' && s.quand.includes(x.c.id) && s.apres.includes(g.cle)));
 
 /**
  * Le geste à faire maintenant. `ignorer` : lancements « juste à temps » laissés de côté, pour savoir quand ils
@@ -306,7 +321,9 @@ export function choisir(plan: PlanPas, e: EtatPas, t: number, ignorer: ReadonlyS
   // Commencer à remplir pour s'interrompre une minute après n'a pas de sens : on attend que ça sonne.
   const imminente = presses.length > 0 && attente <= 2 && (pretes[0]?.min ?? 0) > attente;
   if (pretes[0] && !pause && !imminente) return faire(pretes[0]);
-  if (candidats[0] && attente > PAUSE_MAX) return faire(candidats[0]);
+  // Une longue attente se meuble, mais jamais avec un geste qui laisserait brûler ce qui va sonner (règle 5).
+  const libre = candidats.find((g) => !conflit(plan, e, g, t));
+  if (libre && attente > PAUSE_MAX) return faire(libre);
   return { type: 'attendre', jusque, passable: pretes.length > 0 };
 }
 
@@ -416,6 +433,22 @@ export function alertes(plan: PlanPas, e: EtatPas, t: number, encours: string): 
     })
     .sort((a, b) => a.x.fin + a.x.c.patience - b.x.fin - b.x.c.patience);
 }
+
+/**
+ * Gestes déjà faits qui dépendent de celui-ci : tant qu'ils sont faits, on ne peut pas le défaire seul (égoutter des
+ * pâtes déjà portionnées). Ils viennent après lui, attendent sa cuisson, ou la prolongent.
+ */
+export function bloquants(plan: PlanPas, e: EtatPas, cle: string): Geste[] {
+  const g = plan.gestes.find((x) => x.cle === cle);
+  if (!g || !e.faits.has(cle)) return [];
+  const lancees = new Set(g.lance.map((c) => c.id));
+  return plan.gestes.filter((x) => x.cle !== cle && e.faits.has(x.cle)
+    && (x.apres.includes(cle) || x.quand.some((id) => lancees.has(id)) || x.lance.some((c) => !!c.prolonge && lancees.has(c.prolonge))));
+}
+
+/** Cuissons lancées par ce geste et qui tournent encore : défaire le geste les arrête. */
+export const cuissonsDuGeste = (plan: PlanPas, e: EtatPas, cle: string): CuissonEnCours[] =>
+  (plan.gestes.find((x) => x.cle === cle)?.lance ?? []).flatMap((c) => e.cuissons.get(c.id) ?? []);
 
 /** Minute limite pour tout mettre au froid : deux heures après la première cuisson finie. */
 export function limiteFroid(e: EtatPas): number | null {

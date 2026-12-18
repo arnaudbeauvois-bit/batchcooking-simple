@@ -14,7 +14,7 @@ Chaque envoi sur la branche `main` relance les tests et la validation du catalog
 |---|---|
 | `catalogue/ingredients.yaml` | Le référentiel des ingrédients : saisons, allergènes, âge minimum, substituts, rayon |
 | `catalogue/recettes/*.yaml` | Les 419 recettes : variantes de cuisson, déclinaisons par âge, conservation. Pour en écrire une, voir [CONTRIBUER.md](catalogue/CONTRIBUER.md) |
-| `catalogue/gestes/*.yaml` | Les recettes décrites geste par geste, pour la cuisine pas à pas. Quatre pour l'instant (pilote) |
+| `catalogue/gestes/*.yaml` | Les recettes décrites geste par geste à la main, pour la cuisine pas à pas (quatre pour l'instant). Les autres ont des gestes rédigés par le moteur |
 | `packages/site` | Le site (Vite + Preact), sans compte, qui appelle le moteur dans le navigateur. Le catalogue YAML y est compilé en JSON |
 | `packages/engine` | Le moteur en TypeScript, sans dépendance au navigateur ni à Node (sauf `charger.ts`). Il est partagé par le site et le serveur MCP |
 | `packages/mcp` | Le serveur MCP (Cloudflare Workers) : les assistants (Claude, ChatGPT…) y composent une session avec le même moteur et le même catalogue |
@@ -53,13 +53,14 @@ npm run mutualisation # mesure le partage d'ingrédients entre les recettes d'un
 
 ## La cuisine pas à pas
 
-Quand **tous** les plats d'un menu ont une fiche de gestes et qu'une seule personne cuisine, la session se joue un geste à la fois, avec des minuteurs. Sinon, le site garde le déroulé minuté.
+Quand une seule personne cuisine, toute session se joue un geste à la fois, avec des minuteurs. À deux, le site garde le déroulé minuté (il reste aussi à portée depuis l'écran de départ).
 
 - `gestes.ts` transforme les fiches en gestes, avec les quantités de la famille. Ce qui sert à plusieurs plats (éplucher, couper la viande, laver, étiqueter) n'apparaît qu'une fois.
+- `fiches-auto.ts` rédige la fiche d'un plat qui n'en a pas d'écrite à la main : ses ingrédients et leur mise en place, la cuisson choisie par le planning et sa consigne, les étapes avant et après cuisson, le signe de cuisson (« jusqu'à ce que… »). Une fiche écrite reste prioritaire. Quand tous les plats ont la leur, c'est le pas à pas qui fait foi pour la durée ; sinon, le planning.
 - `pas.ts` choisit le geste suivant. La même règle, `choisir`, prévoit la session et la conduit en vrai : le plan n'est pas un horaire, c'est une file d'attente recalculée à chaque geste fini.
 - `mesures.ts` compte comme en cuisine : « 13 carottes », « ½ verre de riz (105 g) ».
 
-Sept règles, vérifiées par `test/pas.test.ts` sur toutes les combinaisons de plats, de familles et de cuisines :
+Sept règles, vérifiées par `test/pas.test.ts` sur toutes les combinaisons des plats écrits à la main, de familles et de cuisines, et sur 160 sessions tirées dans tout le catalogue. `test/pas-auto.test.ts` fait cuisiner chaque recette dans plusieurs cuisines, et vérifie le retour en arrière :
 
 1. Ce qui cuit seul part d'abord. Le four s'allume juste à temps.
 2. Un aliment, une seule fois.
@@ -69,7 +70,9 @@ Sept règles, vérifiées par `test/pas.test.ts` sur toutes les combinaisons de 
 6. Les temps morts sont pour la personne : on étiquette, puis on souffle.
 7. On remplit du plus grand au plus petit, le mixeur en dernier (ou au réveil).
 
-Côté site : `ecrans/PasAPas.tsx` (les écrans), `ecrans/Essai.tsx` (le menu d'essai), `pas/suivi.ts` (la session en cours, gardée sur l'appareil), `pas/veille.ts` (écran allumé, sonnerie), `pas/dessins.ts` (les gestes dessinés). Adresse directe de l'essai : `#e=cuisine/essai`.
+On peut revenir sur un geste déjà fait : la flèche du bas (ou glisser vers la droite) le montre, la barre d'avancement ouvre la liste de tous les gestes. « Je ne l'ai pas fait » le défait (événement `defait`) : il revient en premier, et la cuisson qu'il avait lancée s'arrête. Un geste dont dépend un geste déjà fait ne se défait pas seul (`bloquants`).
+
+Côté site : `ecrans/PasAPas.tsx` (les écrans), `pas/suivi.ts` (la session en cours, gardée sur l'appareil), `pas/veille.ts` (écran allumé, sonnerie), `pas/dessins.ts` (les gestes dessinés ; un dessin par récipient pour les gestes rédigés). L'ancien menu d'essai à quatre plats reste à `#e=cuisine/essai`.
 
 ⚠️ Les durées des gestes sont des estimations. L'écran de fin permet de copier les temps réels pour les corriger dans les fiches (`min`).
 

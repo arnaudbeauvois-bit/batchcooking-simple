@@ -49,6 +49,22 @@ const CAS: { nom: string; plan: PlanPas; s: Session }[] = [];
     }
   }
 }
+/** Et des sessions tirées dans tout le catalogue : la plupart de leurs plats ont des gestes rédigés par le moteur. */
+const HASARD: typeof CAS = [];
+{
+  const hasard = aleatoire(2026);
+  const tirer = <T>(l: T[]) => l[Math.floor(hasard() * l.length)]!;
+  const cuisines: Equipement[][] = [
+    COMPLETE, CUISINES.ordinaire!, ['plaques', 'micro-ondes', 'mixeur-plongeant'], ['plaques', 'four', 'airfryer', 'autocuiseur', 'mixeur-plongeant'],
+    ['micro-ondes', 'airfryer', 'mixeur-plongeant'], ['plaques', 'cuiseur-vapeur', 'robot-bebe', 'mixeur-plongeant'],
+  ];
+  for (let k = 0; k < 160; k++) {
+    const repas = { dejeuner: 2 + Math.floor(hasard() * 5), dessert: Math.floor(hasard() * 4), gouter: Math.floor(hasard() * 3) };
+    const s = genererSession({ enfants: tirer(FAMILLES), equipement: tirer(cuisines), repas, dureeMaxMin: 180, mois: 1 + Math.floor(hasard() * 12), graine: k }, catalogue);
+    if (s.pas) HASARD.push({ nom: `tirage ${k}, ${s.recettes.map((r) => r.recette.id).join(' + ')}`, plan: s.pas, s });
+  }
+  CAS.push(...HASARD);
+}
 const parCle = (plan: PlanPas) => new Map(plan.gestes.map((g) => [g.cle, g]));
 const chaque = (verifier: (plan: PlanPas, etapes: Etape[], g: Map<string, Geste>, s: Session) => void) => {
   for (const { nom, plan, s } of CAS) {
@@ -58,7 +74,8 @@ const chaque = (verifier: (plan: PlanPas, etapes: Etape[], g: Map<string, Geste>
 
 describe('cuisine pas à pas : les sept règles', () => {
   it('couvre de nombreuses sessions, et chaque geste y est fait une fois et une seule', () => {
-    assert.ok(CAS.length > 150, `${CAS.length} sessions`);
+    assert.ok(CAS.length > 300, `${CAS.length} sessions`);
+    assert.ok(HASARD.filter((c) => c.plan.auto.length > 0).length > 150, 'les tirages passent par les gestes rédigés');
     chaque((plan, etapes) => {
       const faits = etapes.filter((e) => e.cle !== 'pause').map((e) => e.cle);
       assert.deepEqual([...faits].sort(), plan.gestes.map((g) => g.cle).sort());
@@ -78,7 +95,9 @@ describe('cuisine pas à pas : les sept règles', () => {
         }
         const chaud = fin.get(g.cle)! + g.lance[0]!.min;
         const besoin = fin.get(g.pour)!;
-        assert.ok(chaud - besoin <= 3, `le four est en retard de ${chaud - besoin} min`);
+        // Un seul four pour deux plats : celui qui doit tomber juste attend que l'autre en sorte.
+        const partage = plan.gestes.some((x) => x.plats[0] !== g.plats[0] && x.lance.some((c) => c.sur === 'four'));
+        if (!partage) assert.ok(chaud - besoin <= 3, `le four est en retard de ${chaud - besoin} min`);
         // Deux plaques à rouler : le four part un peu plus tôt, pendant qu'on a encore les mains propres.
         const marge = plan.gestes.some((x) => x.cle === `${g.pour}-1`) ? 15 : 10;
         assert.ok(besoin - chaud <= marge, `le four chauffe à vide ${besoin - chaud} min de trop`);
@@ -120,11 +139,15 @@ describe('cuisine pas à pas : les sept règles', () => {
           const pris = plan.gestes.find((x) => x.genre === 'suite' && x.quand.includes(c.id));
           if (!pris) continue;
           const lance = etapes.find((e) => e.cle === g.cle)!.fin;
+          // Une cuisson qui en prolonge une autre (le four qui finit de chauffer) commence quand l'autre finit.
+          const avant = plan.gestes.find((x) => x.lance.some((y) => y.id === c.prolonge));
+          const finAvant = avant ? etapes.find((e) => e.cle === avant.cle)!.fin + avant.lance.find((y) => y.id === c.prolonge)!.min : 0;
+          const fin = lance + c.min + Math.max(0, finAvant - lance);
           const suite = etapes.find((e) => e.cle === pris.cle)!;
           // Une cuisson avec un geste réflexe (couper le feu) est en sécurité dès qu'une main se libère.
-          const mains = etapes.find((e) => e.debut < lance + c.min + c.patience && lance + c.min + c.patience < e.fin && ['viande', 'laver', 'facon'].includes(gestes.get(e.cle)?.genre ?? ''));
-          assert.ok(!mains || pris.apres.includes(mains.cle) || suite.debut <= lance + c.min + c.patience, `${c.id} finit pendant « ${mains?.cle} »`);
-          if (!c.reflexe) assert.ok(suite.debut - lance - c.min <= c.patience + 3, `${c.id} attend ${suite.debut - lance - c.min} min, patience ${c.patience}`);
+          const mains = etapes.find((e) => e.debut < fin + c.patience && fin + c.patience < e.fin && ['viande', 'laver', 'facon'].includes(gestes.get(e.cle)?.genre ?? ''));
+          assert.ok(!mains || pris.apres.includes(mains.cle) || suite.debut <= fin + c.patience, `${c.id} finit pendant « ${mains?.cle} »`);
+          if (!c.reflexe) assert.ok(suite.debut - fin <= c.patience + 3, `${c.id} attend ${suite.debut - fin} min, patience ${c.patience}`);
         }
       }
     });
@@ -312,18 +335,20 @@ describe('cuisine pas à pas : jouée pour de vrai', () => {
 });
 
 describe('cuisine pas à pas : quand elle s\'applique', () => {
-  it('laisse le déroulé minuté aux menus qui contiennent un autre plat', () => {
+  it('s\'applique à tous les menus, seul : les plats sans fiche ont des gestes rédigés, et le planning garde sa durée', () => {
     const s = genererSession({ enfants: [LEO], equipement: COMPLETE, repas: { dejeuner: 4, dessert: 4 }, dureeMaxMin: 240, mois: 12 }, catalogue);
-    assert.equal(s.pas, null);
+    assert.ok(s.pas);
+    assert.ok(s.pas.auto.length > 0);
     assert.equal(s.dureeMin, s.planning.dureeTotaleMin);
+    for (const r of s.recettes) assert.equal(s.pas.methodes[r.recette.id], s.pas.auto.includes(r.recette.id) ? r.variante.methode : s.pas.methodes[r.recette.id]);
   });
 
-  it('ne s\'applique ni à deux, ni quand un ingrédient est remplacé', () => {
+  it('ne s\'applique pas à deux ; un ingrédient remplacé fait passer le plat aux gestes rédigés', () => {
     const demande = { enfants: [LEO], equipement: COMPLETE, repas: { dejeuner: 2 }, dureeMaxMin: 120, mois: 12, menu: [{ type: 'dejeuner' as const, id: 'boulettes-lentilles-corail-tomate', enfants: [0] }] };
-    assert.ok(genererSession(demande, catalogue).pas);
+    assert.deepEqual(genererSession(demande, catalogue).pas?.auto, []);
     assert.equal(genererSession({ ...demande, cuisiniers: 2 }, catalogue).pas, null);
     const sansCarotte = { ...demande, enfants: [{ ...LEO, exclusions: { ingredients: ['carotte'] } }] };
-    assert.equal(genererSession(sansCarotte, catalogue).pas, null);
+    assert.deepEqual(genererSession(sansCarotte, catalogue).pas?.auto, ['boulettes-lentilles-corail-tomate']);
     const sansCumin = genererSession({ ...demande, enfants: [{ ...LEO, exclusions: { ingredients: ['cumin'] } }] }, catalogue);
     assert.ok(sansCumin.pas, 'une épice en moins ne change pas les gestes');
     assert.ok(!sansCumin.pas.gestes.some((g) => /cumin/i.test(g.quoi)), 'et elle n\'est plus citée');
